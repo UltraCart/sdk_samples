@@ -7,7 +7,7 @@ require_relative '../constants'
 # to update to achieve your desired change, contact UltraCart support.  Better to ask and get it right than to
 # make a bad assumption and corrupt a thousand auto orders.  UltraCart support is ready to assist.
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # The _async parameter is what it seems.  True if async.
 # The max records allowed depends on the async flag.  Synch max is 20, Asynch max is 100.

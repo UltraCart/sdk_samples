@@ -16,7 +16,7 @@ public class GetCustomersByQuery {
      */
     public static void Execute() {
         // pulling all records could take a long time.
-        CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+        CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         List<Customer> customers = new ArrayList<>();
 

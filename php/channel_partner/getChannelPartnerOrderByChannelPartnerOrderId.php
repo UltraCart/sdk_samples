@@ -17,7 +17,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY);
+$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 
 // The expansion variable instructs UltraCart how much information to return.  The order object is large and

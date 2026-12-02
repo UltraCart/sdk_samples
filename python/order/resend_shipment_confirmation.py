@@ -2,7 +2,7 @@ from ultracart import ApiException
 from ultracart.apis import OrderApi
 from samples import api_client
 
-# OrderApi.resendShipmentConfirmation() will resend (email) a shipment confirmation to a customer.
+# OrderApi.resend_shipment_confirmation() will resend (email) a shipment confirmation to a customer.
 
 # Initialize the Order API with the API key
 order_api = OrderApi(api_client())

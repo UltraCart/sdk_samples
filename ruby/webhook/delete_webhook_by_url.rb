@@ -13,7 +13,7 @@ require_relative '../constants'
 #
 # Returns status code 204 (No Content) on success
 
-webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY)
+webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 webhook_url = "https://www.mywebiste.com/page/to/call/when/this/webhook/fires.php"
 webhook = UltracartClient::Webhook.new

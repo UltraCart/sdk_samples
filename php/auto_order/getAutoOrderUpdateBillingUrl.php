@@ -19,9 +19,10 @@ use ultracart\v2\ApiException;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$auto_order_api = AutoOrderApi::usingApiKey(Constants::API_KEY);
+$auto_order_api = Samples::getAutoOrderApi();
 
 $auto_order_oid = 123456789; // If you don't know the oid, use getAutoOrdersByQuery for retrieving auto orders
 

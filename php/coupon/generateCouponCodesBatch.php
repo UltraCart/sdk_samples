@@ -41,7 +41,7 @@ echo "Output File: {$output_file}\n";
 echo "\n";
 
 // Initialize API client
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 // Look up coupon by merchant code
 echo "Looking up coupon by merchant code...\n";

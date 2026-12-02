@@ -8,29 +8,31 @@ import { orderApi } from '../api.js';
  * For this email, we will query all orders for a particular email address. The getOrdersByQuery() example
  * illustrates using a date range to filter and select orders.
  */
-export async function execute() {
-    const orders = [];
+export class GetOrders {
+    static async execute() {
+        const orders = [];
 
-    let iteration = 1;
-    let offset = 0;
-    const limit = 200;
-    let moreRecordsToFetch = true;
+        let iteration = 1;
+        let offset = 0;
+        const limit = 200;
+        let moreRecordsToFetch = true;
 
-    while (moreRecordsToFetch) {
-        console.log(`executing iteration ${iteration}<br>`);
-        const chunkOfOrders = await getOrderChunk(offset, limit);
-        orders.push(...chunkOfOrders);
-        offset = offset + limit;
-        moreRecordsToFetch = chunkOfOrders.length === limit;
-        iteration++;
+        while (moreRecordsToFetch) {
+            console.log(`executing iteration ${iteration}<br>`);
+            const chunkOfOrders = await getOrderChunk(offset, limit);
+            orders.push(...chunkOfOrders);
+            offset = offset + limit;
+            moreRecordsToFetch = chunkOfOrders.length === limit;
+            iteration++;
+        }
+
+        // this could get verbose...
+        for (const order of orders) {
+            console.log(JSON.stringify(order, null, 2));
+        }
+
+        console.log(orders);
     }
-
-    // this could get verbose...
-    for (const order of orders) {
-        console.log(JSON.stringify(order, null, 2));
-    }
-
-    console.log(orders);
 }
 
 /**
@@ -108,3 +110,6 @@ async function getOrderChunk(offset, limit) {
         return [];
     }
 }
+
+// Optional: If you want to call the method
+// GetOrders.execute().then(() => {}).catch(error => console.error(error));

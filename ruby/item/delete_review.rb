@@ -12,7 +12,7 @@ require_relative '../constants'
 #
 # Success returns back a status code of 204 (No Content)
 
-item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 merchant_item_oid = 123456
 review_oid = 987654
 item_api.delete_review(review_oid, merchant_item_oid)

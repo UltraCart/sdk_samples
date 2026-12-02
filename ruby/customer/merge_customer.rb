@@ -31,7 +31,7 @@ begin
   )
 
   # Initialize the customer API
-  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Merge customers
   customer_api.merge_customer(first_customer_oid, merge_request)

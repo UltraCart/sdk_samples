@@ -40,8 +40,8 @@ require_relative '../constants'
 
 order_id = ARGV[0] || 'DEMO-0009104976'
 
-order_api      = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+order_api      = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Listing expansions individually (rather than relying on a catch-all) keeps
 # payload size predictable and makes it obvious what evidence each piece is

@@ -3,7 +3,7 @@ require_relative '../constants'
 
 # This example illustrates how to retrieve webhook log summaries.
 
-webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY)
+webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 def get_summary_chunk(webhook_api, offset, limit)
   webhook_oid = 123456789 # if you don't know this, use getWebhooks to find your webhook, then get its oid.

@@ -68,7 +68,7 @@ def insert_sample_item_and_get_oid
   puts "insertSampleItem will attempt to create item #{item_id}"
 
   # Initialize the Item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Create a new item
   new_item = UltracartClient::Item.new
@@ -114,7 +114,7 @@ end
 # Delete a sample item by its OID
 def delete_sample_item_by_oid(merchant_item_oid)
   # Initialize the Item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Print deletion message
   puts "calling deleteItem(#{merchant_item_oid})"
@@ -126,7 +126,7 @@ end
 # Delete a sample item by its Item ID
 def delete_sample_item(item_id)
   # Initialize the Item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Print informational messages
   puts 'deleteItem takes the item oid (internal unique identifier), so we need to retrieve the item first to delete'
@@ -168,7 +168,7 @@ def insert_sample_digital_item(external_id = nil)
   p digital_item
 
   # Initialize Item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Insert digital item
   opts = { :'_expand' => nil }
@@ -185,7 +185,7 @@ end
 # Delete a sample digital item by its OID
 def delete_sample_digital_item(digital_item_oid)
   # Initialize Item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Print deletion message
   puts "calling deleteItem(#{digital_item_oid})"

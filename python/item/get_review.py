@@ -9,7 +9,7 @@ trying to recreate the object from scratch.
 
 The merchant_item_oid is a unique identifier used by UltraCart. If you do not know your 
 item's oid, call ItemApi.get_item_by_merchant_item_id() to retrieve the item, and then 
-get its oid via $item.get_merchant_item_oid()
+get its oid via item.merchant_item_oid
 
 The review_oid is a unique identifier used by UltraCart. If you do not know a review's oid, 
 call ItemApi.get_reviews() to get all reviews where you can then grab the oid from an item.

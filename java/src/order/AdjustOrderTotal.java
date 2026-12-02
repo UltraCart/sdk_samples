@@ -14,7 +14,7 @@ public class AdjustOrderTotal {
     * taxes to match the desired total.
     */
    public static void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104390";
        String desiredTotal = "21.99";

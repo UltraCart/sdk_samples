@@ -15,7 +15,7 @@ require_once '../vendor/autoload.php';
 require_once '../samples.php';
 
 
-$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY);
+$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 
 /**

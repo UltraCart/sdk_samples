@@ -4,7 +4,7 @@ require_relative '../constants'
 # Reference Implementation: https://github.com/UltraCart/responsive_checkout
 # Records an affiliate click.
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 click_request = UltracartClient::RegisterAffiliateClickRequest.new
 click_request.ip_address = ENV['HTTP_X_FORWARDED_FOR'] || ENV['REMOTE_ADDR']

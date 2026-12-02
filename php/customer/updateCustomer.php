@@ -12,7 +12,7 @@ try {
 
     $customer_oid = insertSampleCustomer();
 
-    $customer_api = CustomerApi::usingApiKey(Constants::API_KEY);
+    $customer_api = Samples::getCustomerApi();
     // just want address fields.  see https://www.ultracart.com/api/#resource_customer.html for all expansion values
     $_expand = "billing,shipping";
     $customer = $customer_api->getCustomer($customer_oid, $_expand)->getCustomer();

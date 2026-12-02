@@ -12,7 +12,7 @@ public class DeleteOrder {
     * may be deleted.
     */
    public static void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0008104390";
        orderApi.deleteOrder(orderId);

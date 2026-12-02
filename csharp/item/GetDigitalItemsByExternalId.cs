@@ -22,7 +22,7 @@ namespace SdkSample.item
                 string externalId = Guid.NewGuid().ToString("N");
                 Console.WriteLine("My external id is " + externalId);
                 int digitalItemOid = ItemFunctions.InsertSampleDigitalItem(externalId); // create digital item with a specific external id I can later use.
-                ItemApi itemApi = Samples.GetItemApi();
+                ItemApi itemApi = new ItemApi(Constants.ApiKey);
                 ItemDigitalItemsResponse apiResponse = itemApi.GetDigitalItemsByExternalId(externalId);
                 List<ItemDigitalItem> digitalItems = apiResponse.DigitalItems; // assuming this succeeded
 

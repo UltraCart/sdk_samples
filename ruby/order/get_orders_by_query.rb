@@ -62,7 +62,7 @@ def get_order_chunk(order_api, offset, limit)
 end
 
 # Initialize API
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Initialize variables for order retrieval
 orders = []

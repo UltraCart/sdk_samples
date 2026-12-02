@@ -6,7 +6,7 @@ require_relative '../constants'
 # easier query method.  If you have multiple auto_order_oids and need the corresponding objects, consider
 # getAutoOrdersBatch() to reduce call count.
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 def get_auto_order_chunk(auto_order_api, offset, limit)
   expand = "items,original_order,rebill_orders"

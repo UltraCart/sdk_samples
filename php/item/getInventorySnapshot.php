@@ -6,10 +6,11 @@ use ultracart\v2\api\ItemApi;
 use ultracart\v2\ApiException;
 
 require_once '../vendor/autoload.php';
+require_once '../samples.php';
 
 try {
 
-    $item_api = ItemApi::usingApiKey(Constants::API_KEY);
+    $item_api = Samples::getItemApi();
     $api_response = $item_api->getInventorySnapshot();
     $inventories = $api_response->getInventories();
 

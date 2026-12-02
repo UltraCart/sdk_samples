@@ -16,7 +16,7 @@ public class GetUpdateBillingUrl {
        Requires the order_write scope because the url carries a customer access token.
     */
    public static void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104390";
        OrderAutoOrderUpdateBillingUrlResponse apiResponse = orderApi.getUpdateBillingUrl(orderId);

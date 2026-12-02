@@ -11,7 +11,7 @@ require_once '../constants.php';
 // depending on the presence of an existing cart id or not.  For new carts, getCart() is used.  For existing
 // carts, getCartByCartId($cart_id) is used.
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $expansion = "items"; // for this example, we're just getting a cart to insert some items into it.
 

@@ -17,7 +17,7 @@ public class ValidateCart {
          */
 
     try {
-      CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+      CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
       String cartId = "123456789123456789123456789123456789"; // usually this would be retrieved from a session variable or cookie.
 
       String expansion = "items,billing,shipping,coupons,checkout,payment,summary,taxes";

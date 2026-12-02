@@ -4,14 +4,14 @@
 #
 # Possible Errors:
 # Attempting to interact with a channel partner other than the one tied to your API Key:
-#    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+#    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
 # Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
 
 require 'ultracart_api'
 require_relative '../constants'
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
-channel_partner_oid = 12345
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+channel_partner_oid = 18413
 channel_partner_ship_to_preference_oid = 67890
 
 api_response = channel_partner_api.get_channel_partner_ship_to_preference(channel_partner_oid, channel_partner_ship_to_preference_oid)

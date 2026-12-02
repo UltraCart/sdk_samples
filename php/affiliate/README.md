@@ -1,8 +1,9 @@
 # Affiliate API
 
 The Affiliate API lets you manage the affiliates in your UltraCart account's active affiliate
-program: search them, retrieve a single affiliate, create new ones, update existing ones, and
-remove (disable) them.
+program: search them, retrieve a single affiliate, create new ones, update existing ones, remove
+(disable) them, and send them the program welcome email. It also provides click and ledger
+reporting.
 
 ## Samples
 
@@ -13,6 +14,9 @@ remove (disable) them.
 | insertAffiliate.php | POST /affiliate/affiliates | Create a new affiliate |
 | updateAffiliate.php | PUT /affiliate/affiliates/{affiliate_oid} | Update an existing affiliate (full replacement) |
 | deleteAffiliate.php | DELETE /affiliate/affiliates/{affiliate_oid} | Disable (soft delete) an affiliate |
+| sendAffiliateWelcomeEmail.php | POST /affiliate/affiliates/{affiliate_oid}/welcome_email | Send the program welcome email to an affiliate |
+| getClicksByQuery.php | POST /affiliate/clicks/query | Search affiliate clicks for reporting |
+| getLedgersByQuery.php | POST /affiliate/ledgers/query | Search affiliate ledger entries for reporting |
 
 ## Notes
 
@@ -22,8 +26,7 @@ remove (disable) them.
   get -> modify -> update.
 - `deleteAffiliate` is a soft delete: the affiliate is disabled within the program, but their click
   and ledger history is preserved and stops appearing in the default active-only listings.
+- `sendAffiliateWelcomeEmail` sends a real email every time it is called. `insertAffiliate` can also
+  send the welcome email as part of the insert.
 - Read operations require the `affiliate_read` scope; write and delete operations require
   `affiliate_write`.
-
-`getClicksByQuery` and `getLedgersByQuery` are also available on the Affiliate API for click and
-ledger reporting.

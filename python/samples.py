@@ -19,7 +19,7 @@ def channel_partner_api_client():
     # this key is valid only in the UltraCart development system.  You need to supply a valid simple key here.
     # Create a Simple Key: https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/38688545/API+Simple+Key
     config.api_key['x-ultracart-simple-key'] \
-        = 'fbfa455fa3bc2e019e456ffe06200100122d966fc28870019e456ffe08200100'
+        = '8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100'
     config.debug = False
     config.verify_ssl = False  # Development only.  Set to True for production.
 

@@ -2,7 +2,7 @@ from ultracart import ApiException
 from ultracart.apis import OrderApi
 from samples import api_client
 
-# OrderApi.resendReceipt() will resend (email) a receipt to a customer.
+# OrderApi.resend_receipt() will resend (email) a receipt to a customer.
 
 # Initialize the Order API with the API key
 order_api = OrderApi(api_client())

@@ -15,7 +15,7 @@ export class GetDistributionCenters {
         For more information about UltraCart distribution centers, please see:
         https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/1377114/Distribution+Center
     */
-    public static async Execute(): Promise<void> {
+    public static async execute(): Promise<void> {
         try {
             const result: DistributionCentersResponse = await fulfillmentApi.getDistributionCenters();
 
@@ -35,3 +35,6 @@ export class GetDistributionCenters {
         }
     }
 }
+
+// Optional: If you want to call the method
+// GetDistributionCenters.execute().then(() => {}).catch(error => console.error(error));

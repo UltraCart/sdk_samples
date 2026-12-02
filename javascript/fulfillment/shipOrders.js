@@ -20,7 +20,7 @@ export class ShipOrders {
         Possible Errors:
         More than 100 order ids provided -> "shipments can not contain more than 100 records at a time"
     */
-    static async Execute() {
+    static async execute() {
         const distributionCenterCode = "RAMI";
 
         // Create shipment
@@ -55,3 +55,6 @@ export class ShipOrders {
         }
     }
 }
+
+// Optional: If you want to call the method
+// ShipOrders.execute().then(() => {}).catch(error => console.error(error));

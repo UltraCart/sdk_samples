@@ -28,7 +28,7 @@ require_once '../item/item_functions.php'; // <-- needed to create sample items 
 
 try {
 
-    $customer_api = CustomerApi::usingApiKey(Constants::API_KEY);
+    $customer_api = Samples::getCustomerApi();
 
     // create a few items first.
     $first_item_oid = insertSampleItemAndGetOid();

@@ -38,8 +38,7 @@ public class Snowstorm {
         final OffsetDateTime newShipDts = OffsetDateTime.parse(NEW_SHIP_DATE + " 00:09:00-0500", DateTimeFormatter.ofPattern("MM/dd/yyyy HH:mm:ssZ"));
 
         // Create a Simple Key: https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/38688545/API+Simple+Key
-        final String apiKey = "109ee846ee69f50177018ab12f008a00748a25aa28dbdc0177018ab12f008a00";
-        OrderApi orderApi = new OrderApi(apiKey, false, false);
+        OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
 
         ArrayList<Order> orders = new ArrayList<>();

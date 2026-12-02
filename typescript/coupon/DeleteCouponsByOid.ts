@@ -5,12 +5,12 @@ import {
     CouponResponse, DeleteCouponsByCodeRequest
 } from 'ultracart_rest_api_v2_typescript';
 
-export class DeleteCouponByOid {
+export class DeleteCouponsByOid {
     /**
      * Deletes a specific coupon using the UltraCart API
      */
     public static async execute(): Promise<void> {
-        console.log("--- DeleteCouponByOid ---");
+        console.log("--- DeleteCouponsByOid ---");
 
         const expand: string | undefined = undefined; // coupons do not have expansions.
 

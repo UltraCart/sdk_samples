@@ -40,6 +40,7 @@ use ultracart\v2\models\ItemAutoOrder;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 function printSettings(?ItemAutoOrder $auto_order)
 {
@@ -54,7 +55,7 @@ function printSettings(?ItemAutoOrder $auto_order)
     echo '  Last step only: ' . ($auto_order->getAutoOrderMyaccountFrequencyLastStepOnly() ? 'true' : 'false') . "\n";
 }
 
-$item_api = ItemApi::usingApiKey(Constants::API_KEY);
+$item_api = Samples::getItemApi();
 
 $merchant_item_id = 'AUTOSHIP-30'; // change_me: an item that uses automatic enrollment
 $expand = 'auto_order';            // NOT auto_order.steps, see above

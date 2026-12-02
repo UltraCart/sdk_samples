@@ -26,7 +26,7 @@ def insert_sample_customer(email = nil)
   puts "insertSampleCustomer will attempt to create customer #{email}"
 
   # Initialize the customer API
-  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Create a new customer object
   new_customer = UltracartClient::Customer.new(
@@ -89,7 +89,7 @@ end
 # @param customer_oid [Integer] Customer OID of the customer to be deleted
 def delete_sample_customer(customer_oid)
   # Initialize the customer API
-  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Call delete customer method
   puts "calling deleteCustomer(#{customer_oid})"

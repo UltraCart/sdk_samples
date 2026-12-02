@@ -20,9 +20,10 @@ use ultracart\v2\models\OrderWorkflowTags;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY, false, false);
+$order_api = Samples::getOrderApi();
 
 $expansion = "workflow_tags";
 $order_id = 'DEMO-0009106326'; // an order in Accounts Receivable

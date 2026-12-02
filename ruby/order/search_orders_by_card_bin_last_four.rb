@@ -25,7 +25,7 @@ require_relative '../constants'
  own gateway or chargeback record.
 =end
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 expansion = 'summary,payment,billing'
 
 def print_matches(label, api_response)

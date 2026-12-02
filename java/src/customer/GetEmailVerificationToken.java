@@ -19,7 +19,7 @@ import common.Constants;
  */
 public class GetEmailVerificationToken {
     public static void execute() {
-        CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+        CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String email = "test@ultracart.com";
         String password = "squirrel";

@@ -17,7 +17,7 @@ public class UpdateItems {
            String itemId1 = ItemFunctions.insertSampleItem();
            String itemId2 = ItemFunctions.insertSampleItem();
 
-           ItemApi itemApi = new ItemApi(Constants.API_KEY);
+           ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
            // See one of the getItem or getItems samples for possible expansion values 
            // See also: https://www.ultracart.com/api/#resource_item.html

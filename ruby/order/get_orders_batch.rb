@@ -20,7 +20,7 @@ require_relative '../constants'
 # taxes
 
 # Initialize API
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Define expansion
 expansion = "item,summary,billing,shipping,shipping.tracking_number_details"

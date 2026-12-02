@@ -18,9 +18,10 @@ getAutoOrdersBatch() to reduce call count.
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$auto_order_api = AutoOrderApi::usingApiKey(Constants::API_KEY);
+$auto_order_api = Samples::getAutoOrderApi();
 
 
 function getAutoOrderChunk(AutoOrderApi $auto_order_api, int $_offset, int $_limit): array

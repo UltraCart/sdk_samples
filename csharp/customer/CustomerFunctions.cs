@@ -50,7 +50,7 @@ namespace SdkSample.customer
             }
             
             Console.WriteLine($"InsertSampleCustomer will attempt to create customer {email}");
-            CustomerApi customerApi = Samples.GetCustomerApi();
+            CustomerApi customerApi = new CustomerApi(Constants.ApiKey);
 
             Customer newCustomer = new Customer();
             newCustomer.Email = email;
@@ -114,7 +114,7 @@ namespace SdkSample.customer
         /// <param name="customerOid">Customer oid of the customer to be deleted</param>
         public static void DeleteSampleCustomer(int customerOid)
         {
-            CustomerApi customerApi = Samples.GetCustomerApi();
+            CustomerApi customerApi = new CustomerApi(Constants.ApiKey);
 
             Console.WriteLine($"calling DeleteCustomer({customerOid})");
             customerApi.DeleteCustomer(customerOid);

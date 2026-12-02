@@ -1,7 +1,7 @@
-// Bulk upsert customers — end-to-end lifecycle with operation="upsert".
+// Bulk upsert customers: end-to-end lifecycle with operation="upsert".
 //
 // "upsert" creates a customer when none is found and otherwise replaces the
-// existing one (a full-record replace, identical to PUT /rest/v2/customer — a
+// existing one (a full-record replace, identical to PUT /rest/v2/customer; a
 // field you omit is cleared, it is not a partial merge). Upsert is customer-only
 // in v1; submitting operation="upsert" to /rest/v2/bulk/order is a 400.
 //
@@ -59,7 +59,7 @@ namespace SdkSample.bulk
 
         private static void RunBulkUpsert()
         {
-            BulkApi bulkApi = Samples.GetBulkApi();
+            BulkApi bulkApi = new BulkApi(Constants.ApiKey);
 
             // Each line is what the per-record customer-create endpoint accepts, plus the
             // top-level _merchant_record_id. When email is your natural key, using it as the

@@ -6,13 +6,14 @@ use ultracart\v2\api\OrderApi;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 /*
     generateInvoice returns back a base64 encoded byte array of the given order's Invoice in PDF format.
 
  */
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY, false, false);
+$order_api = Samples::getOrderApi();
 
 
 $order_id = 'DEMO-0009104976';

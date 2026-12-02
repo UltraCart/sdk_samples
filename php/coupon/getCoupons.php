@@ -11,7 +11,8 @@ use ultracart\v2\ApiException;
 use ultracart\v2\models\Coupon;
 
 require_once '../vendor/autoload.php';
-$coupon_api = ultracart\v2\api\CouponApi::usingApiKey(Constants::API_KEY);
+require_once '../constants.php';
+$coupon_api = ultracart\v2\api\CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 ?>
 
 <?php

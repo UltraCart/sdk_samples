@@ -7,7 +7,7 @@ require_relative '../constants'
 # This lookup is backed by a search index, so an RMA that was just assigned may take a short time to appear.
 # Requires the order_read permission.
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 rma = 'RMA-12345'
 

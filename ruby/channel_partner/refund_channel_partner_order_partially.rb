@@ -11,7 +11,7 @@ require 'ultracart_api'
 #    C. Set the refunded shipping (if any)
 #    D. As you refund an amount, aggregate that into a total.
 # NOTE: refund amounts are positive numbers. If any item total cost is $20.00, a full refunded amount of that item would also be positive $20.00
-# See the ChannelPartnerApi.getChannelPartnerOrder() sample for details on that method.
+# See the ChannelPartnerApi.get_channel_partner_order() sample for details on that method.
 
 # For this sample, I've created a test order of jewelry beads with the following items:
 # You will need to create your own item to run this sample.
@@ -41,7 +41,7 @@ require 'ultracart_api'
 # There is no shipping refund for this example. The beads are small, light and only one box was being shipped. So,
 # for this example, I am not refunding any shipping.
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 # for a comment on this expansion, see getChannelPartnerOrder sample.
 # I don't need billing and shipping address for the refund, but I could need the shipping costs.
 # I'm not using coupons or gift_certificates

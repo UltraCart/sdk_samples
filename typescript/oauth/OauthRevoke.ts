@@ -39,4 +39,4 @@ export class OauthRevoke {
 }
 
 // Example usage (optional, remove if not needed)
-OauthRevoke.execute().catch(console.error);
+// OauthRevoke.execute().catch(console.error);

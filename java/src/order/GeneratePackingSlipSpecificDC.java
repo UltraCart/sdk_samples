@@ -18,7 +18,7 @@ public class GeneratePackingSlipSpecificDC {
         * See: https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/1377114/Distribution+Center
         */
 
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104390";
        String dc = "DFLT";

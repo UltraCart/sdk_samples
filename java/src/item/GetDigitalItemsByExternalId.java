@@ -19,7 +19,7 @@ public class GetDigitalItemsByExternalId {
            String externalId = UUID.randomUUID().toString().replace("-", "");
            System.out.println("My external id is " + externalId);
            int digitalItemOid = ItemFunctions.insertSampleDigitalItem(externalId);
-           ItemApi itemApi = new ItemApi(Constants.API_KEY);
+           ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
            ItemDigitalItemsResponse apiResponse = itemApi.getDigitalItemsByExternalId(externalId);
            List<ItemDigitalItem> digitalItems = apiResponse.getDigitalItems();
 

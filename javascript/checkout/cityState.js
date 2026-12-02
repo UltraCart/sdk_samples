@@ -7,7 +7,7 @@ export class CityState {
     /// <summary>
     /// Takes a postal code and returns back a city and state (US Only)
     /// </summary>
-    static async Execute() {
+    static async execute() {
         // Reference Implementation: https://github.com/UltraCart/responsive_checkout
         // Takes a postal code and returns back a city and state (US Only)
 
@@ -25,7 +25,7 @@ export class CityState {
                     if (error) {
                         reject(error);
                     } else {
-                        resolve(data, response);
+                        resolve(data);
                     }
                 });
             });
@@ -36,3 +36,6 @@ export class CityState {
         }
     }
 }
+
+// Optional: If you want to call the method
+// CityState.execute().then(() => {}).catch(error => console.error(error));

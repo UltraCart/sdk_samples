@@ -33,7 +33,7 @@ public class SearchOrdersByPaymentTransaction {
      * from your own gateway or chargeback record.
      */
     public static void execute() throws ApiException {
-        OrderApi orderApi = new OrderApi(Constants.API_KEY);
+        OrderApi orderApi = new OrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
         String expansion = "summary,payment,payment.transaction";
 
         // Search #1 - reverse-lookup an order from a gateway transaction id.

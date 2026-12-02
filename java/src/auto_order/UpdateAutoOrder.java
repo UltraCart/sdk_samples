@@ -19,7 +19,7 @@ public class UpdateAutoOrder {
         
         try {
             // Create auto order API instance using API key
-            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY);
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
             
             String expand = "items,items.future_schedules,original_order,rebill_orders"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
             int autoOrderOid = 123456789; // get an auto order and update it. There are many ways to retrieve an auto order.

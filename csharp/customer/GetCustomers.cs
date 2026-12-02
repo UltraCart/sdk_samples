@@ -74,7 +74,7 @@ namespace SdkSample.customer
         {
             try
             {
-                CustomerApi customerApi = Samples.GetCustomerApi();
+                CustomerApi customerApi = new CustomerApi(Constants.ApiKey);
                 List<Customer> customers = new List<Customer>();
 
                 int iteration = 1;

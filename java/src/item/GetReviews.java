@@ -18,7 +18,7 @@ public class GetReviews {
         * ItemApi.GetItemByMerchantItemId() to retrieve the item, and then it's oid item.MerchantItemOid
         */
 
-       ItemApi itemApi = new ItemApi(Constants.API_KEY);
+       ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
        int merchantItemOid = 123456;
        ItemReviewsResponse apiResponse = itemApi.getReviews(merchantItemOid);
 

@@ -3,7 +3,7 @@ require_relative '../constants'
 
 # This example illustrates how to query an auto order when you know the original order id.
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # These are the possible expansion values for auto orders.  This list is taken from www.ultracart.com/api/
 # and may become stale. Please review the master website when in doubt.

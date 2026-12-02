@@ -42,7 +42,7 @@ export class CancelOrderByChannelPartnerOrderId {
     During refunding, PayPal was used by no longer configured -> "PayPal is no longer configured on your account to refund against."
     Gateway does not support refunds -> [GatewayName] does not support refunds at this time.
     */
-    public static async Execute(): Promise<void> {
+    public static async execute(): Promise<void> {
         console.log(`--- ${this.name} ---`);
 
         try {
@@ -65,3 +65,6 @@ export class CancelOrderByChannelPartnerOrderId {
         }
     }
 }
+
+// Optional: If you want to call the method
+// CancelOrderByChannelPartnerOrderId.execute().then(() => {}).catch(error => console.error(error));

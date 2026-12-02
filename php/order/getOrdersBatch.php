@@ -12,9 +12,10 @@ use ultracart\v2\models\OrderQueryBatch;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 
 $expansion = "item,summary,billing,shipping,shipping.tracking_number_details";

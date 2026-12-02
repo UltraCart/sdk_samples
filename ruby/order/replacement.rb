@@ -8,7 +8,7 @@ require_relative '../constants'
 # You MUST supply the items you desire in the replacement order. This is done with the OrderReplacement.items field.
 # All options are displayed below including whether to charge the customer for this replacement order or not.
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Step 1. Replace the order
 order_id_to_replace = 'DEMO-0009104436'

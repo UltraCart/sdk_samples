@@ -9,7 +9,7 @@ ini_set('display_errors', 1);
 
  Possible Errors:
  Attempting to interact with a channel partner other than the one tied to your API Key:
-    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
  Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
 
  */
@@ -22,8 +22,8 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY);
-$channel_partner_oid = 12345;
+$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
+$channel_partner_oid = 18413;
 
 $preference = new ChannelPartnerShipToPreference();
 $preference->setChannelPartnerOid($channel_partner_oid);

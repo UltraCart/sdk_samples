@@ -14,7 +14,7 @@ require 'ultracart_api'
 require_relative '../constants'
 
 # Initialize the customer API
-customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Set the email of the customer
 email = "test@ultracart.com"

@@ -7,35 +7,40 @@ import { orderApi } from '../api.js';
  * order total to match the approved amount.  This is a convenience method to adjust individual items and their
  * taxes to match the desired total.
  */
-export async function execute() {
-    const orderId = "DEMO-0009104390";
-    const desiredTotal = "21.99";
+export class AdjustOrderTotal {
+    static async execute() {
+        const orderId = "DEMO-0009104390";
+        const desiredTotal = "21.99";
 
-    try {
-        const apiResponse = await new Promise((resolve, reject) => {
-            orderApi.adjustOrderTotal(
-                orderId,
-                desiredTotal
-            , function(error, data, response) {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(data);
-                }
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                orderApi.adjustOrderTotal(
+                    orderId,
+                    desiredTotal
+                , function(error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
             });
-        });
 
-        if (apiResponse.error) {
-            console.error(apiResponse.error.developer_message);
-            console.error(apiResponse.error.user_message);
-            console.log("Order could not be adjusted. See error log.");
-            return;
-        }
+            if (apiResponse.error) {
+                console.error(apiResponse.error.developer_message);
+                console.error(apiResponse.error.user_message);
+                console.log("Order could not be adjusted. See error log.");
+                return;
+            }
 
-        if (apiResponse.success) {
-            console.log("Order was adjusted successfully. Use GetOrder() to retrieve the order if needed.");
+            if (apiResponse.success) {
+                console.log("Order was adjusted successfully. Use GetOrder() to retrieve the order if needed.");
+            }
+        } catch (error) {
+            console.error("An error occurred while adjusting the order:", error);
         }
-    } catch (error) {
-        console.error("An error occurred while adjusting the order:", error);
     }
 }
+
+// Optional: If you want to call the method
+// AdjustOrderTotal.execute().then(() => {}).catch(error => console.error(error));

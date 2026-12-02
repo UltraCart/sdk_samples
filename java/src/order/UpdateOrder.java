@@ -6,7 +6,7 @@ import com.ultracart.admin.v2.util.ApiException;
 
 public class UpdateOrder {
    public static void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String expansion = "checkout"; // see the getOrder sample for expansion discussion
 

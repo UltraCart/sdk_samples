@@ -37,9 +37,10 @@ use ultracart\v2\ApiException;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 $order_id = 'DEMO-0009104436';
 

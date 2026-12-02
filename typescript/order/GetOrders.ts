@@ -12,29 +12,31 @@ import {
  * For this email, we will query all orders for a particular email address. The getOrdersByQuery() example
  * illustrates using a date range to filter and select orders.
  */
-export async function execute(): Promise<void> {
-    const orders: Order[] = [];
+export class GetOrders {
+    public static async execute(): Promise<void> {
+        const orders: Order[] = [];
 
-    let iteration = 1;
-    let offset = 0;
-    const limit = 200;
-    let moreRecordsToFetch = true;
+        let iteration = 1;
+        let offset = 0;
+        const limit = 200;
+        let moreRecordsToFetch = true;
 
-    while (moreRecordsToFetch) {
-        console.log(`executing iteration ${iteration}<br>`);
-        const chunkOfOrders = await getOrderChunk(offset, limit);
-        orders.push(...chunkOfOrders);
-        offset = offset + limit;
-        moreRecordsToFetch = chunkOfOrders.length === limit;
-        iteration++;
+        while (moreRecordsToFetch) {
+            console.log(`executing iteration ${iteration}<br>`);
+            const chunkOfOrders = await getOrderChunk(offset, limit);
+            orders.push(...chunkOfOrders);
+            offset = offset + limit;
+            moreRecordsToFetch = chunkOfOrders.length === limit;
+            iteration++;
+        }
+
+        // this could get verbose...
+        for (const order of orders) {
+            console.log(JSON.stringify(order, null, 2));
+        }
+
+        console.log(orders);
     }
-
-    // this could get verbose...
-    for (const order of orders) {
-        console.log(JSON.stringify(order, null, 2));
-    }
-
-    console.log(orders);
 }
 
 /**

@@ -27,8 +27,9 @@ use ultracart\v2\models\OrderQuery;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 $expansion = 'summary,payment,billing';
 
 function print_matches(string $label, $api_response): void

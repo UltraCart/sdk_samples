@@ -15,7 +15,7 @@ public class UpdateWebhook {
          * For this example, we are just updating the basic password.
          */
 
-        WebhookApi webhookApi = new WebhookApi(Constants.API_KEY);
+        WebhookApi webhookApi = new WebhookApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         // you should have stored this when you created the webhook.  If you don't know it, call getWebhooks and iterate through
         // them to find you target webhook (add useful comments to each webhook really helps in this endeavor) and get the

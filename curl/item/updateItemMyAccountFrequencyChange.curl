@@ -38,7 +38,7 @@ after the next shipment; the next shipment date does not move.
 curl -X GET "https://secure.ultracart.com/rest/v2/item/items/merchant_item_id/AUTOSHIP-30?_expand=auto_order&_placeholders=false" \
   -H "Accept: application/json" \
   -H "X-UltraCart-Api-Version: 2017-03-01" \
-  -H "x-ultracart-simple-key: 55f7c4940f843d01a10c5d77f17001009dcc02345e79bd01a10c5d77f1700100"
+  -H "x-ultracart-simple-key: 8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100"
 ```
 
 **Response Body** (abbreviated: check these fields)
@@ -70,7 +70,7 @@ curl -X PUT "https://secure.ultracart.com/rest/v2/item/items/123456?_expand=auto
   -H "Accept: application/json" \
   -H "Content-Type: application/json; charset=utf-8" \
   -H "X-UltraCart-Api-Version: 2017-03-01" \
-  -H "x-ultracart-simple-key: 55f7c4940f843d01a10c5d77f17001009dcc02345e79bd01a10c5d77f1700100" \
+  -H "x-ultracart-simple-key: 8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100" \
   -d $'{
     "merchant_item_oid": 123456,
     "merchant_item_id": "AUTOSHIP-30",

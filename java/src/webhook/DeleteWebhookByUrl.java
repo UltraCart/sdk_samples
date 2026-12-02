@@ -21,7 +21,7 @@ public class DeleteWebhookByUrl {
         * Returns status code 204 (No Content) on success
         */
 
-       WebhookApi webhookApi = new WebhookApi(Constants.API_KEY);
+       WebhookApi webhookApi = new WebhookApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
        String webhookUrl = "https://www.mywebiste.com/page/to/call/when/this/webhook/fires.php";
        Webhook webhook = new Webhook();

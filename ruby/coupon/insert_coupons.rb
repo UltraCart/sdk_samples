@@ -5,7 +5,7 @@ require_relative '../constants'
 # insertCoupon for a detailed example on creating a coupon.  It is not repeated here.
 
 # Initialize the coupon API
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 coupons_request = UltracartClient::CouponsRequest.new
 coupons = []

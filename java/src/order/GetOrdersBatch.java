@@ -15,7 +15,7 @@ public class GetOrdersBatch {
      * one at a time.
      */
     public static void execute() throws ApiException {
-        OrderApi orderApi = new OrderApi(Constants.API_KEY);
+        OrderApi orderApi = new OrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String expansion = "item,summary,billing,shipping,shipping.tracking_number_details";
         // see www.ultracart.com/api/ for all the expansion fields available (this list below may become stale)

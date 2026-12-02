@@ -79,7 +79,7 @@ limit = 200
 more_records_to_fetch = true
 
 # Retrieve orders in chunks
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 while more_records_to_fetch
   puts "executing iteration #{iteration}"

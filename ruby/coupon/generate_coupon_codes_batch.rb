@@ -35,7 +35,7 @@ puts "Output File: #{output_file}"
 puts ''
 
 # Initialize API client
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Look up coupon by merchant code
 puts 'Looking up coupon by merchant code...'

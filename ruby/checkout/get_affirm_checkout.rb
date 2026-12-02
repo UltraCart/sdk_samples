@@ -6,7 +6,7 @@
 require 'ultracart_api'
 require_relative '../constants'
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 cart_id = '123456789123456789123456789123456789'  # this should be retrieved from a session or cookie
 api_response = checkout_api.get_affirm_checkout(cart_id)
 if !api_response.errors.nil? && api_response.errors.length > 0

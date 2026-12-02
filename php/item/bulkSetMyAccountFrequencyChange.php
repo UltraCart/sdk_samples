@@ -27,6 +27,7 @@ use ultracart\v2\models\ItemAutoOrder;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 $dry_run = true; // change_me: false to save
 
@@ -58,7 +59,7 @@ function describe(?ItemAutoOrder $auto_order): string
     return '[' . implode(', ', $item_schedules) . '] days [' . implode(', ', $item_day_counts) . ']' . $suffix;
 }
 
-$item_api = ItemApi::usingApiKey(Constants::API_KEY);
+$item_api = Samples::getItemApi();
 $updated = $unchanged = $skipped = $failed = 0;
 
 echo '<html lang="en"><body><pre>';

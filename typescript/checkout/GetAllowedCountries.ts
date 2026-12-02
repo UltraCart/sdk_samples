@@ -8,7 +8,7 @@ export class GetAllowedCountries {
     /// <summary>
     /// A simple method for populating the country list boxes with all the countries this merchant has configured to accept.
     /// </summary>
-    public static async Execute(): Promise<void> {
+    public static async execute(): Promise<void> {
         // Reference Implementation: https://github.com/UltraCart/responsive_checkout
         // A simple method for populating the country list boxes with all the countries this merchant has configured to accept.
 
@@ -24,3 +24,6 @@ export class GetAllowedCountries {
         }
     }
 }
+
+// Optional: If you want to call the method
+// GetAllowedCountries.execute().then(() => {}).catch(error => console.error(error));

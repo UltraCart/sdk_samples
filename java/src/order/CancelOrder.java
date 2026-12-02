@@ -15,7 +15,7 @@ public class CancelOrder {
     * 4) If the order is queued for transmission to a distribution center, this call will fail.
     */
    public static void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104390";
        BaseResponse apiResponse = orderApi.cancelOrder(orderId, false, false);

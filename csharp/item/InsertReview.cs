@@ -20,7 +20,7 @@ namespace SdkSample.item
                 Console.WriteLine("<pre>");
                 string itemId = ItemFunctions.InsertSampleItem();
                 Console.WriteLine("</pre>");
-                ItemApi itemApi = Samples.GetItemApi(); // convenience function for getting an api handle.
+                ItemApi itemApi = new ItemApi(Constants.ApiKey); // convenience function for getting an api handle.
 
                 string expand = "reviews"; // expand string is 'reviews' because we'll need to update the sample item's review template below.
                 // list of expansions for item object: https://www.ultracart.com/api/#resource_item.html
@@ -35,8 +35,8 @@ namespace SdkSample.item
                 // We're using a review template from our development system and it will not work for you.
                 // Once you have a review template, update your item either via our gui or the rest api.
                 // GUI: secure.ultracart.com -> Home -> Items -> <your item> -> Edit -> Review tab
-                // Since we're using a sample item we just created above (line 17), we'll update via the rest api.
-                // The rest api requires the review template oid, which is found on the template screen (url on line 25 above)
+                // Since we're using a sample item we just created above, we'll update via the rest api.
+                // The rest api requires the review template oid, which is found on the template screen (url above)
 
                 int reviewTemplateOid = 402;
                 ItemReviews reviews = new ItemReviews();

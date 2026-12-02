@@ -16,7 +16,7 @@ export class GeneratePackingSlip {
      * $result = $fulfillment_api->getDistributionCenters();
      * print_r($result);
      */
-    static async Execute() {
+    static async execute() {
         const distributionCenterCode = "RAMI";
         const orderId = "DEMO-12345";
 
@@ -46,3 +46,6 @@ export class GeneratePackingSlip {
         }
     }
 }
+
+// Optional: If you want to call the method
+// GeneratePackingSlip.execute().then(() => {}).catch(error => console.error(error));

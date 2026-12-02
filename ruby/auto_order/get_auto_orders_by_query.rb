@@ -4,7 +4,7 @@ require_relative '../constants'
 # This example illustrates how to retrieve auto orders and handle pagination.
 
 # Initialize the API
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 def get_auto_order_chunk(auto_order_api, offset, limit)
   # These are the possible expansion values for auto orders.  This list is taken from www.ultracart.com/api/

@@ -36,7 +36,7 @@ public class GetWebhooks {
   }
 
   public static void execute() {
-    WebhookApi webhookApi = new WebhookApi(Constants.API_KEY);
+    WebhookApi webhookApi = new WebhookApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
     List<Webhook> webhooks = new ArrayList<>();
 

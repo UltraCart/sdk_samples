@@ -85,7 +85,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY);
+$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $webhook = new Webhook();
 $webhook->setWebhookUrl("https://www.mywebiste.com/page/to/call/when/this/webhook/fires.php");  // Must be HTTPS if customer related information is being delivered.

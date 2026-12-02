@@ -3,7 +3,7 @@ require_relative '../constants'
 
 # retrieves an auto_order given the auto_order_oid;
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # see https://www.ultracart.com/api/#resource_auto_order.html for list
 expand = "items,items.future_schedules,original_order,rebill_orders"

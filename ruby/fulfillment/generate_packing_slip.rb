@@ -18,7 +18,7 @@ require 'base64'
 
 =end
 
-fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY)
+fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 distribution_center_code = 'RAMI'
 orders_id = 'DEMO-12345'

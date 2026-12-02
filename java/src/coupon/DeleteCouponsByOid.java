@@ -20,7 +20,7 @@ public class DeleteCouponsByOid {
     public static void execute() {
         System.out.println("--- " + DeleteCouponsByOid.class.getSimpleName() + " ---");
 
-        CouponApi couponApi = new CouponApi(Constants.API_KEY);
+        CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
         String expand = null; // coupons do not have expansions.
 
         String merchantCode = UUID.randomUUID().toString().substring(0, 8);

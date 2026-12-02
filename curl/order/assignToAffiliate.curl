@@ -1,0 +1,68 @@
+**Request \[[Create API Key](https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/38688545/API+Simple+Key)\]**
+```bash
+curl -X POST "https://secure.ultracart.com/rest/v2/order/orders/DEMO-0009105981/assignToAffiliate\\ \
+?_expand=affiliate" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -H "X-UltraCart-Api-Version: 2017-03-01" \
+  -H "x-ultracart-simple-key: 8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100" \
+  -d $'{
+    "affiliate_id": 94822,
+    "affiliate_sub_id": "bobby"
+}'
+```
+
+**Response Headers**
+```html
+Status: 200 OK
+X-UltraCart-Request-Id: C81F8EF34F2B3D019A5F2FD9C180011
+Content-Type: application/json; charset=UTF-8
+Transfer-Encoding: chunked
+Date: Fri, 07 Nov 2025 16:39:25 GMT
+```
+
+**Response Body**
+```json
+{
+    "order": {
+        "merchant_id": "DEMO",
+        "order_id": "DEMO-0009105981",
+        "current_stage": "Completed Order",
+        "creation_dts": "2025-03-25T14:03:20-04:00",
+        "language_iso_code": "ENG",
+        "affiliates": [
+            {
+                "affiliate_oid": 94822,
+                "sub_id": "bobby"
+            }
+        ]
+    },
+    "success": true,
+    "metadata": {
+        "payload_name": "order"
+    }
+}
+```
+
+
+**Error Response Headers**
+```html
+Status: 400 Bad Request
+X-UltraCart-Request-Id: 1556E00DDDC3E0019A5F2A4FC580011
+UC-REST-ERROR: unable to assign affiliate to order: Affiliate is not active for this program.
+Content-Type: application/json; charset=UTF-8
+Connection: close
+Transfer-Encoding: chunked
+Date: Fri, 07 Nov 2025 16:33:22 GMT
+```
+
+**Error Response Body**
+```json
+{
+    "error": {
+        "developer_message": "unable to assign affiliate to order: Affiliate is not active for this program.",
+        "user_message": "unable to assign affiliate to order: Affiliate is not active for this program."
+    },
+    "metadata": {}
+}
+```

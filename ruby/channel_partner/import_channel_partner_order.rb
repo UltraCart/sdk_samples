@@ -8,7 +8,7 @@
 require 'ultracart_api'
 require_relative '../constants'
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # NOTICE:
 # The real difficulty with using this API is the hosted fields requirement for credit card information.

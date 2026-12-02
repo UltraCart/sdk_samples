@@ -18,7 +18,7 @@ public class ResendEvent {
          * You will need the webhook_oid to call this method.  Call getWebhooks() if you don't know your oid.
          */
 
-        WebhookApi webhookApi = new WebhookApi(Constants.API_KEY);
+        WebhookApi webhookApi = new WebhookApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         int webhookOid = 123456789; // call getWebhooks if you don't know this.
         String eventName = "item_update"; // or "order_create", but for this sample, we want all items.

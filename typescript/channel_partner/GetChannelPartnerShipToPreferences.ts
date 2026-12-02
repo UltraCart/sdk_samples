@@ -10,50 +10,50 @@ import { channelPartnerApi } from '../api';
  *
  * Possible Errors:
  * Attempting to interact with a channel partner other than the one tied to your API Key:
- *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+ *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
  * Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
  */
-export async function execute(): Promise<void> {
-    console.log(`--- ${execute.name} ---`);
+export class GetChannelPartnerShipToPreferences {
+    public static async execute(): Promise<void> {
+        console.log(`--- ${this.name} ---`);
 
-    try {
-        // Channel partner OID
-        const channelPartnerOid: number = 12345;
+        try {
+            // Channel partner OID
+            const channelPartnerOid: number = 18413;
 
-        // Retrieve channel partner shipto preferences
-        const apiResponse = await channelPartnerApi.getChannelPartnerShipToPreferences({channelPartnerOid});
+            // Retrieve channel partner shipto preferences
+            const apiResponse = await channelPartnerApi.getChannelPartnerShipToPreferences({channelPartnerOid});
 
-        // Check for errors in the API response
-        if (apiResponse.error) {
-            const error: ModelError = apiResponse.error;
-            console.error(error.developer_message);
-            console.error(error.user_message);
-            process.exit(1);
+            // Check for errors in the API response
+            if (apiResponse.error) {
+                const error: ModelError = apiResponse.error;
+                console.error(error.developer_message);
+                console.error(error.user_message);
+                process.exit(1);
+            }
+
+            // Extract preferences
+            const preferences: ChannelPartnerShipToPreference[] | undefined = apiResponse.shipToPreferences;
+
+            // Safely iterate and log preferences
+            if (preferences) {
+                preferences.forEach(preference => {
+                    console.log(preference);
+                });
+
+                console.log(`Retrieved ${preferences.length} ship to preferences`);
+            } else {
+                console.log('No ship to preferences found');
+            }
         }
-
-        // Extract preferences
-        const preferences: ChannelPartnerShipToPreference[] | undefined = apiResponse.shipToPreferences;
-
-        // Safely iterate and log preferences
-        if (preferences) {
-            preferences.forEach(preference => {
-                console.log(preference);
-            });
-
-            console.log(`Retrieved ${preferences.length} ship to preferences`);
-        } else {
-            console.log('No ship to preferences found');
+        catch (ex: unknown) {
+            // Handle any unexpected errors
+            const error = ex as Error;
+            console.error(`Error: ${error.message}`);
+            console.error(error.stack);
         }
-    }
-    catch (ex: unknown) {
-        // Handle any unexpected errors
-        const error = ex as Error;
-        console.error(`Error: ${error.message}`);
-        console.error(error.stack);
     }
 }
 
-// Optional: If you want to run this directly
-if (require.main === module) {
-    execute().catch(console.error);
-}
+// Optional: If you want to call the method
+// GetChannelPartnerShipToPreferences.execute().then(() => {}).catch(error => console.error(error));

@@ -40,7 +40,7 @@ require_relative '../constants'
 # During refunding, PayPal was used by no longer configured -> "PayPal is no longer configured on your account to refund against."
 # Gateway does not support refunds -> [GatewayName] does not support refunds at this time.
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 channel_partner_order_id = 'BLAH-BLAH-123'
 begin

@@ -5,7 +5,7 @@
 require_relative '../constants'
 require 'ultracart_api'
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 reference_order_id = "DEMO-12345678" # the UltraCart order id that placed the auto order
 original_item_id   = "ITEM001"       # the merchant item id on that original order

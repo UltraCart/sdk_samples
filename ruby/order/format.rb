@@ -4,7 +4,7 @@
 require_relative '../constants'
 require 'ultracart_api'
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Configure format options
 format_options = UltracartClient::OrderFormat.new

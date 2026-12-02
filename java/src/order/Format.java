@@ -12,7 +12,7 @@ public class Format {
         * see on a receipt page.
         */
 
-       OrderApi orderApi = new OrderApi(Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
        OrderFormat formatOptions = new OrderFormat();
        formatOptions.setContext("receipt"); // unknown,receipt,shipment,refund,quote-request,quote

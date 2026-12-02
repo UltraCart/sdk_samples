@@ -7,53 +7,53 @@ import { channelPartnerApi } from '../api.js';
  *
  * Possible Errors:
  * Attempting to interact with a channel partner other than the one tied to your API Key:
- *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+ *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
  * Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
  * Supplying a bad channel partner shipto preference oid: "Invalid channel_partner_ship_to_preference_oid specified."
  */
-export async function execute() {
-    console.log(`--- ${execute.name} ---`);
+export class GetChannelPartnerShipToPreference {
+    static async execute() {
+        console.log(`--- ${this.name} ---`);
 
-    try {
-        // Channel partner OID and shipto preference OID
-        const channelPartnerOid = 12345;
-        const channelPartnerShiptoPreferenceOid = 67890;
+        try {
+            // Channel partner OID and shipto preference OID
+            const channelPartnerOid = 18413;
+            const channelPartnerShipToPreferenceOid = 67890;
 
-        // Retrieve channel partner shipto preference
-        const apiResponse = await new Promise((resolve, reject) => {
-            channelPartnerApi.getChannelPartnerShipToPreference(
-                channelPartnerOid,
-                channelPartnerShipToPreferenceOid
-            , function (error, data) {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(data);
-                }
+            // Retrieve channel partner shipto preference
+            const apiResponse = await new Promise((resolve, reject) => {
+                channelPartnerApi.getChannelPartnerShipToPreference(
+                    channelPartnerOid,
+                    channelPartnerShipToPreferenceOid
+                , function (error, data) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
             });
-        });
 
-        // Check for errors in the API response
-        if (apiResponse.error) {
-            const error = apiResponse.error;
-            console.error(error.developer_message);
-            console.error(error.user_message);
-            process.exit(1);
+            // Check for errors in the API response
+            if (apiResponse.error) {
+                const error = apiResponse.error;
+                console.error(error.developer_message);
+                console.error(error.user_message);
+                process.exit(1);
+            }
+
+            // Extract and log the preference
+            const preference = apiResponse.ship_to_preference;
+            console.log(preference);
+
+        } catch (ex) {
+            // Handle any unexpected errors
+            const error = ex instanceof Error ? ex : new Error('Unknown error');
+            console.error(`Error: ${error.message}`);
+            console.error(error.stack);
         }
-
-        // Extract and log the preference
-        const preference = apiResponse.ship_to_preference;
-        console.log(preference);
-
-    } catch (ex) {
-        // Handle any unexpected errors
-        const error = ex instanceof Error ? ex : new Error('Unknown error');
-        console.error(`Error: ${error.message}`);
-        console.error(error.stack);
     }
 }
 
-// Optional: If you want to run this directly
-if (require.main === module) {
-    execute().catch(console.error);
-}
+// Optional: If you want to call the method
+// GetChannelPartnerShipToPreference.execute().then(() => {}).catch(error => console.error(error));

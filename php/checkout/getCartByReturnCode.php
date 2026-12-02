@@ -8,7 +8,7 @@ require_once '../constants.php';
 // and usually emailed to a customer.  The email will provide a link to this script where you may use the
 // return_code to retrieve the customer's cart.
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $expansion = "items,billing,shipping,coupons,checkout,payment,summary,taxes"; //
 // Possible Expansion Variables: (see https://www.ultracart.com/api/#resource_checkout.html

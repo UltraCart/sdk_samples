@@ -9,7 +9,7 @@ ItemApi.get_item_by_merchant_item_id() to retrieve the item, and then its oid it
 =end
 
 # Initialize the item API
-item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Set merchant item OID
 merchant_item_oid = 123456

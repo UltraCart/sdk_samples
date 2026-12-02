@@ -1,7 +1,7 @@
 <?php
 
 /*
- * Bulk import orders — end-to-end lifecycle.
+ * Bulk import orders: end-to-end lifecycle.
  *
  * The bulk API is a throughput multiplier for the per-record REST endpoints: you
  * upload an NDJSON file of records, submit one job, then poll it to completion.
@@ -28,7 +28,7 @@ require_once '../samples.php';
 
 const OBJECT_TYPE = 'order';
 
-// Terminal job statuses — polling stops once the job reaches any of these.
+// Terminal job statuses: polling stops once the job reaches any of these.
 const TERMINAL_STATUSES = ['succeeded', 'partial_success', 'failed', 'cancelled'];
 
 // Bound the poll so a stuck job can't hang the sample.
@@ -37,7 +37,7 @@ const POLL_SLEEP_SECONDS = 3;
 
 /**
  * Raw HTTP PUT of the NDJSON bytes to the presigned S3 URL. This deliberately
- * bypasses the SDK — the upload target is plain S3, not an UltraCart endpoint.
+ * bypasses the SDK; the upload target is plain S3, not an UltraCart endpoint.
  *
  * @throws RuntimeException on a non-2xx response
  */
@@ -68,11 +68,11 @@ try {
 
     // --- 1. Build the NDJSON payload ----------------------------------------
     // Each line is exactly what POST /rest/v2/order accepts, PLUS a top-level
-    // _merchant_record_id — the bulk-surface dedupe key. Use a STABLE value derived
+    // _merchant_record_id: the bulk-surface dedupe key. Use a STABLE value derived
     // from your source system (e.g. the legacy order id), NOT a fresh UUID, so that
     // re-running a fixed file collapses to the original landing instead of re-inserting.
     //
-    // NOTE: build the lines as PLAIN associative arrays, not SDK model instances —
+    // NOTE: build the lines as PLAIN associative arrays, not SDK model instances;
     // _merchant_record_id is not an SDK model field, and json_encode of a model would
     // drop unknown keys and rename the rest.
     $orders = [
@@ -108,7 +108,7 @@ try {
     ];
 
     // NDJSON = one minified JSON object per line, LF-separated. Do NOT wrap the records
-    // in a JSON array and do NOT pretty-print — the worker parses the file line by line.
+    // in a JSON array and do NOT pretty-print; the worker parses the file line by line.
     $lines = array_map(
         static fn(array $order): string => json_encode($order, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
         $orders
@@ -138,7 +138,7 @@ try {
 
     // --- 5. Poll until terminal ---------------------------------------------
     // Bulk endpoints sit behind their own rate-limit bucket, so polling does not
-    // consume your normal REST budget — but still poll politely and bound the loop.
+    // consume your normal REST budget, but still poll politely and bound the loop.
     $attempts = 0;
     while (!in_array($job->getStatus(), TERMINAL_STATUSES, true) && $attempts < MAX_POLL_ATTEMPTS) {
         sleep(POLL_SLEEP_SECONDS);
@@ -170,7 +170,7 @@ try {
     }
 
 } catch (ApiException $e) {
-    // SDK errors carry the HTTP response body — the analog of the JS error.response.text.
+    // SDK errors carry the HTTP response body, the analog of the JS error.response.text.
     echo 'Bulk import failed: ' . $e->getResponseBody() . "\n";
     die(1);
 } catch (RuntimeException $e) {

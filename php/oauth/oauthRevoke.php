@@ -4,6 +4,9 @@ use ultracart\v2\api\OauthApi;
 
 ini_set('display_errors', 1);
 
+require_once '../vendor/autoload.php';
+require_once '../constants.php';
+
 /*
 
 This is a last feature of the UltraCart OAuth Security Implementation.
@@ -20,7 +23,7 @@ https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/3488907265/Developer+App
 $clientId = "5e31ce86e17f02015a35257c47151544";  // this is given to you when you create your application (see the doc link above)
 $accessToken = "123456789012345678901234567890"; // this is stored by your application somewhere somehow.
 
-$oauth_api = OauthApi::usingApiKey(Constants::API_KEY);
+$oauth_api = OauthApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $api_response = $oauth_api->oauthRevoke($clientId, $accessToken);
 
 // $api_response is an OauthRevokeSuccessResponse object.

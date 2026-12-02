@@ -18,7 +18,7 @@ require_relative '../constants'
 # depending on the presence of an existing cart ID or not. For new carts, get_cart() is used. For existing
 # carts, get_cart_by_cart_id(cart_id) is used.
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 expansion = "items" # For this example, we're just getting a cart to insert some items into it.
 
@@ -44,7 +44,7 @@ handoff_request = UltracartClient::CheckoutHandoffRequest.new
 handoff_request.cart = cart
 handoff_request.operation = "view"
 handoff_request.error_return_url = "/some/page/on/this/ruby/server/that/can/handle/errors/if/ultracart/encounters/an/issue/with/this/cart.rb"
-handoff_request.error_parameter_name = "uc_error" # Name this whatever the script supplied in ->setErrorReturnUrl() will check for in the params.
+handoff_request.error_parameter_name = "uc_error" # Name this whatever the script supplied in error_return_url will check for in the params.
 handoff_request.secure_host_name = "mystorefront.com" # Set to desired storefront. Some merchants have multiple storefronts.
 
 api_response = checkout_api.handoff_cart(handoff_request, { '_expand' => expansion })

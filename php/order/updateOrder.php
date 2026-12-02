@@ -6,9 +6,10 @@ use ultracart\v2\api\OrderApi;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY, false, false);
+$order_api = Samples::getOrderApi();
 
 $expansion = "checkout"; // see the getOrder sample for expansion discussion
 

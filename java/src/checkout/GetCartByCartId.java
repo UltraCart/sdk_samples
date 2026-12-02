@@ -17,7 +17,7 @@ public class GetCartByCartId {
      * carts, getCartByCartId($cart_id) is used.
      */
     public static void execute() {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         // for this example, we're just getting a cart to insert some items into it.
         String expansion = "items";

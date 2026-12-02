@@ -26,7 +26,7 @@ namespace SdkSample.item
             string itemId = $"sample_{rand}";
 
             Console.WriteLine($"InsertSampleItem will attempt to create item {itemId}");
-            ItemApi itemApi = Samples.GetItemApi();
+            ItemApi itemApi = new ItemApi(Constants.ApiKey);
 
             Item newItem = new Item();
             newItem.MerchantItemId = itemId;
@@ -79,7 +79,7 @@ namespace SdkSample.item
             string itemId = $"sample_{rand}";
 
             Console.WriteLine($"InsertSampleItem will attempt to create item {itemId}");
-            ItemApi itemApi = Samples.GetItemApi();
+            ItemApi itemApi = new ItemApi(Constants.ApiKey);
 
             Item newItem = new Item();
             newItem.MerchantItemId = itemId;
@@ -119,7 +119,7 @@ namespace SdkSample.item
         /// <param name="merchantItemOid">The item oid to be deleted</param>
         public static void DeleteSampleItemByOid(int merchantItemOid)
         {
-            ItemApi itemApi = Samples.GetItemApi();
+            ItemApi itemApi = new ItemApi(Constants.ApiKey);
             Console.WriteLine($"Calling DeleteItem({merchantItemOid})");
             itemApi.DeleteItem(merchantItemOid);
         }
@@ -131,7 +131,7 @@ namespace SdkSample.item
         /// <param name="merchantItemOid">The item id to be deleted</param>
         public static void DeleteSampleItem(string merchantItemId)
         {
-            ItemApi itemApi = Samples.GetItemApi();
+            ItemApi itemApi = new ItemApi(Constants.ApiKey);
             int merchantItemOid = itemApi.GetItemByMerchantItemId(merchantItemId).Item.MerchantItemOid;
 
             Console.WriteLine($"Calling DeleteItem({merchantItemOid})");
@@ -161,7 +161,7 @@ namespace SdkSample.item
             Console.WriteLine("InsertDigitalItem request object follows:");
             Console.WriteLine(digitalItem);
 
-            ItemApi itemApi = Samples.GetItemApi();
+            ItemApi itemApi = new ItemApi(Constants.ApiKey);
             ItemDigitalItemResponse apiResponse = itemApi.InsertDigitalItem(digitalItem);
 
             Console.WriteLine("InsertDigitalItem response object follows:");
@@ -176,7 +176,7 @@ namespace SdkSample.item
         /// <param name="digitalItemOid">The primary key of the digital item to be deleted</param>
         public static void DeleteSampleDigitalItem(int digitalItemOid)
         {
-            ItemApi itemApi = Samples.GetItemApi();
+            ItemApi itemApi = new ItemApi(Constants.ApiKey);
 
             Console.WriteLine($"Calling DeleteDigitalItem({digitalItemOid})");
             itemApi.DeleteDigitalItem(digitalItemOid);

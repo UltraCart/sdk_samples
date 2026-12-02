@@ -34,10 +34,41 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="affiliate\DeleteAffiliate.cs" />
+    <Compile Include="affiliate\GetAffiliate.cs" />
+    <Compile Include="affiliate\GetAffiliatesByQuery.cs" />
     <Compile Include="affiliate\GetClicksByQuery.cs" />
     <Compile Include="affiliate\GetLedgersByQuery.cs" />
+    <Compile Include="affiliate\InsertAffiliate.cs" />
+    <Compile Include="affiliate\SendAffiliateWelcomeEmail.cs" />
+    <Compile Include="affiliate\UpdateAffiliate.cs" />
+    <Compile Include="auto_order\AttemptAutoOrderRebill.cs" />
+    <Compile Include="auto_order\CancelAutoOrderItemByReferenceOrderId.cs" />
+    <Compile Include="auto_order\DelayAutoOrderItem.cs" />
+    <Compile Include="auto_order\GetAutoOrderCancelReasons.cs" />
+    <Compile Include="auto_order\GetAutoOrderEmails.cs" />
+    <Compile Include="auto_order\UpdateAutoOrderItemAddOns.cs" />
+    <Compile Include="auto_order\UpdateAutoOrderItemProperties.cs" />
+    <Compile Include="auto_order\UpdateAutoOrderPayment.cs" />
+    <Compile Include="auto_order\UpdateAutoOrderProperties.cs" />
+    <Compile Include="bulk\BulkCancelJob.cs" />
+    <Compile Include="bulk\BulkGenerateUploadUrl.cs" />
+    <Compile Include="bulk\BulkGetJob.cs" />
+    <Compile Include="bulk\BulkGetJobRecords.cs" />
     <Compile Include="bulk\BulkImportOrders.cs" />
+    <Compile Include="bulk\BulkListJobs.cs" />
+    <Compile Include="bulk\BulkSubmitJob.cs" />
     <Compile Include="bulk\BulkUpsertCustomers.cs" />
+    <Compile Include="conversation_embed\EmbedOauthDeviceAuthorize.cs" />
+    <Compile Include="conversation_embed\EmbedOauthRevoke.cs" />
+    <Compile Include="conversation_embed\EmbedOauthToken.cs" />
+    <Compile Include="conversation_embed\GetEmbedPbxAuth.cs" />
+    <Compile Include="coupon\GenerateCouponCodesBatch.cs" />
+    <Compile Include="customer\AdjustLoyaltyPoints.cs" />
+    <Compile Include="customer\GetCustomerLoyalty.cs" />
+    <Compile Include="customer\GetQuickBooksOnlineCustomers.cs" />
+    <Compile Include="customer\SearchCustomers.cs" />
+    <Compile Include="customer\UpdateCustomerEmailSuppression.cs" />
     <Compile Include="fraud\Introduction.cs" />
     <Compile Include="fraud\GetFraudLookupValues.cs" />
     <Compile Include="fraud\SearchFraudRules.cs" />
@@ -303,12 +334,16 @@
     <Compile Include="integration_log\Introduction.cs" />
     <Compile Include="introduction.cs" />
     <Compile Include="item\BulkSetMyAccountFrequencyChange.cs" />
+    <Compile Include="item\DeleteAllGatedCodes.cs" />
     <Compile Include="item\DeleteDigitalItem.cs" />
+    <Compile Include="item\DeleteGatedCode.cs" />
     <Compile Include="item\DeleteItem.cs" />
     <Compile Include="item\DeleteReview.cs" />
+    <Compile Include="item\GenerateGatedCodes.cs" />
     <Compile Include="item\GetDigitalItem.cs" />
     <Compile Include="item\GetDigitalItems.cs" />
     <Compile Include="item\GetDigitalItemsByExternalId.cs" />
+    <Compile Include="item\GetGatedCodes.cs" />
     <Compile Include="item\GetInventorySnapshot.cs" />
     <Compile Include="item\GetItem.cs" />
     <Compile Include="item\GetItemByMerchantItemId.cs" />
@@ -318,6 +353,7 @@
     <Compile Include="item\GetReviews.cs" />
     <Compile Include="item\GetUnassociatedDigitalItems.cs" />
     <Compile Include="item\InsertDigitalItem.cs" />
+    <Compile Include="item\InsertGatedCode.cs" />
     <Compile Include="item\InsertItem.cs" />
     <Compile Include="item\InsertReview.cs" />
     <Compile Include="item\InsertUpdateItemContentAttribute.cs" />
@@ -326,6 +362,7 @@
     <Compile Include="item\Introduction_3.cs" />
     <Compile Include="item\Introduction_4.cs" />
     <Compile Include="item\ItemFunctions.cs" />
+    <Compile Include="item\ReplaceGatedCodes.cs" />
     <Compile Include="item\UpdateDigitalItem.cs" />
     <Compile Include="item\UpdateItem.cs" />
     <Compile Include="item\UpdateItemMixMatchGroup.cs" />
@@ -336,9 +373,12 @@
     <Compile Include="oauth\Introduction.cs" />
     <Compile Include="oauth\OauthAccessToken.cs" />
     <Compile Include="oauth\OauthAuthorize.cs" />
+    <Compile Include="oauth\OauthDeviceAuthorize.cs" />
+    <Compile Include="oauth\OauthMe.cs" />
     <Compile Include="oauth\OauthRevoke.cs" />
     <Compile Include="order\AdjustOrderTotal.cs" />
     <Compile Include="order\AssignRma.cs" />
+    <Compile Include="order\AssignToAffiliate.cs" />
     <Compile Include="order\BlockRefundOnOrder.cs" />
     <Compile Include="order\CancelOrder.cs" />
     <Compile Include="order\CancelOrderWithOptions.cs" />
@@ -349,8 +389,11 @@
     <Compile Include="order\GenerateOrderToken.cs" />
     <Compile Include="order\GeneratePackingSlipAllDC.cs" />
     <Compile Include="order\GeneratePackingSlipSpecificDC.cs" />
+    <Compile Include="order\GetAccountsReceivableDetailValueHistogram.cs" />
+    <Compile Include="order\GetAccountsReceivableGatewayDetailNames.cs" />
     <Compile Include="order\GetAccountsReceivableRetryConfig.cs" />
     <Compile Include="order\GetAccountsReceivableRetryStats.cs" />
+    <Compile Include="order\GetChargebackEvidence.cs" />
     <Compile Include="order\GetOrder.cs" />
     <Compile Include="order\GetOrderByToken.cs" />
     <Compile Include="order\GetOrderCustomerActivity.cs" />
@@ -361,7 +404,10 @@
     <Compile Include="order\GetOrdersBatch.cs" />
     <Compile Include="order\GetOrdersByQuery.cs" />
     <Compile Include="order\GetOrdersByRma.cs" />
+    <Compile Include="order\GetOrderUpsellCart.cs" />
     <Compile Include="order\GetUpdateBillingUrl.cs" />
+    <Compile Include="order\HeldOrderAddItemsAndRelease.cs" />
+    <Compile Include="order\HeldOrderRelease.cs" />
     <Compile Include="order\InsertOrder.cs" />
     <Compile Include="order\Introduction.cs" />
     <Compile Include="order\Introduction_2.cs" />
@@ -372,6 +418,7 @@
     <Compile Include="order\RefundAndRejectUnshippedOrder.cs" />
     <Compile Include="order\RefundOrder.cs" />
     <Compile Include="order\Replacement.cs" />
+    <Compile Include="order\ReplaceOrderItemMerchantItemId.cs" />
     <Compile Include="order\ResendReceipt.cs" />
     <Compile Include="order\ResendShipmentConfirmation.cs" />
     <Compile Include="order\RetryAccountsReceivableOrder.cs" />
@@ -421,6 +468,7 @@
     <Compile Include="storefront\DeleteScreenRecordingSegment.cs" />
     <Compile Include="storefront\DeleteTwilioAccount.cs" />
     <Compile Include="storefront\DuplicateLibraryItem.cs" />
+    <Compile Include="storefront\EnrollCommseqCustomer.cs" />
     <Compile Include="storefront\FavoriteScreenRecording.cs" />
     <Compile Include="storefront\GeocodeAddress.cs" />
     <Compile Include="storefront\GetAdminPanelFsDirectory.cs" />
@@ -434,6 +482,7 @@
     <Compile Include="storefront\GetEmailCampaignScreenshots.cs" />
     <Compile Include="storefront\GetEmailCampaignsWithStats.cs" />
     <Compile Include="storefront\GetEmailCommseq.cs" />
+    <Compile Include="storefront\GetEmailCommseqEditorValues.cs" />
     <Compile Include="storefront\GetEmailCommseqEmailStats.cs" />
     <Compile Include="storefront\GetEmailCommseqPostcardStats.cs" />
     <Compile Include="storefront\GetEmailCommseqPostcardTracking.cs" />
@@ -444,10 +493,12 @@
     <Compile Include="storefront\GetEmailCommseqStepStats.cs" />
     <Compile Include="storefront\GetEmailCommseqStepWaiting.cs" />
     <Compile Include="storefront\GetEmailCommseqWebhookEditorValues.cs" />
+    <Compile Include="storefront\GetEmailCustomerDispatchLogs.cs" />
     <Compile Include="storefront\GetEmailCustomerEditorUrl.cs" />
     <Compile Include="storefront\GetEmailCustomers.cs" />
     <Compile Include="storefront\GetEmailDashboardActivity.cs" />
     <Compile Include="storefront\GetEmailDashboardStats.cs" />
+    <Compile Include="storefront\GetEmailDispatchLogCustomerLookup.cs" />
     <Compile Include="storefront\GetEmailDispatchLogs.cs" />
     <Compile Include="storefront\GetEmailEmail.cs" />
     <Compile Include="storefront\GetEmailEmailClicks.cs" />
@@ -472,6 +523,8 @@
     <Compile Include="storefront\GetEmailPostcard.cs" />
     <Compile Include="storefront\GetEmailPostcards.cs" />
     <Compile Include="storefront\GetEmailPostcardsMultiple.cs" />
+    <Compile Include="storefront\GetEmailReviewStatus.cs" />
+    <Compile Include="storefront\GetEmailReviewStatusesMultiple.cs" />
     <Compile Include="storefront\GetEmailSegment.cs" />
     <Compile Include="storefront\GetEmailSegmentCustomerEditorUrl.cs" />
     <Compile Include="storefront\GetEmailSegmentCustomers.cs" />
@@ -481,6 +534,8 @@
     <Compile Include="storefront\GetEmailSendingDomainStatus.cs" />
     <Compile Include="storefront\GetEmailSettings.cs" />
     <Compile Include="storefront\GetEmailSmsOrders.cs" />
+    <Compile Include="storefront\GetEmailStepDispatchLogDetail.cs" />
+    <Compile Include="storefront\GetEmailStepDispatchLogs.cs" />
     <Compile Include="storefront\GetEmailTemplate.cs" />
     <Compile Include="storefront\GetEmailTemplates.cs" />
     <Compile Include="storefront\GetEmailThirdPartyProviders.cs" />
@@ -580,6 +635,8 @@
     <Compile Include="tax\DeleteTaxProviderSelfCounty.cs" />
     <Compile Include="tax\DeleteTaxProviderSelfPostalCode.cs" />
     <Compile Include="tax\DeleteTaxProviderSelfState.cs" />
+    <Compile Include="tax\GetTaxProviderAnrok.cs" />
+    <Compile Include="tax\GetTaxProviderAnrokTest.cs" />
     <Compile Include="tax\GetTaxProviderAvalara.cs" />
     <Compile Include="tax\GetTaxProviderAvalaraCompanies.cs" />
     <Compile Include="tax\GetTaxProviderAvalaraTest.cs" />
@@ -594,6 +651,7 @@
     <Compile Include="tax\GetTaxProviderUltraCart.cs" />
     <Compile Include="tax\Introduction.cs" />
     <Compile Include="tax\SetActiveTaxProvider.cs" />
+    <Compile Include="tax\UpdateTaxProviderAnrok.cs" />
     <Compile Include="tax\UpdateTaxProviderAvalara.cs" />
     <Compile Include="tax\UpdateTaxProviderSelf.cs" />
     <Compile Include="tax\UpdateTaxProviderSelfCity.cs" />
@@ -619,6 +677,7 @@
     <Compile Include="Utility.cs" />
     <Compile Include="webhook\DeleteWebhook.cs" />
     <Compile Include="webhook\DeleteWebhookByUrl.cs" />
+    <Compile Include="webhook\GetWebhookEventCategories.cs" />
     <Compile Include="webhook\GetWebhookLog.cs" />
     <Compile Include="webhook\GetWebhookLogSummaries.cs" />
     <Compile Include="webhook\GetWebhooks.cs" />

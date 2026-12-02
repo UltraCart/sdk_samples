@@ -24,7 +24,7 @@ public class UpdateAutoApply {
         
         try {
             // Create coupon API instance using API key
-            CouponApi couponApi = new CouponApi(Constants.API_KEY);
+            CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
             
             // Create auto apply conditions
             CouponAutoApplyConditions autoApply = new CouponAutoApplyConditions();

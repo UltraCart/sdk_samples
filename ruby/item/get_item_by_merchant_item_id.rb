@@ -13,7 +13,7 @@ begin
   item_id = insert_sample_item
 
   # Initialize item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # The real devil in the getItem calls is the expansion, making sure you return everything you need without
   # returning everything since these objects are extremely large.

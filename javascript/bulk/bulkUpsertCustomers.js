@@ -1,7 +1,7 @@
-// Bulk upsert customers — end-to-end lifecycle with operation="upsert".
+// Bulk upsert customers: end-to-end lifecycle with operation="upsert".
 //
 // "upsert" creates a customer when none is found and otherwise replaces the
-// existing one (a full-record replace, identical to PUT /rest/v2/customer — a
+// existing one (a full-record replace, identical to PUT /rest/v2/customer; a
 // field you omit is cleared, it is not a partial merge). Upsert is customer-only
 // in v1; submitting operation="upsert" to /rest/v2/bulk/order is a 400.
 //
@@ -49,74 +49,78 @@ function call(invoke) {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function main() {
-    const uploadUrlResponse = await call((cb) => bulkApi.bulkGenerateUploadUrl(OBJECT_TYPE, cb));
-    const uploadUrl = uploadUrlResponse.upload_url;
-    const s3Key = uploadUrlResponse.s3_key;
-    console.log(`Upload URL issued (s3_key=${s3Key}).`);
+export class BulkUpsertCustomers {
+    static async execute() {
+        try {
+            const uploadUrlResponse = await call((cb) => bulkApi.bulkGenerateUploadUrl(OBJECT_TYPE, cb));
+            const uploadUrl = uploadUrlResponse.upload_url;
+            const s3Key = uploadUrlResponse.s3_key;
+            console.log(`Upload URL issued (s3_key=${s3Key}).`);
 
-    const putResponse = await fetch(uploadUrl, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/x-ndjson' },
-        body: ndjson
-    });
-    if (!putResponse.ok) {
-        throw new Error(`Upload PUT failed: ${putResponse.status} ${putResponse.statusText}`);
-    }
-    console.log(`Uploaded ${customers.length} customers.`);
-
-    // The only submit difference vs. insert: operation = "upsert".
-    const request = new BulkJobRequest();
-    request.s3_key = s3Key;
-    request.operation = 'upsert';
-
-    const submitResponse = await call((cb) => bulkApi.bulkSubmitJob(OBJECT_TYPE, request, cb));
-    const jobId = submitResponse.bulk_job.job_id;
-    console.log(`Submitted upsert job ${jobId} (operation=${submitResponse.bulk_job.operation}).`);
-
-    const TERMINAL = ['succeeded', 'partial_success', 'failed', 'cancelled'];
-    let job = submitResponse.bulk_job;
-    while (!TERMINAL.includes(job.status)) {
-        await sleep(3000);
-        const jobResponse = await call((cb) => bulkApi.bulkGetJob(OBJECT_TYPE, jobId, cb));
-        job = jobResponse.bulk_job;
-        console.log(`  status=${job.status} processed=${job.processed_records ?? 0}/${job.total_records ?? '?'}`);
-    }
-
-    console.log(`\nJob ${jobId} finished: ${job.status}`);
-    console.log(`  success=${job.success_count} failed=${job.fail_count} duplicate=${job.duplicate_count}`);
-
-    // On upsert, each successful record tells you whether it created or replaced a
-    // customer via the "action" field (inserted | updated).
-    console.log('\nPer-record actions:');
-    let cursor;
-    do {
-        const opts = { status: 'success', limit: 100 };
-        if (cursor) opts.cursor = cursor;
-        const recordsResponse = await call((cb) => bulkApi.bulkGetJobRecords(OBJECT_TYPE, jobId, opts, cb));
-        for (const record of recordsResponse.records) {
-            console.log(`  [${record.merchant_record_id}] ${record.action} -> uc_id=${record.uc_id}`);
-        }
-        cursor = recordsResponse.next_cursor;
-    } while (cursor);
-
-    if (job.fail_count > 0) {
-        console.log('\nFailed records (an email_conflict means the line\'s email belongs to a different customer than the marker resolved to):');
-        cursor = undefined;
-        do {
-            const opts = { status: 'failed', limit: 100 };
-            if (cursor) opts.cursor = cursor;
-            const recordsResponse = await call((cb) => bulkApi.bulkGetJobRecords(OBJECT_TYPE, jobId, opts, cb));
-            for (const record of recordsResponse.records) {
-                console.log(`  line ${record.line_number} [${record.merchant_record_id}] ${record.error_code}: ${record.error_message}`);
+            const putResponse = await fetch(uploadUrl, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/x-ndjson' },
+                body: ndjson
+            });
+            if (!putResponse.ok) {
+                throw new Error(`Upload PUT failed: ${putResponse.status} ${putResponse.statusText}`);
             }
-            cursor = recordsResponse.next_cursor;
-        } while (cursor);
+            console.log(`Uploaded ${customers.length} customers.`);
+
+            // The only submit difference vs. insert: operation = "upsert".
+            const request = new BulkJobRequest();
+            request.s3_key = s3Key;
+            request.operation = 'upsert';
+
+            const submitResponse = await call((cb) => bulkApi.bulkSubmitJob(OBJECT_TYPE, request, cb));
+            const jobId = submitResponse.bulk_job.job_id;
+            console.log(`Submitted upsert job ${jobId} (operation=${submitResponse.bulk_job.operation}).`);
+
+            const TERMINAL = ['succeeded', 'partial_success', 'failed', 'cancelled'];
+            let job = submitResponse.bulk_job;
+            while (!TERMINAL.includes(job.status)) {
+                await sleep(3000);
+                const jobResponse = await call((cb) => bulkApi.bulkGetJob(OBJECT_TYPE, jobId, cb));
+                job = jobResponse.bulk_job;
+                console.log(`  status=${job.status} processed=${job.processed_records ?? 0}/${job.total_records ?? '?'}`);
+            }
+
+            console.log(`\nJob ${jobId} finished: ${job.status}`);
+            console.log(`  success=${job.success_count} failed=${job.fail_count} duplicate=${job.duplicate_count}`);
+
+            // On upsert, each successful record tells you whether it created or replaced a
+            // customer via the "action" field (inserted | updated).
+            console.log('\nPer-record actions:');
+            let cursor;
+            do {
+                const opts = { status: 'success', limit: 100 };
+                if (cursor) opts.cursor = cursor;
+                const recordsResponse = await call((cb) => bulkApi.bulkGetJobRecords(OBJECT_TYPE, jobId, opts, cb));
+                for (const record of recordsResponse.records) {
+                    console.log(`  [${record.merchant_record_id}] ${record.action} -> uc_id=${record.uc_id}`);
+                }
+                cursor = recordsResponse.next_cursor;
+            } while (cursor);
+
+            if (job.fail_count > 0) {
+                console.log('\nFailed records (an email_conflict means the line\'s email belongs to a different customer than the marker resolved to):');
+                cursor = undefined;
+                do {
+                    const opts = { status: 'failed', limit: 100 };
+                    if (cursor) opts.cursor = cursor;
+                    const recordsResponse = await call((cb) => bulkApi.bulkGetJobRecords(OBJECT_TYPE, jobId, opts, cb));
+                    for (const record of recordsResponse.records) {
+                        console.log(`  line ${record.line_number} [${record.merchant_record_id}] ${record.error_code}: ${record.error_message}`);
+                    }
+                    cursor = recordsResponse.next_cursor;
+                } while (cursor);
+            }
+        } catch (error) {
+            const detail = error && error.response && error.response.text ? error.response.text : (error.message || error);
+            console.error('Bulk upsert failed:', detail);
+        }
     }
 }
 
-main().catch((error) => {
-    const detail = error && error.response && error.response.text ? error.response.text : (error.message || error);
-    console.error('Bulk upsert failed:', detail);
-    process.exit(1);
-});
+// Optional: If you want to call the method
+// BulkUpsertCustomers.execute().then(() => {}).catch(error => console.error(error));

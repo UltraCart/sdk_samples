@@ -6,22 +6,22 @@ import {
 } from 'ultracart_rest_api_v2_typescript';
 import { orderApi } from '../api';
 
-class ProcessPayment {
-    /*
-     * OrderApi.processPayment() was designed to charge a customer for an order. It was created to work in tandem with
-     * duplicateOrder(), which does not accomplish payment on its own. The use-case for this method is to
-     * duplicate a customer's order and then charge them for it. duplicateOrder() does not charge the customer again,
-     * which is why processPayment() exists.
-     *
-     * These are the steps for cloning an existing order and charging the customer for it.
-     * 1. duplicateOrder
-     * 2. updateOrder (if you wish to change any part of it)
-     * 3. processPayment to charge the customer.
-     *
-     * As a reminder, if you wish to create a new order from scratch, use the CheckoutApi or ChannelPartnerApi.
-     * The OrderApi is for managing existing orders.
-     */
-    static async execute(): Promise<void> {
+/*
+ * OrderApi.processPayment() was designed to charge a customer for an order. It was created to work in tandem with
+ * duplicateOrder(), which does not accomplish payment on its own. The use-case for this method is to
+ * duplicate a customer's order and then charge them for it. duplicateOrder() does not charge the customer again,
+ * which is why processPayment() exists.
+ *
+ * These are the steps for cloning an existing order and charging the customer for it.
+ * 1. duplicateOrder
+ * 2. updateOrder (if you wish to change any part of it)
+ * 3. processPayment to charge the customer.
+ *
+ * As a reminder, if you wish to create a new order from scratch, use the CheckoutApi or ChannelPartnerApi.
+ * The OrderApi is for managing existing orders.
+ */
+export class ProcessPayment {
+    public static async execute(): Promise<void> {
         const expansion = "items";   // for this example, we're going to change the items after we duplicate the order, so
                                      // the only expansion properties we need are the items.
                                      // See: https://www.ultracart.com/api/  for a list of all expansions.
@@ -114,5 +114,3 @@ class ProcessPayment {
         }
     }
 }
-
-export default ProcessPayment;

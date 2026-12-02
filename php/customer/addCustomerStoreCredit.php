@@ -20,9 +20,10 @@ use ultracart\v2\models\CustomerStoreCreditAddRequest;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$customer_api = CustomerApi::usingApiKey(Constants::API_KEY);
+$customer_api = Samples::getCustomerApi();
 
 
 $email = "test@ultracart.com";

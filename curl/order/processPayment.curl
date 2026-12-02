@@ -4,7 +4,7 @@ curl -X POST "https://secure.ultracart.com/rest/v2/order/orders/DEMO-0009106283/
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \
   -H "X-UltraCart-Api-Version: 2017-03-01" \
-  -H "x-ultracart-simple-key: 976892e9c788c00199a693ade98001004b139b72bb4d470199a693ade9800100"
+  -H "x-ultracart-simple-key: 8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100"
 ```
 
 **Response Headers**

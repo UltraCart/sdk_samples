@@ -5,7 +5,7 @@ require_relative '../constants'
 # an auto order with no items, the original_order is used for shipping, billing, and payment information.
 # Once you have your empty auto order, add items to it and call updateAutoOrder.
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # see https://www.ultracart.com/api/#resource_auto_order.html for list
 expand = "items,items.future_schedules,original_order,rebill_orders"

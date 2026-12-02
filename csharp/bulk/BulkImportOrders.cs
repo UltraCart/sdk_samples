@@ -1,4 +1,4 @@
-// Bulk import orders — end-to-end lifecycle.
+// Bulk import orders: end-to-end lifecycle.
 //
 // The bulk API is a throughput multiplier for the per-record REST endpoints: you
 // upload an NDJSON file of records, submit one job, then poll it to completion.
@@ -31,7 +31,7 @@ namespace SdkSample.bulk
     {
         private const string ObjectType = "order";
 
-        // Terminal job statuses — poll until the job reports one of these. Status is a
+        // Terminal job statuses: poll until the job reports one of these. Status is a
         // generated enum on the SDK model (Partialsuccess == the wire's "partial_success").
         private static readonly BulkJob.StatusEnum[] TerminalStatuses =
         {
@@ -60,11 +60,11 @@ namespace SdkSample.bulk
 
         private static void RunBulkImport()
         {
-            BulkApi bulkApi = Samples.GetBulkApi();
+            BulkApi bulkApi = new BulkApi(Constants.ApiKey);
 
             // --- 1. Build the NDJSON payload -----------------------------------------
             // Each line is exactly what POST /rest/v2/order accepts, PLUS a top-level
-            // _merchant_record_id — the bulk-surface dedupe key. Use a STABLE value derived
+            // _merchant_record_id: the bulk-surface dedupe key. Use a STABLE value derived
             // from your source system (e.g. the legacy order id), NOT a fresh UUID, so that
             // re-running a fixed file collapses to the original landing instead of re-inserting.
             //
@@ -110,7 +110,7 @@ namespace SdkSample.bulk
             };
 
             // NDJSON = one minified JSON object per line, LF-separated. Do NOT wrap the records
-            // in a JSON array and do NOT pretty-print — the worker parses the file line by line.
+            // in a JSON array and do NOT pretty-print; the worker parses the file line by line.
             var lines = new List<string>();
             foreach (var order in orders)
             {
@@ -173,7 +173,7 @@ namespace SdkSample.bulk
         }
 
         // Poll the job until it reaches a terminal status. Bulk endpoints sit behind their own
-        // rate-limit bucket, so polling does not consume your normal REST budget — but still poll
+        // rate-limit bucket, so polling does not consume your normal REST budget, but still poll
         // politely, and bound the loop (~20 tries) so a stuck job can't hang the sample.
         private static BulkJob PollUntilTerminal(BulkApi bulkApi, string jobId, BulkJob job)
         {

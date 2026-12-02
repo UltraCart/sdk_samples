@@ -9,6 +9,7 @@ ini_set('display_errors', 1);
  */
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
 $auto_order_api = AutoOrderApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 

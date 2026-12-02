@@ -16,42 +16,47 @@ import {orderApi} from '../api.js';
  * Possible Errors:
  * order_id does not start with the merchant id -> "Path parameter 'order_id' does not start with the merchant id.  Check your parameter value and call log."
  */
-export async function execute() {
-    const orderId = "DEMO-0009104976";
+export class GetOrderEmails {
+    static async execute() {
+        const orderId = "DEMO-0009104976";
 
-    try {
-        const response = await new Promise((resolve, reject) => {
-            orderApi.getOrderEmails(
-                orderId
-                , function (error, data, response) {
-                    if (error) {
-                        reject(error);
-                    } else {
-                        resolve(data);
-                    }
-                });
-        });
+        try {
+            const response = await new Promise((resolve, reject) => {
+                orderApi.getOrderEmails(
+                    orderId
+                    , function (error, data, response) {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(data);
+                        }
+                    });
+            });
 
-        const emails = response.emails || [];
+            const emails = response.emails || [];
 
-        if (emails.length === 0) {
-            console.log('No emails were sent for this order.');
-            return;
+            if (emails.length === 0) {
+                console.log('No emails were sent for this order.');
+                return;
+            }
+
+            for (const email of emails) {
+                console.log(email.send_dts + ' - ' + email.email + ' - ' + email.subject);
+
+                const status = [];
+                if (email.delivered) status.push('delivered ' + email.delivery_dts);
+                if (email.opened) status.push('opened ' + email.opened_dts);
+                if (email.clicked) status.push('clicked ' + email.clicked_dts);
+                if (email.skipped) status.push('skipped: ' + email.skip_reason);
+                if (email.bounce_type) status.push('bounced ' + email.bounce_type + '/' + email.bounce_sub_type);
+
+                console.log('    ' + (status.length ? status.join(', ') : 'no delivery events recorded'));
+            }
+        } catch (error) {
+            console.error('Error fetching order emails:', error);
         }
-
-        for (const email of emails) {
-            console.log(email.send_dts + ' - ' + email.email + ' - ' + email.subject);
-
-            const status = [];
-            if (email.delivered) status.push('delivered ' + email.delivery_dts);
-            if (email.opened) status.push('opened ' + email.opened_dts);
-            if (email.clicked) status.push('clicked ' + email.clicked_dts);
-            if (email.skipped) status.push('skipped: ' + email.skip_reason);
-            if (email.bounce_type) status.push('bounced ' + email.bounce_type + '/' + email.bounce_sub_type);
-
-            console.log('    ' + (status.length ? status.join(', ') : 'no delivery events recorded'));
-        }
-    } catch (error) {
-        console.error('Error fetching order emails:', error);
     }
 }
+
+// Optional: If you want to call the method
+// GetOrderEmails.execute().then(() => {}).catch(error => console.error(error));

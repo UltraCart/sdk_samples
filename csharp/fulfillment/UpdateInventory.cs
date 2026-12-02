@@ -26,7 +26,7 @@ namespace SdkSample.fulfillment
         public static void Execute()
         {
             string distributionCenterCode = "RAMI";
-            FulfillmentApi fulfillmentApi = Samples.GetFulfillmentApi();
+            FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.ApiKey);
 
             string sku = "9780982021361";
             int quantity = 9;

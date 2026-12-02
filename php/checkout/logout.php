@@ -12,7 +12,7 @@ require_once '../constants.php';
 // see login sdk_sample for logging in help.
 // For new carts, getCart() is used.  For existing carts, getCartByCartId($cart_id) is used.
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 // Note: customer_profile is a required expansion for login to work properly
 $expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes";

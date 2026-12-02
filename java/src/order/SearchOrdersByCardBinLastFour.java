@@ -34,7 +34,7 @@ public class SearchOrdersByCardBinLastFour {
      * own gateway or chargeback record.
      */
     public static void execute() throws ApiException {
-        OrderApi orderApi = new OrderApi(Constants.API_KEY);
+        OrderApi orderApi = new OrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
         String expansion = "summary,payment,billing";
 
         // Search #1 - reconcile a dispute using the card and a payment date window.

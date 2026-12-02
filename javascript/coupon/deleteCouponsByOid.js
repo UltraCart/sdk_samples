@@ -1,11 +1,11 @@
 import {couponApi} from '../api.js';
 
-export class DeleteCouponByOid {
+export class DeleteCouponsByOid {
     /**
      * Deletes a specific coupon using the UltraCart API
      */
     static async execute() {
-        console.log("--- DeleteCouponByOid ---");
+        console.log("--- DeleteCouponsByOid ---");
 
         const expand = undefined; // coupons do not have expansions.
 

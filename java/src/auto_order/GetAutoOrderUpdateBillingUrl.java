@@ -15,7 +15,7 @@ public class GetAutoOrderUpdateBillingUrl {
 
         try {
             // Create auto order API instance using API key
-            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY);
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             int autoOrderOid = 123456789; // If you don't know the oid, use getAutoOrdersByQuery for retrieving auto orders
 

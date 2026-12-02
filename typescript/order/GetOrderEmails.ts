@@ -20,34 +20,36 @@ import {
  * Possible Errors:
  * order_id does not start with the merchant id -> "Path parameter 'order_id' does not start with the merchant id.  Check your parameter value and call log."
  */
-export async function execute(): Promise<void> {
-    const orderId = "DEMO-0009104976";
+export class GetOrderEmails {
+    public static async execute(): Promise<void> {
+        const orderId = "DEMO-0009104976";
 
-    try {
-        const response: OrderEmailsResponse = await orderApi.getOrderEmails({
-            orderId: orderId
-        });
+        try {
+            const response: OrderEmailsResponse = await orderApi.getOrderEmails({
+                orderId: orderId
+            });
 
-        const emails: OrderEmail[] = response.emails || [];
+            const emails: OrderEmail[] = response.emails || [];
 
-        if (emails.length === 0) {
-            console.log('No emails were sent for this order.');
-            return;
+            if (emails.length === 0) {
+                console.log('No emails were sent for this order.');
+                return;
+            }
+
+            for (const email of emails) {
+                console.log(`${email.send_dts} - ${email.email} - ${email.subject}`);
+
+                const status: string[] = [];
+                if (email.delivered) status.push(`delivered ${email.delivery_dts}`);
+                if (email.opened) status.push(`opened ${email.opened_dts}`);
+                if (email.clicked) status.push(`clicked ${email.clicked_dts}`);
+                if (email.skipped) status.push(`skipped: ${email.skip_reason}`);
+                if (email.bounce_type) status.push(`bounced ${email.bounce_type}/${email.bounce_sub_type}`);
+
+                console.log(`    ${status.length ? status.join(', ') : 'no delivery events recorded'}`);
+            }
+        } catch (error) {
+            console.error('Error fetching order emails:', error);
         }
-
-        for (const email of emails) {
-            console.log(`${email.send_dts} - ${email.email} - ${email.subject}`);
-
-            const status: string[] = [];
-            if (email.delivered) status.push(`delivered ${email.delivery_dts}`);
-            if (email.opened) status.push(`opened ${email.opened_dts}`);
-            if (email.clicked) status.push(`clicked ${email.clicked_dts}`);
-            if (email.skipped) status.push(`skipped: ${email.skip_reason}`);
-            if (email.bounce_type) status.push(`bounced ${email.bounce_type}/${email.bounce_sub_type}`);
-
-            console.log(`    ${status.length ? status.join(', ') : 'no delivery events recorded'}`);
-        }
-    } catch (error) {
-        console.error('Error fetching order emails:', error);
     }
 }

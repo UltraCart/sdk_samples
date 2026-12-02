@@ -21,7 +21,7 @@ public class PauseAutoOrder {
      *
      */
     public static void execute() {
-        AutoOrderApi autoOrderApi = new AutoOrderApi(common.Constants.API_KEY);
+        AutoOrderApi autoOrderApi = new AutoOrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
         String expand = "items"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
         int autoOrderOid = 123456789; // get an auto order and update it. There are many ways to retrieve an auto order.

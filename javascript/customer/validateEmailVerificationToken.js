@@ -10,7 +10,7 @@ export class ValidateEmailVerificationToken {
      *
      * Notice that GetEmailVerificationToken requires both the email and password.
      */
-    static async Execute() {
+    static async execute() {
         const email = "test@ultracart.com";
         const password = "squirrel";
 
@@ -63,3 +63,6 @@ export class ValidateEmailVerificationToken {
         }
     }
 }
+
+// Optional: If you want to call the method
+// ValidateEmailVerificationToken.execute().then(() => {}).catch(error => console.error(error));

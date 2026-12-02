@@ -11,7 +11,7 @@ public class DeleteReview {
     *
     */
    public static void execute() throws ApiException {
-       ItemApi itemApi = new ItemApi(Constants.API_KEY);
+       ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
        int merchantItemOid = 123456;
        int reviewOid = 987654;
        itemApi.deleteReview(reviewOid, merchantItemOid);

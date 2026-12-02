@@ -9,7 +9,7 @@ import com.ultracart.admin.v2.util.ApiException;
 */
 public class ResendReceipt {
    public static void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104436";
 

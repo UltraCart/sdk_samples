@@ -64,4 +64,4 @@ export class UpdateAutoOrder {
 }
 
 // Example of how to call the method
-UpdateAutoOrder.execute().catch(console.error);
+// UpdateAutoOrder.execute().catch(console.error);

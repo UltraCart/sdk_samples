@@ -15,7 +15,7 @@ import com.ultracart.admin.v2.util.ApiException;
  */
 public class RefundOrder {
     public static void execute() throws ApiException {
-        OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+        OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
         // for the refund, I only need the items expanded to adjust their quantities.
         // See: https://www.ultracart.com/api/ for a list of all expansions.

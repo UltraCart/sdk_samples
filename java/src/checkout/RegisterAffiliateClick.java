@@ -11,7 +11,7 @@ public class RegisterAffiliateClick {
         // Reference Implementation: https://github.com/UltraCart/responsive_checkout
         // Records an affiliate click.
 
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         RegisterAffiliateClickRequest clickRequest = new RegisterAffiliateClickRequest();
         

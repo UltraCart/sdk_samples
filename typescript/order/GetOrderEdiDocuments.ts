@@ -10,20 +10,22 @@ import {
  * Possible Errors:
  * Order.channelPartnerOid is null -> "Order is not associated with an EDI channel partner."
  */
-export async function execute(): Promise<void> {
-    const orderId = "DEMO-0009104976";
+export class GetOrderEdiDocuments {
+    public static async execute(): Promise<void> {
+        const orderId = "DEMO-0009104976";
 
-    try {
-        const response: OrderEdiDocumentsResponse = await orderApi.getOrderEdiDocuments({
-            orderId: orderId
-        });
+        try {
+            const response: OrderEdiDocumentsResponse = await orderApi.getOrderEdiDocuments({
+                orderId: orderId
+            });
 
-        const documents: OrderEdiDocument[] = response.ediDocuments || [];
+            const documents: OrderEdiDocument[] = response.ediDocuments || [];
 
-        for (const doc of documents) {
-            console.log(JSON.stringify(doc, null, 2));
+            for (const doc of documents) {
+                console.log(JSON.stringify(doc, null, 2));
+            }
+        } catch (error) {
+            console.error('Error fetching EDI documents:', error);
         }
-    } catch (error) {
-        console.error('Error fetching EDI documents:', error);
     }
 }

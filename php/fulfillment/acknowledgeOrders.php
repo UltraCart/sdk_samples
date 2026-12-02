@@ -35,6 +35,7 @@ ini_set('display_errors', 1);
 use ultracart\v2\ApiException;
 
 require_once '../vendor/autoload.php';
+require_once '../samples.php';
 
 $distribution_center_code = 'RAMI';
 $fulfillment_api = Samples::getFulfillmentApi();

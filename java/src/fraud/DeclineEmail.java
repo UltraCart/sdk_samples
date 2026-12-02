@@ -13,7 +13,7 @@ public class DeclineEmail {
     public static void execute() {
         System.out.println("--- DeclineEmail ---");
         try {
-            FraudApi fraudApi = new FraudApi(Constants.API_KEY);
+            FraudApi fraudApi = new FraudApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             FraudDeclineEmailRequest declineRequest = new FraudDeclineEmailRequest();
             declineRequest.setEmail("chargeback-charlie@example.com");

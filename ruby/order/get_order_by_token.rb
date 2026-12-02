@@ -1,7 +1,7 @@
 require 'ultracart_api'
 require_relative '../constants'
 
-# OrderApi.getOrderByToken() was created for use within a custom thank-you page.  The built-in StoreFront
+# OrderApi.get_order_by_token() was created for use within a custom thank-you page.  The built-in StoreFront
 # thank you page displays the customer receipt and allows for unlimited customization.  However, many
 # merchants wish to process the receipt page on their own servers to do custom processing.
 #
@@ -10,7 +10,7 @@ require_relative '../constants'
 # When setting up a custom thank-you url in the StoreFronts, you will provide a query parameter that will hold
 # this order token.  You many extract that from the $_GET object, then turn around and call getOrderByToken
 # to get the order object.
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # The expansion variable instructs UltraCart how much information to return.  The order object is large and
 # while it's easily manageable for a single order, when querying thousands of orders, is useful to reduce

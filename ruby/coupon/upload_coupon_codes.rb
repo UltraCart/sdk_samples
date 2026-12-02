@@ -7,7 +7,7 @@ require_relative '../constants'
 # merchant can then upload those codes with this method.
 
 # Initialize the coupon API
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 coupon_oid = 12345678  # if you don't know your coupon_oid, use generateOneTimeCodesByMerchantCode.  same results
 
 codes_request = UltracartClient::UploadCouponCodesRequest.new

@@ -5,7 +5,7 @@ require_relative '../constants'
 # OrderApi.get_order() call, but allows for a restricted permission set.  The channel partner api assumes
 # a tie to a Channel Partner and only allows retrieval of orders created by that Channel Partner.
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # The expansion variable instructs UltraCart how much information to return.  The order object is large and
 # while it's easily manageable for a single order, when querying thousands of orders, is useful to reduce

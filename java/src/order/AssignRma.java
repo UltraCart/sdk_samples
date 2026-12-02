@@ -20,7 +20,7 @@ public class AssignRma {
        before it can be found with that call.
     */
    public static void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104390";
        String expansion = "item,summary,billing,shipping"; // see www.ultracart.com/api/ for all expansion fields

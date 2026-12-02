@@ -5,8 +5,8 @@
 // initialization code
 $method = 'CouponApi->getCoupon';
 require_once './vendor/autoload.php';
-$simple_key = '109ee846ee69f50177018ab12f008a00748a25aa28dbdc0177018ab12f008a00';
-$coupon_api = ultracart\v2\api\CouponApi::usingApiKey($simple_key, 30, false, false);
+require_once './constants.php';
+$coupon_api = ultracart\v2\api\CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 ?>
 
 <html>

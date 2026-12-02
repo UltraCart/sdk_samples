@@ -9,7 +9,7 @@ export class UpdateCustomer {
      * Inserts a sample customer, updates their billing address,
      * and then deletes the sample customer
      */
-    public static async Execute(): Promise<void> {
+    public static async execute(): Promise<void> {
         try {
             // Insert a sample customer and get their OID
             const customerOid: number = await CustomerFunctions.insertSampleCustomer();
@@ -50,3 +50,6 @@ export class UpdateCustomer {
         }
     }
 }
+
+// Optional: If you want to call the method
+// UpdateCustomer.execute().then(() => {}).catch(error => console.error(error));

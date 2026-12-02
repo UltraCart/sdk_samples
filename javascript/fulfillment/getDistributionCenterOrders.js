@@ -21,7 +21,7 @@ export class GetDistributionCenterOrders {
         DistributionCentersResponse result = fulfillmentApi.GetDistributionCenters();
         Console.WriteLine(result);
     */
-    static async Execute() {
+    static async execute() {
         try {
             const acknowledgedOrders = [];
             const distributionCenterCode = "RAMI";
@@ -69,3 +69,6 @@ export class GetDistributionCenterOrders {
         }
     }
 }
+
+// Optional: If you want to call the method
+// GetDistributionCenterOrders.execute().then(() => {}).catch(error => console.error(error));

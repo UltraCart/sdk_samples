@@ -1,9 +1,11 @@
 import {
+    AffiliateApi,
     ApiClient,
     AutoOrderApi,
     BulkApi,
     ChannelPartnerApi,
     CheckoutApi,
+    ConversationEmbedApi,
     CouponApi,
     CustomerApi,
     FraudApi,
@@ -18,10 +20,12 @@ apiClient.defaultHeaders['X-UltraCart-Api-Version'] = '2017-03-01';
 apiClient.authentications.ultraCartSimpleApiKey.apiKey = apiKey;
 // console.log('apiClient', apiClient);
 
+export const affiliateApi = new AffiliateApi(apiClient);
 export const autoOrderApi = new AutoOrderApi(apiClient);
 export const bulkApi = new BulkApi(apiClient);
 export const channelPartnerApi = new ChannelPartnerApi(apiClient);
 export const checkoutApi = new CheckoutApi(apiClient);
+export const conversationEmbedApi = new ConversationEmbedApi(apiClient);
 export const couponApi = new CouponApi(apiClient);
 export const customerApi = new CustomerApi(apiClient);
 export const fraudApi = new FraudApi(apiClient);

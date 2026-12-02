@@ -16,7 +16,7 @@ public class GetStateProvincesForCountry {
      * Reference Implementation: https://github.com/UltraCart/responsive_checkout
      */
     public static void execute() throws ApiException {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String countryCode = "US";
 

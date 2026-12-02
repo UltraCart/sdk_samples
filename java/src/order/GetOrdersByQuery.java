@@ -21,7 +21,7 @@ public class GetOrdersByQuery {
      * So we will simply use a large time frame to ensure we query all rejections.
      */
     public static void execute() throws ApiException {
-        OrderApi orderApi = new OrderApi(Constants.API_KEY);
+        OrderApi orderApi = new OrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         List<Order> orders = new ArrayList<>();
 

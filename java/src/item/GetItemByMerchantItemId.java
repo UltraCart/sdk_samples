@@ -16,7 +16,7 @@ public class GetItemByMerchantItemId {
 
     try {
       String itemId = ItemFunctions.insertSampleItem();
-      ItemApi itemApi = new ItemApi(Constants.API_KEY);
+      ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
       // The real devil in the getItem calls is the expansion, making sure you return everything you need without
       // returning everything since these objects are extremely large.

@@ -43,7 +43,7 @@ def find_item(auto_order, item_id)
   (auto_order.items || []).find { |i| i.original_item_id == item_id }
 end
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # 1. Fetch the full auto-order with items expansion. We need every field on
 #    every item so we can PUT them back unchanged.

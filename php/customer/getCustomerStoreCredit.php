@@ -20,7 +20,7 @@ require_once './customer_functions.php'; // <-- see this file for details
 
 try {
 
-    $customer_api = CustomerApi::usingApiKey(Constants::API_KEY);
+    $customer_api = Samples::getCustomerApi();
 
     // create a customer
     $customer_oid = insertSampleCustomer();

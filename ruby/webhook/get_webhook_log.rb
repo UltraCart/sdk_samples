@@ -6,7 +6,7 @@ require_relative '../constants'
 # from the results of getWebhooks() and the request_id can be found from getWebhookLogSummaries().  see those examples
 # if needed.
 
-webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY)
+webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 webhook_oid = 123456789 # call getWebhooks if you don't know this.
 request_id = '987654321'  # call getWebhookLogSummaries if you don't know this.

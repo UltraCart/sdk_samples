@@ -48,7 +48,7 @@ state = "denmark"  # this is whatever you used when you created your authorize u
 code = params['code']  # Assuming this is running in a web framework that provides params
 refresh_token = nil
 
-oauth_api = UltracartClient::OauthApi.new_using_api_key(Constants::API_KEY)
+oauth_api = UltracartClient::OauthApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 api_response = oauth_api.oauth_access_token(client_id, grant_type, code, redirect_url, refresh_token)
 
 # api_response is an OauthTokenResponse object.

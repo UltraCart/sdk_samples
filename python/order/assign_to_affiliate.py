@@ -1,5 +1,5 @@
 """
-OrderApi.assignToAffiliate() will assign an affiliate and (optionally) affiliate sub_id to an order.
+OrderApi.assign_to_affiliate() will assign an affiliate and (optionally) affiliate sub_id to an order.
 You may do this manually in the backend here:
 At https://secure.ultracart.com/merchant/orderprocessing/util/reviewOrdersLoad.do
 click on a single order, then from the left menu, choose Tools -> Assign to Affiliate

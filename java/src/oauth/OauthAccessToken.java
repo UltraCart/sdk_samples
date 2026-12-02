@@ -53,7 +53,7 @@ public class OauthAccessToken {
         String refreshToken = null;
         String deviceCode = null; // only used for the device authorization grant
 
-        OauthApi oauthApi = new OauthApi(Constants.API_KEY);
+        OauthApi oauthApi = new OauthApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
         OauthTokenResponse apiResponse = oauthApi.oauthAccessToken(clientId, grantType, code, redirectUrl, refreshToken, deviceCode);
 
         // apiResponse is an OauthTokenResponse object

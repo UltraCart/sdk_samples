@@ -22,34 +22,36 @@ import {
  * Possible Errors:
  * order_id does not start with the merchant id -> "Path parameter 'order_id' does not start with the merchant id.  Check your parameter value and call log."
  */
-export async function execute(): Promise<void> {
-    const orderId = "DEMO-0009104976";
+export class GetOrderCustomerActivity {
+    public static async execute(): Promise<void> {
+        const orderId = "DEMO-0009104976";
 
-    try {
-        const response: OrderCustomerActivityResponse = await orderApi.getOrderCustomerActivity({
-            orderId: orderId
-        });
+        try {
+            const response: OrderCustomerActivityResponse = await orderApi.getOrderCustomerActivity({
+                orderId: orderId
+            });
 
-        console.log(`Customer activity for: ${response.email}`);
+            console.log(`Customer activity for: ${response.email}`);
 
-        const customerActivity: CustomerActivity | undefined = response.customer_activity;
+            const customerActivity: CustomerActivity | undefined = response.customer_activity;
 
-        if (!customerActivity) {
-            console.log('No customer activity found for this order.');
-            return;
+            if (!customerActivity) {
+                console.log('No customer activity found for this order.');
+                return;
+            }
+
+            console.log(`Globally unsubscribed: ${customerActivity.global_unsubscribed}`);
+            console.log(`Spam complaint: ${customerActivity.spam_complaint}`);
+
+            const activities: Activity[] = customerActivity.activities || [];
+
+            for (const activity of activities) {
+                const timestamp = activity.ts ? new Date(activity.ts).toISOString() : 'unknown';
+                console.log(`${timestamp} - ${activity.type} - ${activity.action}`
+                    + (activity.subject ? ` - ${activity.subject}` : ''));
+            }
+        } catch (error) {
+            console.error('Error fetching customer activity:', error);
         }
-
-        console.log(`Globally unsubscribed: ${customerActivity.global_unsubscribed}`);
-        console.log(`Spam complaint: ${customerActivity.spam_complaint}`);
-
-        const activities: Activity[] = customerActivity.activities || [];
-
-        for (const activity of activities) {
-            const timestamp = activity.ts ? new Date(activity.ts).toISOString() : 'unknown';
-            console.log(`${timestamp} - ${activity.type} - ${activity.action}`
-                + (activity.subject ? ` - ${activity.subject}` : ''));
-        }
-    } catch (error) {
-        console.error('Error fetching customer activity:', error);
     }
 }

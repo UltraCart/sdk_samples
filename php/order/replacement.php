@@ -2,6 +2,7 @@
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 /*
  * The use-case for replacement() is to create another order for a customer to replace the items of the existing
@@ -17,7 +18,7 @@ use ultracart\v2\api\OrderApi;
 use ultracart\v2\models\OrderReplacement;
 use ultracart\v2\models\OrderReplacementItem;
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 // Step 1. Replace the order
 $order_id_to_replace = 'DEMO-0009104436';

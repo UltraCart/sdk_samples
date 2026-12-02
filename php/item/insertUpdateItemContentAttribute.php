@@ -26,9 +26,10 @@ use ultracart\v2\api\ItemApi;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$item_api = ItemApi::usingApiKey(Constants::API_KEY);
+$item_api = Samples::getItemApi();
 $merchant_item_oid = 12345;
 
 $attribute = new \ultracart\v2\models\ItemContentAttribute();

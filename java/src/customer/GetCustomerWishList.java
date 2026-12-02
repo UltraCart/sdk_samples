@@ -25,7 +25,7 @@ public class GetCustomerWishList {
      */
     public static void execute() {
         try {
-            CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+            CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             // create a few items first.
             int firstItemOid = ItemFunctions.insertSampleItemAndGetOid();

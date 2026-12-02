@@ -1,7 +1,7 @@
-// Bulk upsert customers — end-to-end lifecycle with operation="upsert".
+// Bulk upsert customers: end-to-end lifecycle with operation="upsert".
 //
 // "upsert" creates a customer when none is found and otherwise replaces the
-// existing one (a full-record replace, identical to PUT /rest/v2/customer — a
+// existing one (a full-record replace, identical to PUT /rest/v2/customer; a
 // field you omit is cleared, it is not a partial merge). Upsert is customer-only
 // in v1; submitting operation="upsert" to /rest/v2/bulk/order is a 400.
 //
@@ -141,7 +141,7 @@ export class BulkUpsertCustomers {
 
     /**
      * Raw HTTP PUT of the NDJSON bytes to the presigned S3 URL. This step does NOT
-     * go through the SDK — it is a direct upload to S3. Uses Node's built-in https
+     * go through the SDK; it is a direct upload to S3. Uses Node's built-in https
      * client so the sample type-checks with only @types/node (no DOM lib required).
      */
     private static putBytes(uploadUrl: string, body: string): Promise<void> {

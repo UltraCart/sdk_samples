@@ -15,7 +15,7 @@ public class GetChannelPartnerOrder {
 
         try {
             // Create channel partner API instance using API key
-            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY);
+            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
             // The expansion variable instructs UltraCart how much information to return.  The order object is large and
             // while it's easily manageable for a single order, when querying thousands of orders, is useful to reduce

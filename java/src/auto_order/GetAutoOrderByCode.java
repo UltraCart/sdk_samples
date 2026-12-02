@@ -76,7 +76,7 @@ public class GetAutoOrderByCode {
         
         try {
             // Create auto order API instance using API key
-            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY);
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
             
             String expand = "items,items.future_schedules,original_order,rebill_orders"; // contact us if you're unsure what you need
             String code = "RT2A9CBSX9";

@@ -17,43 +17,48 @@ import {orderApi} from '../api.js';
  * Possible Errors:
  * order_id does not start with the merchant id -> "Path parameter 'order_id' does not start with the merchant id.  Check your parameter value and call log."
  */
-export async function execute() {
-    const orderId = "DEMO-0009104976";
+export class GetOrderCustomerActivity {
+    static async execute() {
+        const orderId = "DEMO-0009104976";
 
-    try {
-        const response = await new Promise((resolve, reject) => {
-            orderApi.getOrderCustomerActivity(
-                orderId
-                , function (error, data, response) {
-                    if (error) {
-                        reject(error);
-                    } else {
-                        resolve(data);
-                    }
-                });
-        });
+        try {
+            const response = await new Promise((resolve, reject) => {
+                orderApi.getOrderCustomerActivity(
+                    orderId
+                    , function (error, data, response) {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(data);
+                        }
+                    });
+            });
 
-        console.log('Customer activity for: ' + response.email);
+            console.log('Customer activity for: ' + response.email);
 
-        const customerActivity = response.customer_activity;
+            const customerActivity = response.customer_activity;
 
-        if (!customerActivity) {
-            console.log('No customer activity found for this order.');
-            return;
+            if (!customerActivity) {
+                console.log('No customer activity found for this order.');
+                return;
+            }
+
+            console.log('Globally unsubscribed: ' + customerActivity.global_unsubscribed);
+            console.log('Spam complaint: ' + customerActivity.spam_complaint);
+
+            const activities = customerActivity.activities || [];
+
+            for (const activity of activities) {
+                console.log(new Date(activity.ts).toISOString()
+                    + ' - ' + activity.type
+                    + ' - ' + activity.action
+                    + (activity.subject ? ' - ' + activity.subject : ''));
+            }
+        } catch (error) {
+            console.error('Error fetching customer activity:', error);
         }
-
-        console.log('Globally unsubscribed: ' + customerActivity.global_unsubscribed);
-        console.log('Spam complaint: ' + customerActivity.spam_complaint);
-
-        const activities = customerActivity.activities || [];
-
-        for (const activity of activities) {
-            console.log(new Date(activity.ts).toISOString()
-                + ' - ' + activity.type
-                + ' - ' + activity.action
-                + (activity.subject ? ' - ' + activity.subject : ''));
-        }
-    } catch (error) {
-        console.error('Error fetching customer activity:', error);
     }
 }
+
+// Optional: If you want to call the method
+// GetOrderCustomerActivity.execute().then(() => {}).catch(error => console.error(error));

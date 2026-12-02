@@ -53,14 +53,15 @@ use ultracart\v2\api\AutoOrderApi;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 // --------------------------------------------------------------------
 // Configuration
 // --------------------------------------------------------------------
 $order_id = $argv[1] ?? 'DEMO-0009104976';
 
-$order_api      = OrderApi::usingApiKey(Constants::API_KEY, false, false);
-$auto_order_api = AutoOrderApi::usingApiKey(Constants::API_KEY, false, false);
+$order_api      = Samples::getOrderApi();
+$auto_order_api = Samples::getAutoOrderApi();
 
 // Listing expansions individually (rather than relying on a catch-all) keeps
 // payload size predictable and makes it obvious what evidence each piece is

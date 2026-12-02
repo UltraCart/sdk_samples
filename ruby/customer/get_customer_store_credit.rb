@@ -16,7 +16,7 @@ require_relative './customer_functions'
 
 begin
   # Initialize the customer API
-  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Create a customer
   customer_oid = insert_sample_customer

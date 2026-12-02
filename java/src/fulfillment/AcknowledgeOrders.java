@@ -38,7 +38,7 @@ public class AcknowledgeOrders {
      */
     public static void execute() {
         String distributionCenterCode = "RAMI";
-        FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY);
+        FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         List<String> orderIds = new ArrayList<>();
         orderIds.add("DEMO-12345");

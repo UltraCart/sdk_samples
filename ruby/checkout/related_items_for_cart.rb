@@ -5,7 +5,7 @@ require_relative '../constants'
 # Retrieves items related to the items within the cart. Item relations are configured in the UltraCart backend.
 # See: https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/1377171/Related+Items
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 expansion = 'customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes'
 

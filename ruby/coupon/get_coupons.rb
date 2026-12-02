@@ -50,7 +50,7 @@ def get_coupons_chunk(coupon_api, offset = 0, limit = 200)
 end
 
 begin
-  coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+  coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
   coupons = []
 
   iteration = 1

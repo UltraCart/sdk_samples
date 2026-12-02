@@ -1,5 +1,4 @@
 import {
-    CustomerApi,
     EmailVerifyTokenRequest,
     EmailVerifyTokenResponse,
     EmailVerifyTokenValidateRequest,
@@ -17,7 +16,7 @@ export class ValidateEmailVerificationToken {
      *
      * Notice that GetEmailVerificationToken requires both the email and password.
      */
-    public static async Execute(): Promise<void> {
+    public static async execute(): Promise<void> {
         const email: string = "test@ultracart.com";
         const password: string = "squirrel";
 
@@ -54,3 +53,6 @@ export class ValidateEmailVerificationToken {
         }
     }
 }
+
+// Optional: If you want to call the method
+// ValidateEmailVerificationToken.execute().then(() => {}).catch(error => console.error(error));

@@ -1,5 +1,5 @@
-import { fraudApi } from "../api";
-import { FraudRuleFromOrderRequest } from 'ultracart_rest_api_v2_typescript';
+import {fraudApi} from '../api';
+import {FraudRuleFromOrderRequest} from 'ultracart_rest_api_v2_typescript';
 
 /**
  * establishFraudRulesFromOrder is a shortcut that derives fraud rules from an existing order.
@@ -11,32 +11,34 @@ import { FraudRuleFromOrderRequest } from 'ultracart_rest_api_v2_typescript';
  * Not every filter produces a rule; the order must actually have that attribute. For example an
  * order with no stored card data will not produce a credit card rule.
  */
-export async function establishFraudRulesFromOrder(): Promise<void> {
-  console.log(`--- ${establishFraudRulesFromOrder.name} ---`);
+export class EstablishFraudRulesFromOrder {
+    public static async execute(): Promise<void> {
+        console.log("--- establishFraudRulesFromOrder ---");
 
-  const request: FraudRuleFromOrderRequest = {
-    order_id: "DEMO-0009104434",
-    establish_email_filter: true,
-    establish_card_filter: true,
-    establish_ip_filter: true,
-    establish_address_filter: true,
-    failure_action: "Flag For Review",
-    auto_note: "Established from fraudulent order DEMO-0009104434",
-  };
+        const request: FraudRuleFromOrderRequest = {
+            order_id: "DEMO-0009104434",
+            establish_email_filter: true,
+            establish_card_filter: true,
+            establish_ip_filter: true,
+            establish_address_filter: true,
+            failure_action: "Flag For Review",
+            auto_note: "Established from fraudulent order DEMO-0009104434",
+        };
 
-  try {
-    const apiResponse = await fraudApi.establishFraudRulesFromOrder({ fraudRuleFromOrderRequest: request });
+        try {
+            const apiResponse = await fraudApi.establishFraudRulesFromOrder({fraudRuleFromOrderRequest: request});
 
-    const fraudRules = apiResponse.fraud_rules || [];
-    console.log(`Established ${fraudRules.length} rule(s) from the order:`);
-    fraudRules.forEach((fraudRule) => {
-      console.log(`  oid ${fraudRule.fraud_rule_oid} - ${fraudRule.rule_type} - ${fraudRule.auto_note || ''}`);
-    });
-  } catch (error) {
-    console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
-    console.error(error instanceof Error ? error.stack : error);
-  }
+            const fraudRules = apiResponse.fraud_rules || [];
+            console.log(`Established ${fraudRules.length} rule(s) from the order:`);
+            fraudRules.forEach((fraudRule) => {
+                console.log(`  oid ${fraudRule.fraud_rule_oid} - ${fraudRule.rule_type} - ${fraudRule.auto_note || ''}`);
+            });
+        } catch (error) {
+            console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
+            console.error(error instanceof Error ? error.stack : error);
+        }
+    }
 }
 
-// Optional: If you want to call the function
-// establishFraudRulesFromOrder().catch(console.error);
+// Optional: If you want to call the method
+// EstablishFraudRulesFromOrder.execute().then(() => {}).catch(error => console.error(error));

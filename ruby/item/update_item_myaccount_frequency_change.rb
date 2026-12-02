@@ -41,7 +41,7 @@ def print_settings(auto_order)
   puts "  Last step only: #{auto_order.auto_order_myaccount_frequency_last_step_only || false}"
 end
 
-item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 merchant_item_id = 'AUTOSHIP-30' # change_me: an item that uses automatic enrollment
 opts = {

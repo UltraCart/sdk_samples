@@ -14,7 +14,7 @@ public class Register {
      * Reference Implementation: https://github.com/UltraCart/responsive_checkout
      */
     public static void execute() throws ApiException {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         // Note: customer_profile is a required expansion for login to work properly
         String expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes";

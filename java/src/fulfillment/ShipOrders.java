@@ -33,7 +33,7 @@ public class ShipOrders {
 
     public static void execute() {
         String distributionCenterCode = "RAMI";
-        FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY);
+        FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         FulfillmentShipment shipment = new FulfillmentShipment();
         shipment.setOrderId("DEMO-12345");

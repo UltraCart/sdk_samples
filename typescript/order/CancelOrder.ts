@@ -12,10 +12,9 @@ import { BaseResponse } from 'ultracart_rest_api_v2_typescript';
 export class CancelOrder {
     /**
      * Attempts to cancel a specific order
-     * @param apiKey The API key for authentication
      * @returns Promise resolving to whether the order was successfully canceled
      */
-    public static async execute(apiKey: string): Promise<boolean> {
+    public static async execute(): Promise<boolean> {
         const orderId = "DEMO-0009104390";
 
         try {
@@ -41,9 +40,4 @@ export class CancelOrder {
     }
 }
 
-// Example usage
-async function cancelOrderExample() {
-    const apiKey = "your-api-key-here"; // Replace with actual API key
-    const result = await CancelOrder.execute(apiKey);
-    console.log(result ? "Order cancellation successful" : "Order cancellation failed");
-}
+// CancelOrder.execute().then(result => console.log(result ? "Order cancellation successful" : "Order cancellation failed"));

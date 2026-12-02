@@ -7,7 +7,7 @@
 require 'ultracart_api'
 require_relative '../constants'
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 expansion = "items,billing,shipping,coupons,checkout,payment,summary,taxes"
 # Possible Expansion Variables: (see https://www.ultracart.com/api/#resource_checkout.html

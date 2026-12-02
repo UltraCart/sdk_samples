@@ -11,10 +11,10 @@
 
 require 'json'
 require 'ultracart_api'
+require_relative '../constants'
 
-simple_key = '109ee846ee69f50177018ab12f008a00748a25aa28dbdc0177018ab12f008a00'
 # ao is short for 'auto order', and is used heavily below.
-ao_api = UltracartClient::AutoOrderApi.new_using_api_key(simple_key, false, false)
+ao_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 email = 'test@test.com'
 
 

@@ -1,5 +1,5 @@
 """
-OrderApi.adjustOrderTotal() takes a desired order total and performs goal-seeking to adjust all items and taxes
+OrderApi.adjust_order_total() takes a desired order total and performs goal-seeking to adjust all items and taxes
 appropriately.  This method was created for merchants dealing with Medicare and Medicaid.  When selling their
 medical devices, they would often run into limits approved by Medicare.  As such, they needed to adjust the
 order total to match the approved amount.  This is a convenience method to adjust individual items and their
