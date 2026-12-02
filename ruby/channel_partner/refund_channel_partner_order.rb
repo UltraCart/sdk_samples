@@ -6,7 +6,7 @@
 #    B. Set the refunded tax (if any)
 #    C. Set the refunded shipping
 # NOTE: refund amounts are positive numbers. If any item total cost is $20.00, a full refunded amount would also be positive $20.00
-# See the ChannelPartnerApi.getChannelPartnerOrder() sample for details on that method.
+# See the ChannelPartnerApi.get_channel_partner_order() sample for details on that method.
 
 require 'ultracart_api'
 require_relative '../constants'

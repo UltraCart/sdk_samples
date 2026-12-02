@@ -39,7 +39,7 @@ EOF
 curl -X POST "https://secure.ultracart.com/rest/v2/bulk/customer/upload-url" \
   -H "Accept: application/json" \
   -H "X-UltraCart-Api-Version: 2017-03-01" \
-  -H "x-ultracart-simple-key: fbfa455fa3bc2e019e456ffe06200100122d966fc28870019e456ffe08200100"
+  -H "x-ultracart-simple-key: 8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100"
 ```
 
 **Response Body**
@@ -89,7 +89,7 @@ curl -X POST "https://secure.ultracart.com/rest/v2/bulk/customer" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json; charset=utf-8" \
   -H "X-UltraCart-Api-Version: 2017-03-01" \
-  -H "x-ultracart-simple-key: fbfa455fa3bc2e019e456ffe06200100122d966fc28870019e456ffe08200100" \
+  -H "x-ultracart-simple-key: 8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100" \
   -d $'{
     "s3_key": "bulk-jobs/DEMO/48210300-1c9d-4a77-b3e1-janeexampleco.ndjson",
     "operation": "upsert"
@@ -125,7 +125,7 @@ cannot hang.
 **Request \[[Create API Key](https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/38688545/API+Simple+Key)\]**
 ```bash
 JOB_ID="BULK-CUSTOMER-01JC48210300A1C"
-KEY="fbfa455fa3bc2e019e456ffe06200100122d966fc28870019e456ffe08200100"
+KEY="8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100"
 
 for i in $(seq 1 20); do
   RESPONSE=$(curl -s -X GET "https://secure.ultracart.com/rest/v2/bulk/customer/$JOB_ID" \
@@ -179,7 +179,7 @@ with `status=success`, following `next_cursor` until it is null.
 curl -X GET "https://secure.ultracart.com/rest/v2/bulk/customer/BULK-CUSTOMER-01JC48210300A1C/records?status=success&limit=100" \
   -H "Accept: application/json" \
   -H "X-UltraCart-Api-Version: 2017-03-01" \
-  -H "x-ultracart-simple-key: fbfa455fa3bc2e019e456ffe06200100122d966fc28870019e456ffe08200100"
+  -H "x-ultracart-simple-key: 8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100"
 ```
 
 **Response Body**
@@ -215,7 +215,7 @@ is the insert-mode analog when the marker was not the email.)
 curl -X GET "https://secure.ultracart.com/rest/v2/bulk/customer/BULK-CUSTOMER-01JC48210300A1C/records?status=failed&limit=100" \
   -H "Accept: application/json" \
   -H "X-UltraCart-Api-Version: 2017-03-01" \
-  -H "x-ultracart-simple-key: fbfa455fa3bc2e019e456ffe06200100122d966fc28870019e456ffe08200100"
+  -H "x-ultracart-simple-key: 8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100"
 ```
 
 **Response Body**

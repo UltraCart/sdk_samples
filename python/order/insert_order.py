@@ -1,7 +1,7 @@
 """
- * Please do not use OrderApi.insertOrder()
+ * Please do not use OrderApi.insert_order()
  * This method was provided in the first release of our REST API.
- * It was replaced with our ChannelPartnerApi.importChannelPartnerOrder()
+ * It was replaced with our ChannelPartnerApi.import_channel_partner_order()
  *
  * Here are your options:
  * If you need to add regular orders that still require payment processing, use the CheckoutApi.

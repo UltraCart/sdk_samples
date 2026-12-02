@@ -30,7 +30,7 @@ Notes:
 curl -X GET "https://secure.ultracart.com/rest/v2/order/orders/DEMO-0009104436?_expand=item,shipping,summary,auto_order" \
   -H "Accept: application/json" \
   -H "X-UltraCart-Api-Version: 2017-03-01" \
-  -H "x-ultracart-simple-key: 55f7c4940f843d01a10c5d77f17001009dcc02345e79bd01a10c5d77f1700100"
+  -H "x-ultracart-simple-key: 8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100"
 ```
 
 **Response Body** (abbreviated: check these fields)
@@ -56,7 +56,7 @@ curl -X GET "https://secure.ultracart.com/rest/v2/order/orders/DEMO-0009104436?_
 curl -X GET "https://secure.ultracart.com/rest/v2/order/orders/DEMO-0009104436/refundable" \
   -H "Accept: application/json" \
   -H "X-UltraCart-Api-Version: 2017-03-01" \
-  -H "x-ultracart-simple-key: 55f7c4940f843d01a10c5d77f17001009dcc02345e79bd01a10c5d77f1700100"
+  -H "x-ultracart-simple-key: 8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100"
 ```
 
 **Response Body** (abbreviated)
@@ -87,7 +87,7 @@ curl -X PUT "https://secure.ultracart.com/rest/v2/order/orders/DEMO-0009104436/r
   -H "Accept: application/json" \
   -H "Content-Type: application/json; charset=utf-8" \
   -H "X-UltraCart-Api-Version: 2017-03-01" \
-  -H "x-ultracart-simple-key: 55f7c4940f843d01a10c5d77f17001009dcc02345e79bd01a10c5d77f1700100" \
+  -H "x-ultracart-simple-key: 8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100" \
   -d $'{
     "order_id": "DEMO-0009104436",
     "current_stage": "Shipping Department",

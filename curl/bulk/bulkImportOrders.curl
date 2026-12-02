@@ -43,7 +43,7 @@ Minimum viable order line: `_merchant_record_id`, `merchant_order_id`,
 curl -X POST "https://secure.ultracart.com/rest/v2/bulk/order/upload-url" \
   -H "Accept: application/json" \
   -H "X-UltraCart-Api-Version: 2017-03-01" \
-  -H "x-ultracart-simple-key: fbfa455fa3bc2e019e456ffe06200100122d966fc28870019e456ffe08200100"
+  -H "x-ultracart-simple-key: 8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100"
 ```
 
 **Response Headers**
@@ -108,7 +108,7 @@ curl -X POST "https://secure.ultracart.com/rest/v2/bulk/order" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json; charset=utf-8" \
   -H "X-UltraCart-Api-Version: 2017-03-01" \
-  -H "x-ultracart-simple-key: fbfa455fa3bc2e019e456ffe06200100122d966fc28870019e456ffe08200100" \
+  -H "x-ultracart-simple-key: 8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100" \
   -d $'{
     "s3_key": "bulk-jobs/DEMO/9a0da4e0-0380-4f11-8c21-1029384abcd0.ndjson",
     "operation": "insert"
@@ -155,7 +155,7 @@ but still poll politely.
 **Request \[[Create API Key](https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/38688545/API+Simple+Key)\]**
 ```bash
 JOB_ID="BULK-ORDER-01JC9A0DA4E00380F"
-KEY="fbfa455fa3bc2e019e456ffe06200100122d966fc28870019e456ffe08200100"
+KEY="8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100"
 
 for i in $(seq 1 20); do
   RESPONSE=$(curl -s -X GET "https://secure.ultracart.com/rest/v2/bulk/order/$JOB_ID" \
@@ -211,7 +211,7 @@ vocabulary in payloads.md, e.g. `invalid_currency`, `invalid_item`,
 curl -X GET "https://secure.ultracart.com/rest/v2/bulk/order/BULK-ORDER-01JC9A0DA4E00380F/records?status=failed&limit=100" \
   -H "Accept: application/json" \
   -H "X-UltraCart-Api-Version: 2017-03-01" \
-  -H "x-ultracart-simple-key: fbfa455fa3bc2e019e456ffe06200100122d966fc28870019e456ffe08200100"
+  -H "x-ultracart-simple-key: 8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100"
 ```
 
 **Response Body**

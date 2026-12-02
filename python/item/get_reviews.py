@@ -5,7 +5,7 @@ from ultracart.apis import ItemApi
 Retrieves all user reviews for an item.
 
 The merchant_item_oid is a unique identifier used by UltraCart.  If you do not know your item's oid, call
-ItemApi.getItemByMerchantItemId() to retrieve the item, and then it's oid $item->getMerchantItemOid()
+ItemApi.get_item_by_merchant_item_id() to retrieve the item, and then it's oid item.merchant_item_oid
 """
 
 # Initialize the Item API

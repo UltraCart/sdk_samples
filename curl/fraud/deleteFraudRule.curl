@@ -8,7 +8,7 @@ successful delete returns 204 No Content with an empty body.
 curl -X DELETE "https://secure.ultracart.com/rest/v2/fraud/rules/2706022" \
   -H "Accept: application/json" \
   -H "X-UltraCart-Api-Version: 2017-03-01" \
-  -H "x-ultracart-simple-key: fbfa455fa3bc2e019e456ffe06200100122d966fc28870019e456ffe08200100"
+  -H "x-ultracart-simple-key: 8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100"
 ```
 
 **Response Headers**

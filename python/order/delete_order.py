@@ -1,5 +1,5 @@
 """
-OrderApi.deleteOrder() deletes an order. While rejecting orders is often preferred for audit trails,
+OrderApi.delete_order() deletes an order. While rejecting orders is often preferred for audit trails,
 deleting test orders can help maintain a tidy order history.
 """
 

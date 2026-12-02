@@ -7,7 +7,7 @@ from samples import api_client
 # Enable error logging
 logging.basicConfig(level=logging.DEBUG)
 
-# OrderApi.processPayment() was designed to charge a customer for an order. It was created to work in tandem with
+# OrderApi.process_payment() was designed to charge a customer for an order. It was created to work in tandem with
 # duplicateOrder(), which does not accomplish payment on its own. The use-case for this method is to
 # duplicate a customer's order and then charge them for it. duplicateOrder() does not charge the customer again,
 # which is why processPayment() exists.

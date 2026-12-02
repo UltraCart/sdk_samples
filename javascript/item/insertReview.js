@@ -39,8 +39,8 @@ export class InsertReview {
             // We're using a review template from our development system and it will not work for you.
             // Once you have a review template, update your item either via our gui or the rest api.
             // GUI: secure.ultracart.com -> Home -> Items -> <your item> -> Edit -> Review tab
-            // Since we're using a sample item we just created above (line 17), we'll update via the rest api.
-            // The rest api requires the review template oid, which is found on the template screen (url on line 25 above)
+            // Since we're using a sample item we just created above, we'll update via the rest api.
+            // The rest api requires the review template oid, which is found on the template screen (url above)
 
             const reviewTemplateOid = 402;
             const reviews = {review_template_oid: reviewTemplateOid};

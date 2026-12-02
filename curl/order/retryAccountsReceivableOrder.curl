@@ -31,7 +31,7 @@ Requires SDK 4.1.260 or later when called through an SDK.
 curl -X GET "https://secure.ultracart.com/rest/v2/order/orders/DEMO-0009104436?_expand=auto_order" \
   -H "Accept: application/json" \
   -H "X-UltraCart-Api-Version: 2017-03-01" \
-  -H "x-ultracart-simple-key: 55f7c4940f843d01a10c5d77f17001009dcc02345e79bd01a10c5d77f1700100"
+  -H "x-ultracart-simple-key: 8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100"
 ```
 
 **Response Body** (abbreviated: check these fields)
@@ -58,7 +58,7 @@ curl -X POST "https://secure.ultracart.com/rest/v2/order/orders/DEMO-0009104436/
   -H "Accept: application/json" \
   -H "Content-Type: application/json; charset=utf-8" \
   -H "X-UltraCart-Api-Version: 2017-03-01" \
-  -H "x-ultracart-simple-key: 55f7c4940f843d01a10c5d77f17001009dcc02345e79bd01a10c5d77f1700100" \
+  -H "x-ultracart-simple-key: 8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100" \
   -d '{
     "rotating_transaction_gateway_code": "BACKUP_GATEWAY"
 }'
@@ -97,7 +97,7 @@ curl -X POST "https://secure.ultracart.com/rest/v2/order/orders/DEMO-0009104436/
 curl -X POST "https://secure.ultracart.com/rest/v2/order/orders/DEMO-0009104436/send_update_billing_email" \
   -H "Accept: application/json" \
   -H "X-UltraCart-Api-Version: 2017-03-01" \
-  -H "x-ultracart-simple-key: 55f7c4940f843d01a10c5d77f17001009dcc02345e79bd01a10c5d77f1700100"
+  -H "x-ultracart-simple-key: 8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100"
 ```
 
 **Response Body**
@@ -114,7 +114,7 @@ curl -X POST "https://secure.ultracart.com/rest/v2/order/orders/DEMO-0009104436/
   -H "Accept: application/json" \
   -H "Content-Type: application/json; charset=utf-8" \
   -H "X-UltraCart-Api-Version: 2017-03-01" \
-  -H "x-ultracart-simple-key: 55f7c4940f843d01a10c5d77f17001009dcc02345e79bd01a10c5d77f1700100" \
+  -H "x-ultracart-simple-key: 8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100" \
   -d '{
     "reject_reason": "Card declined"
 }'

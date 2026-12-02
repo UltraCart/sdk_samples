@@ -1,7 +1,7 @@
 require 'ultracart_api'
 require_relative '../constants'
 
-# OrderApi.getOrderByToken() was created for use within a custom thank-you page.  The built-in StoreFront
+# OrderApi.get_order_by_token() was created for use within a custom thank-you page.  The built-in StoreFront
 # thank you page displays the customer receipt and allows for unlimited customization.  However, many
 # merchants wish to process the receipt page on their own servers to do custom processing.
 #

@@ -177,7 +177,7 @@ If you wish to just see how it's done, check out the gift_certificate folder for
    config = ultracart.Configuration()
    # this key is valid only in the UltraCart development system.  You need to supply a valid simple key here.
    config.api_key['x-ultracart-simple-key'] \
-       = 'a84dba2b20613c017eff4a1185380100a385a6ff6f6939017eff4a1185380100'
+       = '8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100'
    config.debug = False
    config.verify_ssl = False  # Development only.  Set to True for production.
    

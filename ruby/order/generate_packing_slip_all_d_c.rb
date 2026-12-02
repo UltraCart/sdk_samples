@@ -1,7 +1,7 @@
 require 'ultracart_api'
 require_relative '../constants'
 
-# OrderApi.generatePackingSlipAllDC() is a method that might be used by a fulfillment center or distribution
+# OrderApi.generate_packing_slip_all_dc() is a method that might be used by a fulfillment center or distribution
 # center to generate a packing slip to include with a shipment.  This method will return a packing slip for
 # an order for all distribution centers involved.
 order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)

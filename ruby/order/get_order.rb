@@ -1,7 +1,7 @@
 require 'ultracart_api'
 require_relative '../constants'
 
-# OrderApi.getOrder() retrieves a single order for a given order_id.
+# OrderApi.get_order() retrieves a single order for a given order_id.
 order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # The expansion variable instructs UltraCart how much information to return.  The order object is large and

@@ -48,10 +48,6 @@ export class EstablishAutoOrderByReferenceOrderId {
                     validateOriginalOrder,
                     expand
                 });
-                //     autoOrderOid: number;
-                // autoOrder: AutoOrder;
-                // validateOriginalOrder?: string;
-                // expand?: string;
 
                 const updatedAutoOrder: AutoOrder | undefined = updateResponse.auto_order;
                 console.log(updatedAutoOrder);

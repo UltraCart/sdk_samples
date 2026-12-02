@@ -27,7 +27,7 @@ items = []
 item1 = OrderReplacementItem()
 item1.merchant_item_id = 'TSHIRT'
 item1.quantity = 1.0
-# $item1->setArbitraryUnitCost(9.99);  # Optional: Set cost if needed
+# item1.arbitrary_unit_cost = 9.99  # Optional: Set cost if needed
 items.append(item1)
 
 item2 = OrderReplacementItem()

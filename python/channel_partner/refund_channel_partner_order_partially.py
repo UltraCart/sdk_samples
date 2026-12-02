@@ -15,7 +15,7 @@ from samples import channel_partner_api_client
  *    C. Set the refunded shipping (if any)
  *    D. As you refund an amount, aggregate that into a total.
  * NOTE: refund amounts are positive numbers. If any item total cost is $20.00, a full refunded amount of that item would also be positive $20.00
- * See the ChannelPartnerApi.getChannelPartnerOrder() sample for details on that method.
+ * See the ChannelPartnerApi.get_channel_partner_order() sample for details on that method.
 
 For this sample, I've created a test order of jewelry beads with the following items:
 You will need to create your own item to run this sample.

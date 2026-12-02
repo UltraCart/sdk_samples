@@ -15,7 +15,7 @@ Item Meta Description = "storefrontSEODescription"
 Item Meta Keywords = "storefrontSEOKeywords"
 
 The merchant_item_oid is a unique identifier used by UltraCart.  If you do not know your item's oid, call
-ItemApi.getItemByMerchantItemId() to retrieve the item, and then it's oid $item->getMerchantItemOid()
+ItemApi.get_item_by_merchant_item_id() to retrieve the item, and then it's oid item.merchant_item_oid
 
 Success will return back a status code of 204 (No Content)
 """

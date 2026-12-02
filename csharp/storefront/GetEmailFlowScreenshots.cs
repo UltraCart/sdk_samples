@@ -19,8 +19,7 @@ namespace SdkSample.storefront
 
         public static void GetEmailFlowScreenshotsCall()
         {
-            const string simpleKey = "109ee846ee69f50177018ab12f008a00748a25aa28dbdc0177018ab12f008a00";
-            var api = new StorefrontApi(simpleKey);
+            var api = new StorefrontApi(Constants.ApiKey);
         }
 
 

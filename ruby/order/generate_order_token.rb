@@ -5,7 +5,7 @@ require_relative '../constants'
 # customer orders without allowing someone to easily cycle through orders.  By requiring order tokens, you
 # control which orders are viewable with a public hyperlink.
 #
-# This method works in tandem with OrderApi.getOrderByToken()
+# This method works in tandem with OrderApi.get_order_by_token()
 order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104436'

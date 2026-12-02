@@ -57,10 +57,6 @@ export class EstablishAutoOrderByReferenceOrderId {
                         }
                     });
                 });
-                //     autoOrderOid: number;
-                // autoOrder: AutoOrder;
-                // validateOriginalOrder?: string;
-                // expand?: string;
 
                 const updatedAutoOrder = updateResponse.auto_order;
                 console.log(updatedAutoOrder);

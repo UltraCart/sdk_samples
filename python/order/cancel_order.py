@@ -1,5 +1,5 @@
 """
-OrderApi.cancelOrder() cancels an order by rejecting it.
+OrderApi.cancel_order() cancels an order by rejecting it.
 
 Restrictions:
 1) Cannot cancel completed orders

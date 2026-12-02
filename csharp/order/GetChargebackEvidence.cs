@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Runtime.Serialization;
 using com.ultracart.admin.v2.Api;
 using com.ultracart.admin.v2.Model;
 
@@ -218,7 +219,7 @@ namespace SdkSample.order
             {
                 Kv("Method", payment.PaymentMethod);
                 OrderPaymentCreditCard cc = payment.CreditCard;
-                if (cc != null) Kv("Card", $"{cc.CardType?.ToString() ?? ""} ending {cc.CardNumber ?? "????"}".Trim());
+                if (cc != null) Kv("Card", $"{EnumText(cc.CardType)} ending {cc.CardNumber ?? "????"}".Trim());
                 List<OrderPaymentTransaction> transactions = payment.Transactions ?? new List<OrderPaymentTransaction>();
                 if (transactions.Count > 0)
                 {
@@ -355,7 +356,7 @@ namespace SdkSample.order
                 foreach (AutoOrderItem aoi in aoItems)
                 {
                     Console.WriteLine(
-                        $"  {Pad(Shorten(aoi.OriginalItemId ?? "", 12), 12)} {Pad(Shorten(aoi.OriginalItemId ?? "", 32), 32)} frequency: {aoi.Frequency?.ToString() ?? ""}"
+                        $"  {Pad(Shorten(aoi.OriginalItemId ?? "", 12), 12)} {Pad(Shorten(aoi.OriginalItemId ?? "", 32), 32)} frequency: {EnumText(aoi.Frequency)}"
                     );
                 }
             }
@@ -372,7 +373,7 @@ namespace SdkSample.order
                     string marker  = roId.Equals(currentOrderId, StringComparison.OrdinalIgnoreCase) ? "  *** THIS ORDER" : "";
                     string roTotal = ro.Summary != null ? Money(ToDouble(MoneyValue(ro.Summary.Total)), ro.CurrencyCode ?? "USD") : "";
                     Console.WriteLine(
-                        $"  {Pad(ro.CreationDts ?? "", 22)} {Pad(roId, 22)} {Pad(roTotal, 10)} {ro.CurrentStage?.ToString() ?? ""}{marker}"
+                        $"  {Pad(ro.CreationDts ?? "", 22)} {Pad(roId, 22)} {Pad(roTotal, 10)} {EnumText(ro.CurrentStage)}{marker}"
                     );
                 }
             }
@@ -583,6 +584,16 @@ namespace SdkSample.order
         }
 
         private static double ToDouble(double? d) => d.HasValue ? d.Value : 0.0;
+
+        // SDK enums map to the API's wire strings through [EnumMember]; print those ("Completed Order"),
+        // not the C# member names ("CompletedOrder").
+        private static string EnumText<T>(T? value) where T : struct, Enum
+        {
+            if (!value.HasValue) return "";
+            var field = typeof(T).GetField(value.Value.ToString());
+            var member = field?.GetCustomAttributes(typeof(EnumMemberAttribute), false).FirstOrDefault() as EnumMemberAttribute;
+            return member?.Value ?? value.Value.ToString();
+        }
 
         private static string Money(double amount, string currency)
         {

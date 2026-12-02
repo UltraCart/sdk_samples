@@ -16,7 +16,7 @@ require_relative '../item/item_functions'
 # These methods provide a standard CRUD interface.
 #
 # You'll need merchant_item_oids to insert wishlist items. If you don't know the oids,
-# call ItemApi.getItemByMerchantItemId() to retrieve the item, then get item.merchant_item_oid
+# call ItemApi.get_item_by_merchant_item_id() to retrieve the item, then get item.merchant_item_oid
 #
 # Note: Priority of wishlist item, 3 being low priority and 5 is high priority.
 
