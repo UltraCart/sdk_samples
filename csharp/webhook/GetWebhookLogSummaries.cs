@@ -24,8 +24,8 @@ namespace SdkSample.webhook
         {
             int webhookOid = 123456789; // if you don't know this, use getWebhooks to find your webhook, then get its oid.
             string since = DateTime.Now.AddDays(-10).ToString("yyyy-MM-dd") + "T00:00:00+00:00"; // get the last 10 days
-            // Pay attention to whether limit or offset comes first in the method signature. UltraCart is not consistent with their ordering.
-            WebhookLogSummariesResponse apiResponse = webhookApi.GetWebhookLogSummaries(webhookOid, limit, offset, since);
+            // Use named arguments for the optional filters. Positional arguments break when the SDK adds new optional parameters.
+            WebhookLogSummariesResponse apiResponse = webhookApi.GetWebhookLogSummaries(webhookOid, limit: limit, offset: offset, since: since);
 
             if (apiResponse.WebhookLogSummaries != null)
             {

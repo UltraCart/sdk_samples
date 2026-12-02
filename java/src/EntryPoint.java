@@ -36,6 +36,7 @@ public class EntryPoint {
 //    GetAutoOrdersBatch.execute();
 //    PauseAutoOrder.execute();
 //    UpdateAutoOrder.execute();
+//    UpdateAutoOrderItemFrequency.execute();
 //    UpdateAutoOrdersBatch.execute();
 //
 //    System.out.println("--- Gift Certificate ---");
