@@ -41,7 +41,7 @@ require 'ultracart_api'
 # There is no shipping refund for this example. The beads are small, light and only one box was being shipped. So,
 # for this example, I am not refunding any shipping.
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 # for a comment on this expansion, see getChannelPartnerOrder sample.
 # I don't need billing and shipping address for the refund, but I could need the shipping costs.
 # I'm not using coupons or gift_certificates

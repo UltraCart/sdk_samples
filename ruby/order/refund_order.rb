@@ -9,7 +9,7 @@ require_relative '../constants'
 #
 # This example will perform a full refund.
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # for the refund, I only need the items expanded to adjust their quantities.
 # See: https://www.ultracart.com/api/  for a list of all expansions.

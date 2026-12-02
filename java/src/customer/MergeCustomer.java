@@ -33,7 +33,7 @@ public class MergeCustomer {
             mergeRequest.setEmail(secondEmail);
             // mergeRequest.setCustomerProfileOid(customerOid);
 
-            CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+            CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
             customerApi.mergeCustomer(firstCustomerOid, mergeRequest, null);
 
             // clean up this sample.

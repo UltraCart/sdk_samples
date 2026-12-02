@@ -5,7 +5,7 @@ export class GetAffirmCheckout {
     /// For a given cart id (the cart should be fully updated in UltraCart), returns back the json object
     /// needed to proceed with an Affirm checkout.
     /// </summary>
-    static async Execute() {
+    static async execute() {
         // Reference Implementation: https://github.com/UltraCart/responsive_checkout
         // For a given cart id (the cart should be fully updated in UltraCart), returns back the json object
         // needed to proceed with an Affirm checkout.  See https://www.affirm.com/ for details about Affirm.
@@ -19,7 +19,7 @@ export class GetAffirmCheckout {
                     if (error) {
                         reject(error);
                     } else {
-                        resolve(data, response);
+                        resolve(data);
                     }
                 });
             });
@@ -37,3 +37,6 @@ export class GetAffirmCheckout {
         }
     }
 }
+
+// Optional: If you want to call the method
+// GetAffirmCheckout.execute().then(() => {}).catch(error => console.error(error));

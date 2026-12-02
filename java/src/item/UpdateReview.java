@@ -15,7 +15,7 @@ public class UpdateReview {
            int merchantItemOid = 99998888; // if you don't know your oid, call GetItemByMerchantItemId() to get your item, then get the oid.
            int reviewOid = 123456; // this is the particular oid you wish to update.
 
-           ItemApi itemApi = new ItemApi(Constants.API_KEY); // convenience function for getting an api handle.
+           ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE); // convenience function for getting an api handle.
            ItemReview review = itemApi.getReview(merchantItemOid, reviewOid).getReview();
 
            // You will need to know what your product review looks like.

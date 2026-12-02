@@ -2,6 +2,7 @@
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 /*
  * refundOrder() allows for both partial and complete refunds.  Both are accomplished with the same steps.
@@ -18,7 +19,7 @@ use ultracart\v2\api\OrderApi;
 use ultracart\v2\models\Order;
 use ultracart\v2\models\OrderItem;
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY, 0, false);
+$order_api = Samples::getOrderApi();
 
 // for the refund, I only need the items expanded to adjust their quantities.
 // See: https://www.ultracart.com/api/  for a list of all expansions.

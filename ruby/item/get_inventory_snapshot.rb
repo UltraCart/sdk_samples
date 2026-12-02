@@ -6,7 +6,7 @@ require_relative '../constants'
 
 begin
   # Initialize the item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Retrieve inventory snapshot
   api_response = item_api.get_inventory_snapshot

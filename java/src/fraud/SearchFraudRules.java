@@ -18,7 +18,7 @@ public class SearchFraudRules {
     public static void execute() {
         System.out.println("--- SearchFraudRules ---");
         try {
-            FraudApi fraudApi = new FraudApi(Constants.API_KEY);
+            FraudApi fraudApi = new FraudApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             FraudRuleSearchRequest searchRequest = new FraudRuleSearchRequest();
             searchRequest.setFailureAction(FraudRuleSearchRequest.FailureActionEnum.DECLINE_TRANSACTION);

@@ -10,7 +10,7 @@ export class FinalizeOrder {
     /// <summary>
     /// Finalizes an order from a cart
     /// </summary>
-    public static async Execute(): Promise<void> {
+    public static async execute(): Promise<void> {
         // Reference Implementation: https://github.com/UltraCart/responsive_checkout
 
         // Note: You probably should NOT be using this method.  Use handoffCart() instead.
@@ -62,3 +62,6 @@ export class FinalizeOrder {
         }
     }
 }
+
+// Optional: If you want to call the method
+// FinalizeOrder.execute().then(() => {}).catch(error => console.error(error));

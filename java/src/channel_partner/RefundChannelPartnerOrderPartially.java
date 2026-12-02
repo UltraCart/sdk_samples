@@ -64,7 +64,7 @@ public class RefundChannelPartnerOrderPartially {
     }
 
     public void refundChannelPartnerOrder() throws ApiException {
-        ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(Constants.API_KEY);
+        ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
         // for a comment on this expansion, see getChannelPartnerOrder sample.
         // I don't need billing and shipping address for the refund, but I could need the shipping costs.
         // I'm not using coupons or gift_certificates

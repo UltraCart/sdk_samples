@@ -25,7 +25,7 @@ public class InsertUpdateItemContentAttribute {
             Success will return back a status code of 204 (No Content)
         */
 
-        ItemApi itemApi = new ItemApi(Constants.API_KEY);
+        ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
         int merchantItemOid = 12345;
 
         ItemContentAttribute attribute = new ItemContentAttribute();

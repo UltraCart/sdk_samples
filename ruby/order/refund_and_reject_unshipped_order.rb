@@ -29,7 +29,7 @@ require_relative '../constants'
 # - What about orders created by an auto order?  Pass auto_order_cancel: false and the auto order is left alone.
 #   Cancel the auto order separately if that is what the customer wants.
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104436'
 

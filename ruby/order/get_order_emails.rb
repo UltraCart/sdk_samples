@@ -15,7 +15,7 @@ require_relative '../constants'
 #
 # Possible Errors:
 # order_id does not start with the merchant id -> "Path parameter 'order_id' does not start with the merchant id.  Check your parameter value and call log."
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104976'
 

@@ -14,7 +14,7 @@ namespace SdkSample.item
 
                 // Retrieve a list of item inventories.
                 // This method may be called once every 15 minutes.  More than that will result in a 429 response.
-                ItemApi itemApi = Samples.GetItemApi();
+                ItemApi itemApi = new ItemApi(Constants.ApiKey);
                 ItemInventorySnapshotResponse snapshotResponse = itemApi.GetInventorySnapshot();
                 foreach (ItemInventorySnapshot inventory in snapshotResponse.Inventories)
                 {

@@ -23,7 +23,7 @@ public class HandoffCart {
         // "checkout": finalize the transaction using a customer's personal credit card (traditional checkout)
         // "paypal": finalize the transaction by sending the customer to PayPal
 
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String expansion = "items"; // for this example, we're just getting a cart to insert some items into it.
 

@@ -53,7 +53,7 @@ public class GenerateCouponCodesBatch {
 
         try {
             // Initialize API client
-            CouponApi couponApi = new CouponApi(Constants.API_KEY);
+            CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             // Look up coupon by merchant code
             System.out.println("Looking up coupon by merchant code...");

@@ -25,7 +25,7 @@ public class ProcessPayment {
      * The OrderApi is for managing existing orders.
      */
     public static void execute() throws ApiException {
-        OrderApi orderApi = new OrderApi(Constants.API_KEY);
+        OrderApi orderApi = new OrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String expansion = "items";   // for this example, we're going to change the items after we duplicate the order, so
                                      // the only expansion properties we need are the items.

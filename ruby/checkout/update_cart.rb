@@ -3,7 +3,7 @@ require_relative '../constants'
 
 # Reference Implementation: https://github.com/UltraCart/responsive_checkout
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 expansion = 'items' # For this example, we're just getting a cart to insert some items into it.
 

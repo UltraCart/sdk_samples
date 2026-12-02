@@ -4,6 +4,7 @@ class UltracartService
   require 'net/http'
   require 'json'
   require 'ultracart_api'
+  require_relative 'constants'
   # attr_reader :params
   #
   # def initialize(params)
@@ -11,8 +12,7 @@ class UltracartService
   # end
 
   def retrieve_customer
-    simple_key = '109ee846ee69f50177018ab12f008a00748a25aa28dbdc0177018ab12f008a00'
-    customer_api = UltracartClient::CustomerApi.new_using_api_key(simple_key, false, true)
+    customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
     customer_profile_oid = 2_698_265
     # customer_profile_oid = @account.profile.ultracart_customer_profile_oid # Integer | The customer oid to retrieve.

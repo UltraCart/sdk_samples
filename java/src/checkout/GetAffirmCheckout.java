@@ -12,7 +12,7 @@ public class GetAffirmCheckout {
      * See https://www.affirm.com/ for Affirm details
      */
     public static void execute() {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
         String cartId = "123456789123456789123456789123456789"; // retrieve from session or cookie
 
         try {

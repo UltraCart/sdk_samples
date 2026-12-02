@@ -1,7 +1,7 @@
 require_relative '../constants'
 require 'ultracart_api'
 
-fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY)
+fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # getDistributionCenterOrders accepts a distribution center code and returns back up to 100 orders that need shipping.
 # There is NO pagination with this method call.  Once you receive the orders, you should insert them into your

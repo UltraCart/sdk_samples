@@ -17,7 +17,7 @@ public class GetChannelPartnerReasonCodes {
 
         try {
             // Create channel partner API instance using API key
-            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY);
+            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
             ChanelPartnerReasonCodesResponse apiResponse = channelPartnerApi.getChannelPartnerReasonCodes(18413);
 

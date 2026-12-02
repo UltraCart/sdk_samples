@@ -18,7 +18,7 @@ public class FinalizeOrder {
      * will exclude the customer checkout from a vast and powerful suite of functionality provided free by UltraCart.
      */
     public static void execute() {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         // Possible Expansion Variables documented at https://www.ultracart.com/api/#resource_checkout.html
         String expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes";

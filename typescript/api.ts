@@ -13,7 +13,8 @@ import {
     FulfillmentApi,
     AutoOrderApi,
     CheckoutApi,
-    ChannelPartnerApi
+    ChannelPartnerApi,
+    ConversationEmbedApi
 } from 'ultracart_rest_api_v2_typescript';
 
 let apiKey = '8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100';
@@ -27,6 +28,7 @@ export const autoOrderApi = new AutoOrderApi(new Configuration({apiVersion: '201
 export const bulkApi = new BulkApi(new Configuration({apiVersion: '2017-03-01', apiKey: apiKey }));
 export const channelPartnerApi = new ChannelPartnerApi(new Configuration({apiVersion: '2017-03-01', apiKey: apiKey }));
 export const checkoutApi = new CheckoutApi(new Configuration({apiVersion: '2017-03-01', apiKey: apiKey }));
+export const conversationEmbedApi = new ConversationEmbedApi(new Configuration({apiVersion: '2017-03-01', apiKey: apiKey }));
 export const couponApi = new CouponApi(new Configuration({apiVersion: '2017-03-01', apiKey: apiKey }));
 export const customerApi = new CustomerApi(new Configuration({apiVersion: '2017-03-01', apiKey: apiKey }));
 export const fraudApi = new FraudApi(new Configuration({apiVersion: '2017-03-01', apiKey: apiKey }));

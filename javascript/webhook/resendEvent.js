@@ -45,6 +45,6 @@ export class ResendEvent {
 }
 
 // Optional: If you want to run this directly
-if (require.main === module) {
-    ResendEvent.execute().catch(console.error);
-}
+// if (require.main === module) {
+//     ResendEvent.execute().catch(console.error);
+// }

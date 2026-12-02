@@ -9,7 +9,7 @@ public class GetPricingTiers {
     /// Execute method containing all business logic
     /// </summary>
     public static void execute() {
-        ItemApi itemApi = new ItemApi(Constants.API_KEY);
+        ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         try {
             /*

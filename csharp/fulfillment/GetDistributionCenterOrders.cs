@@ -30,7 +30,7 @@ namespace SdkSample.fulfillment
 
         public static void Execute()
         {
-            FulfillmentApi fulfillmentApi = Samples.GetFulfillmentApi();
+            FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.ApiKey);
 
             try
             {

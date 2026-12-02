@@ -19,7 +19,7 @@ public class OauthRevoke {
        String clientId = "5e31ce86e17f02015a35257c47151544";  // this is given to you when you create your application (see the doc link above)
        String accessToken = "123456789012345678901234567890"; // this is stored by your application somewhere somehow.
 
-       OauthApi oauthApi = new OauthApi(Constants.API_KEY);
+       OauthApi oauthApi = new OauthApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
        OauthRevokeSuccessResponse apiResponse = oauthApi.oauthRevoke(clientId, accessToken);
 
        // apiResponse is an OauthRevokeSuccessResponse object

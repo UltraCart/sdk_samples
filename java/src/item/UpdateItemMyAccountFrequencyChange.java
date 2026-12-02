@@ -43,7 +43,7 @@ import java.util.Collections;
  */
 public class UpdateItemMyAccountFrequencyChange {
     public static void execute() {
-        ItemApi itemApi = new ItemApi(Constants.API_KEY);
+        ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String merchantItemId = "AUTOSHIP-30"; // change_me: an item that uses automatic enrollment
         String expand = "auto_order";          // NOT auto_order.steps, see above

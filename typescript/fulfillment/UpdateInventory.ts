@@ -19,7 +19,7 @@ export class UpdateInventory {
         Possible Errors:
         More than 500 items provided -> "inventories can not contain more than 500 records at a time"
     */
-    public static async Execute(): Promise<void> {
+    public static async execute(): Promise<void> {
         const distributionCenterCode: string = "RAMI";
 
         const sku: string = "9780982021361";
@@ -51,3 +51,6 @@ export class UpdateInventory {
         }
     }
 }
+
+// Optional: If you want to call the method
+// UpdateInventory.execute().then(() => {}).catch(error => console.error(error));

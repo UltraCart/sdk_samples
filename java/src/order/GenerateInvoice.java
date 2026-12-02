@@ -14,7 +14,7 @@ public class GenerateInvoice {
            generateInvoice returns back a base64 encoded byte array of the given order's Invoice in PDF format.
        */
 
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104976";
        OrderInvoiceResponse apiResponse = orderApi.generateInvoice(orderId);

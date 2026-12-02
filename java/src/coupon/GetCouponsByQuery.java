@@ -59,7 +59,7 @@ public class GetCouponsByQuery {
      */
     public static List<Coupon> getCouponChunk(int offset, int limit) throws ApiException {
         // Create coupon API instance using API key
-        CouponApi couponApi = new CouponApi(Constants.API_KEY);
+        CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
         
         CouponQuery query = new CouponQuery();
         query.setMerchantCode("10OFF"); // supports partial matching

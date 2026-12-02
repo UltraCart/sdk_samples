@@ -8,7 +8,7 @@ require_relative '../constants'
 # Success is 200 (There is no content.  Yes, this should return a 204, but it returns a 200 with no content)
 
 # Initialize the coupon API
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 auto_apply = UltracartClient::CouponAutoApplyConditions.new
 

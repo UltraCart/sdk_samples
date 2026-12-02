@@ -20,7 +20,7 @@ public class GetOrders {
     * illustrates using a date range to filter and select orders.
     */
    public void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        List<Order> orders = new ArrayList<>();
 

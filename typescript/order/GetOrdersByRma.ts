@@ -18,27 +18,29 @@ import {
  *
  * Requires the order_read scope.
  */
-export async function execute(): Promise<void> {
-    const rma = "RMA-12345";
-    const expand = "summary";
+export class GetOrdersByRma {
+    public static async execute(): Promise<void> {
+        const rma = "RMA-12345";
+        const expand = "summary";
 
-    try {
-        const response: OrdersResponse = await orderApi.getOrdersByRma({
-            rma: rma,
-            expand: expand
-        });
+        try {
+            const response: OrdersResponse = await orderApi.getOrdersByRma({
+                rma: rma,
+                expand: expand
+            });
 
-        const orders: Order[] = response.orders || [];
+            const orders: Order[] = response.orders || [];
 
-        if (orders.length === 0) {
-            console.log('No orders were found with this rma.');
-            return;
+            if (orders.length === 0) {
+                console.log('No orders were found with this rma.');
+                return;
+            }
+
+            for (const order of orders) {
+                console.log(JSON.stringify(order, null, 2));
+            }
+        } catch (error) {
+            console.error('Error fetching orders by rma:', error);
         }
-
-        for (const order of orders) {
-            console.log(JSON.stringify(order, null, 2));
-        }
-    } catch (error) {
-        console.error('Error fetching orders by rma:', error);
     }
 }

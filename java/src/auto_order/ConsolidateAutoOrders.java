@@ -19,7 +19,7 @@ public class ConsolidateAutoOrders {
 
     try {
       // Create auto order API instance using API key
-      AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY);
+      AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
       String expand = "items,items.future_schedules,original_order,rebill_orders"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
 

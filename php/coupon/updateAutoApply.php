@@ -13,8 +13,9 @@ use ultracart\v2\models\CouponAutoApplyCondition;
 use ultracart\v2\models\CouponAutoApplyConditions;
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 
 $autoApply = new CouponAutoApplyConditions();

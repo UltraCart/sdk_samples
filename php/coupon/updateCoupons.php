@@ -4,8 +4,9 @@ use ultracart\v2\api\CouponApi;
 use ultracart\v2\models\CouponsRequest;
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $coupon_oid = 123456789;
 
 $_expand = null; // coupons do not have expansions

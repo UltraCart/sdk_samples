@@ -19,7 +19,7 @@ public class GetOrderByToken {
     * to get the order object.
     */
    public void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        // The expansion variable instructs UltraCart how much information to return.  The order object is large and
        // while it's easily manageable for a single order, when querying thousands of orders, is useful to reduce

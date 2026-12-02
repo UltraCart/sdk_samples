@@ -9,7 +9,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $clickRequest = new RegisterAffiliateClickRequest();
 $clickRequest->setIpAddress($_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR']);

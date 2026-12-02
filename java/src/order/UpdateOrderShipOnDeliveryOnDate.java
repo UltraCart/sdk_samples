@@ -18,9 +18,8 @@ public class UpdateOrderShipOnDeliveryOnDate {
   public static void main(String[] args) throws ApiException {
 
     // Create a Simple Key: https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/38688545/API+Simple+Key
-    final String apiKey = "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX8a00748a25aa28dbXXXXXXXXXXXXXXXXXXXX";
 
-    OrderApi orderApi = new OrderApi(apiKey);
+    OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
     String[] orderIds = new String[]{
 //        "DEMO-1024250",

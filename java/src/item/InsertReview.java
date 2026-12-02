@@ -17,7 +17,7 @@ public class InsertReview {
            System.out.println("<pre>");
            String itemId = ItemFunctions.insertSampleItem();
            System.out.println("</pre>");
-           ItemApi itemApi = new ItemApi(Constants.API_KEY);
+           ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
            String expand = "reviews"; // expand string is 'reviews' because we'll need to update the sample item's review template below.
            // list of expansions for item object: https://www.ultracart.com/api/#resource_item.html

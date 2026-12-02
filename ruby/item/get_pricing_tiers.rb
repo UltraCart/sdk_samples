@@ -7,7 +7,7 @@ require_relative '../constants'
 
 begin
   # Initialize the item API using the API key from constants
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Define expand options in the opts hash
   opts = {

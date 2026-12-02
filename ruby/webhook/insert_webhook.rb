@@ -67,7 +67,7 @@ require_relative '../constants'
 # for syntax examples.  You'll need to apply the aws syntax against the UltraCart object models.  Contact UltraCart
 # support if you need assistance creating the proper ruler expression.
 
-webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY)
+webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 webhook = UltracartClient::Webhook.new
 webhook.webhook_url = "https://www.mywebiste.com/page/to/call/when/this/webhook/fires.php"  # Must be HTTPS if customer related information is being delivered.

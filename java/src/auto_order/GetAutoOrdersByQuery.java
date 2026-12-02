@@ -84,7 +84,7 @@ public class GetAutoOrdersByQuery {
       boolean moreRecordsToFetch = true;
 
       // Create auto order API instance using API key
-      AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY);
+      AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
       while (moreRecordsToFetch) {
         System.out.println("executing iteration " + iteration);

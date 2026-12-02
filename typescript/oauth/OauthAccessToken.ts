@@ -85,10 +85,10 @@ export class OauthAccessToken {
 }
 
 // Example usage (for a Node.js server context, adjust as needed)
-import { URL } from 'url'; // Node.js built-in module
-const exampleQuery = new URL('https://example.com?code=abc123&state=denmark').searchParams;
-OauthAccessToken.execute({
-  code: exampleQuery.get('code') ?? undefined,
-  state: exampleQuery.get('state') ?? undefined,
-  error: exampleQuery.get('error') ?? undefined,
-}).catch(console.error);
+// import { URL } from 'url'; // Node.js built-in module
+// const exampleQuery = new URL('https://example.com?code=abc123&state=denmark').searchParams;
+// OauthAccessToken.execute({
+//   code: exampleQuery.get('code') ?? undefined,
+//   state: exampleQuery.get('state') ?? undefined,
+//   error: exampleQuery.get('error') ?? undefined,
+// }).catch(console.error);

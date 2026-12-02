@@ -5,8 +5,9 @@ use ultracart\v2\models\Coupon;
 use ultracart\v2\models\CouponAmountOffSubtotal;
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $coupon = new Coupon();
 $coupon->setMerchantCode('11OFF');

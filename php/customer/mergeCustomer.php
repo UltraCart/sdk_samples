@@ -34,7 +34,7 @@ try {
     $mergeRequest->setEmail($second_email);
     // $mergeRequest->setCustomerProfileOid($customer_oid);
 
-    $customer_api = CustomerApi::usingApiKey(Constants::API_KEY);
+    $customer_api = Samples::getCustomerApi();
     $customer_api->mergeCustomer($first_customer_oid, $mergeRequest);
 
     // clean up this sample.

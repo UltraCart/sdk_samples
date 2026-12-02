@@ -1,7 +1,7 @@
 require_relative '../constants'
 require 'ultracart_api'
 
-fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY)
+fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # updateInventory is a simple means of updating UltraCart inventory for one or more items (500 max per call)
 # You will need the distribution center (DC) code.  UltraCart allows for multiple DC and the code is a

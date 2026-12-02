@@ -1,4 +1,4 @@
-import { autoOrderApi } from "../api";
+import {autoOrderApi} from "../api";
 import { AutoOrder } from 'ultracart_rest_api_v2_typescript';
 
 /**
@@ -16,25 +16,27 @@ import { AutoOrder } from 'ultracart_rest_api_v2_typescript';
  * ... (full list of expansions)
  * - rebill_orders.taxes
  */
-export async function getAutoOrderByReferenceOrderId(): Promise<void> {
-  console.log(`--- ${getAutoOrderByReferenceOrderId.name} ---`);
+export class GetAutoOrderByReferenceOrderId {
+    public static async execute(): Promise<void> {
+        console.log(`--- ${this.name} ---`);
 
-  try {
-    // Contact UltraCart if you're unsure what expansions you need
-    const expand = 'items,items.future_schedules,original_order,rebill_orders';
+        try {
+            // Contact UltraCart if you're unsure what expansions you need
+            const expand = 'items,items.future_schedules,original_order,rebill_orders';
 
-    const originalOrderId = 'DEMO-12345678';
-    const apiResponse = await autoOrderApi.getAutoOrderByReferenceOrderId({referenceOrderId: originalOrderId, expand});
-    const autoOrder: AutoOrder|undefined = apiResponse.auto_order;
+            const originalOrderId = 'DEMO-12345678';
+            const apiResponse = await autoOrderApi.getAutoOrderByReferenceOrderId({referenceOrderId: originalOrderId, expand});
+            const autoOrder: AutoOrder|undefined = apiResponse.auto_order;
 
-    // This will be verbose...
-    console.log(autoOrder);
-  } catch (error) {
-    // Error handling
-    console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
-    console.error(error instanceof Error ? error.stack : error);
-  }
+            // This will be verbose...
+            console.log(autoOrder);
+        } catch (error) {
+            // Error handling
+            console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
+            console.error(error instanceof Error ? error.stack : error);
+        }
+    }
 }
 
-// Optional: If you want to call the function
-// getAutoOrderByReferenceOrderId().catch(console.error);
+// Optional: If you want to call the method
+// GetAutoOrderByReferenceOrderId.execute().then(() => {}).catch(error => console.error(error));

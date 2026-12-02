@@ -1,4 +1,4 @@
-import { autoOrderApi } from '../api.js';
+import {autoOrderApi} from '../api.js';
 
 /**
  * This is a convenience method created for an UltraCart merchant to pause a large number of auto orders
@@ -14,35 +14,40 @@ import { autoOrderApi } from '../api.js';
  * We do not recommend pausing auto orders and the merchant is on their own to manage auto order state if they
  * choose to begin pausing orders. Keep good track of what you're doing.
  */
-export async function execute() {
-  // see https://www.ultracart.com/api/#resource_auto_order.html for list
-  const expand = "items";
+export class PauseAutoOrder {
+    static async execute() {
+        // see https://www.ultracart.com/api/#resource_auto_order.html for list
+        const expand = "items";
 
-  // get an auto order and update it. There are many ways to retrieve an auto order.
-  const autoOrderOid = 123456789;
+        // get an auto order and update it. There are many ways to retrieve an auto order.
+        const autoOrderOid = 123456789;
 
-  const getResponse = await new Promise((resolve, reject) => {
-    autoOrderApi.getAutoOrder(autoOrderOid, function (error, data, response) {
-      if (error) {
-        reject(error);
-      } else {
-        resolve(data, response);
-      }
-    });
-  });
+        const getResponse = await new Promise((resolve, reject) => {
+            autoOrderApi.getAutoOrder(autoOrderOid, {_expand: expand}, function (error, data, response) {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(data);
+                }
+            });
+        });
 
-  const autoOrder = getResponse.auto_order;
+        const autoOrder = getResponse.auto_order;
 
-  const pauseResponse = await new Promise((resolve, reject) => {
-    autoOrderApi.pauseAutoOrder(autoOrderOid, autoOrder, function (error, data, response) {
-      if (error) {
-        reject(error);
-      } else {
-        resolve(data, response);
-      }
-    });
-  });
+        const pauseResponse = await new Promise((resolve, reject) => {
+            autoOrderApi.pauseAutoOrder(autoOrderOid, autoOrder, {_expand: expand}, function (error, data, response) {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(data);
+                }
+            });
+        });
 
-  const pausedAutoOrder = pauseResponse.auto_order;
-  console.log(pausedAutoOrder);
+        const pausedAutoOrder = pauseResponse.auto_order;
+        console.log(pausedAutoOrder);
+    }
 }
+
+// Optional: If you want to call the method
+// PauseAutoOrder.execute().then(() => {}).catch(error => console.error(error));

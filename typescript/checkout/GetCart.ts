@@ -9,7 +9,7 @@ export class GetCart {
     /// <summary>
     /// Retrieves a cart either by creating a new one or getting an existing one by cart ID
     /// </summary>
-    public static async Execute(): Promise<void> {
+    public static async execute(): Promise<void> {
         // Reference Implementation: https://github.com/UltraCart/responsive_checkout
 
         // this example is the same for both getCart.php and getCartByCartId.php.  They work as a pair and are called
@@ -60,3 +60,6 @@ export class GetCart {
         document.cookie = cookieValue;
     }
 }
+
+// Optional: If you want to call the method
+// GetCart.execute().then(() => {}).catch(error => console.error(error));

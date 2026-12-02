@@ -10,59 +10,59 @@ import {channelPartnerApi} from '../api.js';
  *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
  * Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
  */
-export async function execute() {
-    console.log(`--- ${execute.name} ---`);
+export class InsertChannelPartnerShipToPreference {
+    static async execute() {
+        console.log(`--- ${this.name} ---`);
 
-    try {
-        // Channel partner OID
-        const channelPartnerOid = 12345;
+        try {
+            // Channel partner OID
+            const channelPartnerOid = 12345;
 
-        // Create ship to preference
-        const preference = {
-            channel_partner_oid: channelPartnerOid,
-            ship_to_edi_code: "EDI_CODE_HERE",
-            return_policy: "This is some return policy text that will be printed on the packing slip.",
-            additional_kit_component_item_ids: ["ITEM_ID1", "ITEM_ID2", "ITEM_ID3"],
-            description: "This is a merchant friendly description to help me remember what the above setting are."
-        };
+            // Create ship to preference
+            const preference = {
+                channel_partner_oid: channelPartnerOid,
+                ship_to_edi_code: "EDI_CODE_HERE",
+                return_policy: "This is some return policy text that will be printed on the packing slip.",
+                additional_kit_component_item_ids: ["ITEM_ID1", "ITEM_ID2", "ITEM_ID3"],
+                description: "This is a merchant friendly description to help me remember what the above setting are."
+            };
 
-        // Insert the ship to preference
-        const apiResponse = await new Promise((resolve, reject) => {
-            channelPartnerApi.insertChannelPartnerShipToPreference(
-                channelPartnerOid, preference,
-                function (error, data) {
-                    if (error) {
-                        reject(error);
-                    } else {
-                        resolve(data);
+            // Insert the ship to preference
+            const apiResponse = await new Promise((resolve, reject) => {
+                channelPartnerApi.insertChannelPartnerShipToPreference(
+                    channelPartnerOid, preference,
+                    function (error, data) {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(data);
+                        }
                     }
-                }
-            );
-        });
+                );
+            });
 
-        // Check for errors in the API response
-        if (apiResponse.error) {
-            const error = apiResponse.error;
-            console.error(error.developer_message);
-            console.error(error.user_message);
-            process.exit(1);
+            // Check for errors in the API response
+            if (apiResponse.error) {
+                const error = apiResponse.error;
+                console.error(error.developer_message);
+                console.error(error.user_message);
+                process.exit(1);
+            }
+
+            // Extract and log the inserted preference
+            const insertedPreference = apiResponse.ship_to_preference;
+
+            // This should equal what you submitted.
+            console.log(insertedPreference);
+            console.log("Ship to preference inserted successfully");
+        } catch (ex) {
+            // Handle any unexpected errors
+            const error = ex instanceof Error ? ex : new Error('Unknown error');
+            console.error(`Error: ${error.message}`);
+            console.error(error.stack);
         }
-
-        // Extract and log the inserted preference
-        const insertedPreference = apiResponse.ship_to_preference;
-
-        // This should equal what you submitted.
-        console.log(insertedPreference);
-        console.log("Ship to preference inserted successfully");
-    } catch (ex) {
-        // Handle any unexpected errors
-        const error = ex instanceof Error ? ex : new Error('Unknown error');
-        console.error(`Error: ${error.message}`);
-        console.error(error.stack);
     }
 }
 
-// Optional: If you want to run this directly
-if (require.main === module) {
-    execute().catch(console.error);
-}
+// Optional: If you want to call the method
+// InsertChannelPartnerShipToPreference.execute().then(() => {}).catch(error => console.error(error));

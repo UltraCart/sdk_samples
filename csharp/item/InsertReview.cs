@@ -20,7 +20,7 @@ namespace SdkSample.item
                 Console.WriteLine("<pre>");
                 string itemId = ItemFunctions.InsertSampleItem();
                 Console.WriteLine("</pre>");
-                ItemApi itemApi = Samples.GetItemApi(); // convenience function for getting an api handle.
+                ItemApi itemApi = new ItemApi(Constants.ApiKey); // convenience function for getting an api handle.
 
                 string expand = "reviews"; // expand string is 'reviews' because we'll need to update the sample item's review template below.
                 // list of expansions for item object: https://www.ultracart.com/api/#resource_item.html

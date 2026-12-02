@@ -72,7 +72,7 @@ public class GetCustomers {
 
     public static void Execute() {
         try {
-            CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+            CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
             List<Customer> customers = new ArrayList<>();
 
             int iteration = 1;

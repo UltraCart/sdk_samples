@@ -56,7 +56,7 @@ require_once '../constants.php';
 
 echo '<html lang="en"><body><pre>';
 
-$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY, false, false);
+$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 // for a comment on this expansion, see getChannelPartnerOrder sample.
 // I don't need billing and shipping address for the refund, but I could need the shipping costs.
 // I'm not using coupons or gift_certificates

@@ -17,7 +17,7 @@ public class GetCartByReturnCode {
      * return_code to retrieve the customer's cart.
      */
     public static void execute() {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         // Possible Expansion Variables: (see https://www.ultracart.com/api/#resource_checkout.html
         /*

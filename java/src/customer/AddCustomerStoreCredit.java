@@ -21,7 +21,7 @@ public class AddCustomerStoreCredit {
      * Zero or negative store credit -> "store_credit_request.amount must be a positive amount."
      */
     public static void execute() {
-        CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+        CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         try {
             String email = "test@ultracart.com";

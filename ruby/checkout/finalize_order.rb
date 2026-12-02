@@ -8,7 +8,7 @@ require_relative '../constants'
 # will exclude the customer checkout from a vast and powerful suite of functionality provided free by UltraCart.
 # Still, some merchants need this functionality, so here it is.  If you're unsure, you don't need it.  Use handoff.
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes"
 # Possible Expansion Variables: (see https://www.ultracart.com/api/#resource_checkout.html

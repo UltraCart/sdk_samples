@@ -16,7 +16,7 @@ require_relative '../constants'
 #
 # Requires SDK 4.1.260 or later.
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104436'
 

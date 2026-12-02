@@ -7,7 +7,7 @@ require_relative '../constants'
 # Finally, the response also contains any refund or return reasons configured on the account in the event
 # that this merchant account is configured to require a reason for a return or refund.
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104976'
 api_response = order_api.is_refundable_order(order_id)

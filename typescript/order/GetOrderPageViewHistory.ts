@@ -22,36 +22,38 @@ import {
  * Possible Errors:
  * order_id does not start with the merchant id -> "Path parameter 'order_id' does not start with the merchant id.  Check your parameter value and call log."
  */
-export async function execute(): Promise<void> {
-    const orderId = "DEMO-0009104976";
+export class GetOrderPageViewHistory {
+    public static async execute(): Promise<void> {
+        const orderId = "DEMO-0009104976";
 
-    try {
-        const response: OrderPageViewHistoryResponse = await orderApi.getOrderPageViewHistory({
-            orderId: orderId
-        });
+        try {
+            const response: OrderPageViewHistoryResponse = await orderApi.getOrderPageViewHistory({
+                orderId: orderId
+            });
 
-        console.log(`Session referrer: ${response.referrer || '(none captured)'}`);
+            console.log(`Session referrer: ${response.referrer || '(none captured)'}`);
 
-        const pageViews: OrderPageView[] = response.page_views || [];
+            const pageViews: OrderPageView[] = response.page_views || [];
 
-        if (pageViews.length === 0) {
-            console.log('No page views were captured for this order.');
-            return;
-        }
-
-        for (const pageView of pageViews) {
-            const timeOnPage = pageView.time_on_page ? ` (${pageView.time_on_page}s on page)` : '';
-            console.log(`${pageView.view_dts} - ${pageView.url}${timeOnPage}`);
-
-            for (const param of pageView.params || []) {
-                console.log(`    param ${param.name} = ${param.value}`);
+            if (pageViews.length === 0) {
+                console.log('No page views were captured for this order.');
+                return;
             }
 
-            for (const meta of pageView.meta_data || []) {
-                console.log(`    meta  ${meta.name} = ${meta.value}`);
+            for (const pageView of pageViews) {
+                const timeOnPage = pageView.time_on_page ? ` (${pageView.time_on_page}s on page)` : '';
+                console.log(`${pageView.view_dts} - ${pageView.url}${timeOnPage}`);
+
+                for (const param of pageView.params || []) {
+                    console.log(`    param ${param.name} = ${param.value}`);
+                }
+
+                for (const meta of pageView.meta_data || []) {
+                    console.log(`    meta  ${meta.name} = ${meta.value}`);
+                }
             }
+        } catch (error) {
+            console.error('Error fetching page view history:', error);
         }
-    } catch (error) {
-        console.error('Error fetching page view history:', error);
     }
 }

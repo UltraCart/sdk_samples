@@ -20,7 +20,7 @@ namespace SdkSample.item
                  */
 
                 int digitalItemOid = ItemFunctions.InsertSampleDigitalItem(); // create an item so I can get an item
-                ItemApi itemApi = Samples.GetItemApi();
+                ItemApi itemApi = new ItemApi(Constants.ApiKey);
 
                 int limit = 100;
                 int offset = 0;

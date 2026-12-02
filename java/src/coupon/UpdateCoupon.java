@@ -18,7 +18,7 @@ public class UpdateCoupon {
         
         try {
             // Create coupon API instance using API key
-            CouponApi couponApi = new CouponApi(Constants.API_KEY);
+            CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             String merchantCode = UUID.randomUUID().toString().replaceAll("-", "").substring(0, 8);
             

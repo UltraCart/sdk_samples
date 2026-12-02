@@ -13,7 +13,7 @@ public class CityState {
      * Reference Implementation: https://github.com/UltraCart/responsive_checkout
      */
     public static void execute() {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String cartId = "123456789123456789123456789123456789";  // you should have the cart id from session or cookie.
         Cart cart = new Cart();

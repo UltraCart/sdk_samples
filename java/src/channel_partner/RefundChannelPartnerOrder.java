@@ -24,7 +24,7 @@ public class RefundChannelPartnerOrder {
     public static void execute() {
         try {
             // Create channel partner API instance
-            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY);
+            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
             // For a comment on this expansion, see getChannelPartnerOrder sample.
             String expansion = "item,summary,shipping";

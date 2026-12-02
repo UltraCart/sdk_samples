@@ -21,7 +21,7 @@ public class EstablishFraudRulesFromOrder {
     public static void execute() {
         System.out.println("--- EstablishFraudRulesFromOrder ---");
         try {
-            FraudApi fraudApi = new FraudApi(Constants.API_KEY);
+            FraudApi fraudApi = new FraudApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             FraudRuleFromOrderRequest request = new FraudRuleFromOrderRequest();
             request.setOrderId("DEMO-0009104434");

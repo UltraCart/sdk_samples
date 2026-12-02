@@ -50,7 +50,7 @@ public class GetCoupons {
      */
     public static List<Coupon> getCouponsChunk(int offset, int limit) throws ApiException {
         // Create coupon API instance using API key
-        CouponApi couponApi = new CouponApi(Constants.API_KEY);
+        CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
         
         // TODO: consider using getCouponsByQuery() as it does not require all search parameters
         String merchantCode = null;

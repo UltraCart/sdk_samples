@@ -10,7 +10,7 @@ begin
   digital_item_oid = insert_sample_digital_item()
 
   # Initialize the Item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Retrieve the digital item
   api_response = item_api.get_digital_item(digital_item_oid)

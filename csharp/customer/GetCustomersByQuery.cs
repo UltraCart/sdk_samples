@@ -14,7 +14,7 @@ namespace SdkSample.customer
         public static void Execute()
         {
             // pulling all records could take a long time.
-            CustomerApi customerApi = Samples.GetCustomerApi();
+            CustomerApi customerApi = new CustomerApi(Constants.ApiKey);
 
             List<Customer> customers = new List<Customer>();
 

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * Bulk upsert customers — end-to-end lifecycle with operation="upsert".
+ * Bulk upsert customers: end-to-end lifecycle with operation="upsert".
  *
  * "upsert" creates a customer when none is found and otherwise replaces the
- * existing one (a full-record replace, identical to PUT /rest/v2/customer — a
+ * existing one (a full-record replace, identical to PUT /rest/v2/customer; a
  * field you omit is cleared, it is not a partial merge). Upsert is customer-only
  * in v1; submitting operation="upsert" to /rest/v2/bulk/order is a 400.
  *
@@ -30,7 +30,7 @@ const MAX_POLL_ATTEMPTS = 20;
 const POLL_SLEEP_SECONDS = 3;
 
 /**
- * Raw HTTP PUT of the NDJSON bytes to the presigned S3 URL — bypasses the SDK.
+ * Raw HTTP PUT of the NDJSON bytes to the presigned S3 URL; it bypasses the SDK.
  *
  * @throws RuntimeException on a non-2xx response
  */

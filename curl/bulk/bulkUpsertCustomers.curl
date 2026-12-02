@@ -1,7 +1,7 @@
 Bulk upsert **customers** end-to-end with plain curl, using `operation=upsert`.
 
 "upsert" creates a customer when none is found and otherwise replaces the
-existing one (a full-record replace, identical to `PUT /rest/v2/customer` — a
+existing one (a full-record replace, identical to `PUT /rest/v2/customer`; a
 field you omit is cleared, it is not a partial merge). Upsert is customer-only
 in v1; submitting `operation=upsert` to `/rest/v2/bulk/order` is a 400.
 
@@ -15,7 +15,7 @@ bounded poll); this sample highlights only what differs for upsert.
 
 ---
 
-**Step 1 — Build the NDJSON payload**
+**Step 1: Build the NDJSON payload**
 
 Each line is what the per-record customer-create endpoint accepts, plus the
 top-level `_merchant_record_id`. When email is your natural key, using it as the
@@ -32,7 +32,7 @@ EOF
 
 ---
 
-**Step 2 — Request a presigned upload URL**
+**Step 2: Request a presigned upload URL**
 
 **Request \[[Create API Key](https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/38688545/API+Simple+Key)\]**
 ```bash
@@ -56,9 +56,9 @@ curl -X POST "https://secure.ultracart.com/rest/v2/bulk/customer/upload-url" \
 
 ---
 
-**Step 3 — Upload the NDJSON straight to the presigned URL**
+**Step 3: Upload the NDJSON straight to the presigned URL**
 
-Plain HTTP PUT to S3 — no API key, not a REST call. Send the raw bytes with
+Plain HTTP PUT to S3; no API key, not a REST call. Send the raw bytes with
 `--data-binary` so the newlines survive.
 
 **Request**
@@ -79,7 +79,7 @@ Date: Fri, 03 Jul 2026 15:24:10 GMT
 
 ---
 
-**Step 4 — Submit the job (operation = upsert)**
+**Step 4: Submit the job (operation = upsert)**
 
 The only submit difference vs. insert is `operation: "upsert"`.
 
@@ -116,7 +116,7 @@ curl -X POST "https://secure.ultracart.com/rest/v2/bulk/customer" \
 
 ---
 
-**Step 5 — Poll until terminal**
+**Step 5: Poll until terminal**
 
 Same bounded poll as the order sample: GET the job by id until `status` is
 `succeeded`, `partial_success`, `failed`, or `cancelled`; cap the loop so it
@@ -167,11 +167,11 @@ echo "$RESPONSE"
 
 ---
 
-**Step 6a — List the successful records and read the `action` field**
+**Step 6a: List the successful records and read the `action` field**
 
 On upsert, each successful record tells you whether it created or replaced a
 customer via `action` (`inserted` | `updated`). `action` is present only on
-upsert successes — it is absent for insert-mode results and for failures. Page
+upsert successes; it is absent for insert-mode results and for failures. Page
 with `status=success`, following `next_cursor` until it is null.
 
 **Request \[[Create API Key](https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/38688545/API+Simple+Key)\]**
@@ -202,7 +202,7 @@ curl -X GET "https://secure.ultracart.com/rest/v2/bulk/customer/BULK-CUSTOMER-01
 
 ---
 
-**Step 6b — List the failed records**
+**Step 6b: List the failed records**
 
 When `fail_count > 0`, page the records filtered to `status=failed`. For upsert
 the notable code is `email_conflict`: the line's email already belongs to a

@@ -4,7 +4,7 @@ using com.ultracart.admin.v2.Api;
 using com.ultracart.admin.v2.Model;
 
 // NOTE: requires com.ultracart.admin.v2 version that ships CancelAutoOrderItemByReferenceOrderId.
-// At the time this sample was written NuGet only had 4.1.66 — a newer publish is required.
+// At the time this sample was written NuGet only had 4.1.66; a newer publish is required.
 namespace SdkSample.auto_order
 {
     public class CancelAutoOrderItemByReferenceOrderId

@@ -14,19 +14,21 @@ import {
  *
  * If you have the auto_order_oid instead of an order id, see AutoOrderApi.getAutoOrderUpdateBillingUrl.
  */
-export async function execute(): Promise<void> {
-    const orderId = "DEMO-0009104976";
+export class GetUpdateBillingUrl {
+    public static async execute(): Promise<void> {
+        const orderId = "DEMO-0009104976";
 
-    try {
-        const response: OrderAutoOrderUpdateBillingUrlResponse = await orderApi.getUpdateBillingUrl({
-            orderId: orderId
-        });
+        try {
+            const response: OrderAutoOrderUpdateBillingUrlResponse = await orderApi.getUpdateBillingUrl({
+                orderId: orderId
+            });
 
-        // WARNING: The update billing url grants access to the customer's billing information.
-        // Do not log it or expose it publicly in production.  It is printed here for demonstration only.
-        console.log(`Success: ${response.success}`);
-        console.log(`Update Billing Url: ${response.update_billing_url}`);
-    } catch (error) {
-        console.error('Error fetching update billing url:', error);
+            // WARNING: The update billing url grants access to the customer's billing information.
+            // Do not log it or expose it publicly in production.  It is printed here for demonstration only.
+            console.log(`Success: ${response.success}`);
+            console.log(`Update Billing Url: ${response.update_billing_url}`);
+        } catch (error) {
+            console.error('Error fetching update billing url:', error);
+        }
     }
 }

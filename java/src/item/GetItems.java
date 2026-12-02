@@ -24,7 +24,7 @@ public class GetItems {
         * If you provide neither of these values, all items are returned.
         */
 
-       ItemApi itemApi = new ItemApi(Constants.API_KEY);
+       ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
        List<Item> items = new ArrayList<>();
        
        int iteration = 1;

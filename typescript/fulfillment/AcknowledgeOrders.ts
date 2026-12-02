@@ -1,4 +1,3 @@
-import {FulfillmentApi} from 'ultracart_rest_api_v2_typescript';
 import {fulfillmentApi} from '../api';
 
 export class AcknowledgeOrders {
@@ -30,7 +29,7 @@ export class AcknowledgeOrders {
      * Possible Errors:
      * More than 100 order ids provided -> "order_ids can not contain more than 100 records at a time"
      */
-    public static async Execute(): Promise<void> {
+    public static async execute(): Promise<void> {
         const distributionCenterCode: string = "RAMI";
 
         const orderIds: string[] = [
@@ -54,3 +53,6 @@ export class AcknowledgeOrders {
         }
     }
 }
+
+// Optional: If you want to call the method
+// AcknowledgeOrders.execute().then(() => {}).catch(error => console.error(error));

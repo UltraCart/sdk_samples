@@ -10,7 +10,7 @@ begin
   item_id = insert_sample_item()
 
   # Initialize the Item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # See one of the getItem or getItems samples for possible expansion values
   # See also: https://www.ultracart.com/api/#resource_item.html

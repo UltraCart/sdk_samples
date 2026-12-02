@@ -1,4 +1,4 @@
-// Bulk import orders — end-to-end lifecycle.
+// Bulk import orders: end-to-end lifecycle.
 //
 // The bulk API is a throughput multiplier for the per-record REST endpoints: you
 // upload an NDJSON file of records, submit one job, then poll it to completion.
@@ -27,7 +27,7 @@ import {
 export class BulkImportOrders {
     private static readonly OBJECT_TYPE = 'order';
 
-    // Terminal job statuses — stop polling once the job reports one of these.
+    // Terminal job statuses: stop polling once the job reports one of these.
     private static readonly TERMINAL = ['succeeded', 'partial_success', 'failed', 'cancelled'];
 
     // Bound the poll so a stuck job can never hang the sample.
@@ -37,7 +37,7 @@ export class BulkImportOrders {
     public static async execute(): Promise<void> {
         // --- 1. Build the NDJSON payload ------------------------------------
         // Each line is exactly what POST /rest/v2/order accepts, PLUS a top-level
-        // _merchant_record_id — the bulk-surface dedupe key. Use a STABLE value
+        // _merchant_record_id: the bulk-surface dedupe key. Use a STABLE value
         // derived from your source system (e.g. the legacy order id), NOT a fresh
         // UUID, so that re-running a fixed file collapses to the original landing
         // instead of re-inserting. These are PLAIN objects, not SDK model
@@ -75,7 +75,7 @@ export class BulkImportOrders {
         ];
 
         // NDJSON = one minified JSON object per line, LF-separated. Do NOT wrap the
-        // records in a JSON array and do NOT pretty-print — the worker parses the
+        // records in a JSON array and do NOT pretty-print; the worker parses the
         // file line by line.
         const ndjson = orders.map((order) => JSON.stringify(order)).join('\n');
 
@@ -89,7 +89,7 @@ export class BulkImportOrders {
         console.log(`Upload URL issued (s3_key=${s3Key}, max_records=${uploadUrlResponse.max_records}).`);
 
         // --- 3. Upload the NDJSON straight to the presigned URL -------------
-        // A plain HTTP PUT to S3 — this does NOT go through the SDK.
+        // A plain HTTP PUT to S3; this does NOT go through the SDK.
         await BulkImportOrders.putBytes(uploadUrl, ndjson);
         console.log(`Uploaded ${orders.length} records (${Buffer.byteLength(ndjson)} bytes).`);
 
@@ -113,7 +113,7 @@ export class BulkImportOrders {
 
         // --- 5. Poll until terminal -----------------------------------------
         // Bulk endpoints sit behind their own rate-limit bucket, so polling does
-        // not consume your normal REST budget — but still poll politely, and bound
+        // not consume your normal REST budget, but still poll politely, and bound
         // the loop so it can never hang.
         let polls = 0;
         while (!BulkImportOrders.TERMINAL.includes(job.status ?? '') && polls < BulkImportOrders.MAX_POLLS) {
@@ -153,7 +153,7 @@ export class BulkImportOrders {
 
     /**
      * Raw HTTP PUT of the NDJSON bytes to the presigned S3 URL. This step does NOT
-     * go through the SDK — it is a direct upload to S3. Uses Node's built-in https
+     * go through the SDK; it is a direct upload to S3. Uses Node's built-in https
      * client so the sample type-checks with only @types/node (no DOM lib required).
      */
     private static putBytes(uploadUrl: string, body: string): Promise<void> {

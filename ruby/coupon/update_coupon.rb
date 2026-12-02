@@ -2,7 +2,7 @@ require 'ultracart_api'
 require_relative '../constants'
 
 # Initialize the coupon API
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 coupon_oid = 123456789
 
 # coupons do not have expansions

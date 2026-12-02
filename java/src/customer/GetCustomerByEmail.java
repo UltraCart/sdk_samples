@@ -16,7 +16,7 @@ public class GetCustomerByEmail {
         try {
             String email = CustomerFunctions.createRandomEmail();
             int customerOid = CustomerFunctions.insertSampleCustomer(email);
-            CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+            CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             // the _expand variable is set to return just the address fields.
             // see CustomerFunctions for a list of expansions, or consult the source: https://www.ultracart.com/api/

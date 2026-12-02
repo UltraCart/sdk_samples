@@ -7,7 +7,7 @@ require_relative '../constants'
 # The optional _expand parameter controls how much of the updated order is returned.
 # Requires the order_write permission.
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104390'
 

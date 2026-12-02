@@ -11,7 +11,7 @@ begin
   item_id = insert_sample_item()
 
   # Initialize the Item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Expand string is 'reviews' because we'll need to update the sample item's review template below.
   # List of expansions for item object: https://www.ultracart.com/api/#resource_item.html

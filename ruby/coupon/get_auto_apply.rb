@@ -7,7 +7,7 @@ require 'ultracart_api'
     See: https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/1376525/Coupons#Coupons-Navigation
 =end
 
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 api_response = coupon_api.get_auto_apply
 
 puts 'These are the subtotal levels:'

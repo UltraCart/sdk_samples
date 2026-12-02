@@ -15,7 +15,7 @@ require_relative '../item_functions'
 # As a reminder, if you wish to create a new order from scratch, use the CheckoutApi or ChannelPartnerApi.
 # The OrderApi is for managing existing orders.
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 expansion = "items"   # for this example, we're going to change the items after we duplicate the order, so
 # the only expansion properties we need are the items.

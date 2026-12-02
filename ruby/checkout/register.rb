@@ -6,7 +6,7 @@ require_relative '../constants'
 # Registers a user in your merchant system. This will create a customer profile.
 # For new carts, get_cart() is used. For existing carts, get_cart_by_cart_id(cart_id) is used.
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Note: customer_profile is a required expansion for login to work properly
 expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes"

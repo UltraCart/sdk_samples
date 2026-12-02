@@ -27,7 +27,7 @@ public class UpdateInventory {
 
     public static void execute() {
         String distributionCenterCode = "RAMI";
-        FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY);
+        FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String sku = "9780982021361";
         BigDecimal quantity = BigDecimal.valueOf(9);

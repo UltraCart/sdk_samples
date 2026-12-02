@@ -15,7 +15,7 @@ begin
   customer_oid = insert_sample_customer(email)
 
   # Initialize the customer API
-  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # The _expand variable is set to return just the address fields.
   # See customer_functions.rb for a list of expansions, or consult the source: https://www.ultracart.com/api/

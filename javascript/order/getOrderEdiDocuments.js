@@ -6,28 +6,33 @@ import {orderApi} from '../api.js';
  * Possible Errors:
  * Order.channelPartnerOid is null -> "Order is not associated with an EDI channel partner."
  */
-export async function execute() {
-    const orderId = "DEMO-0009104976";
+export class GetOrderEdiDocuments {
+    static async execute() {
+        const orderId = "DEMO-0009104976";
 
-    try {
-        const response = await new Promise((resolve, reject) => {
-            orderApi.getOrderEdiDocuments(
-                orderId
-                , function (error, data, response) {
-                    if (error) {
-                        reject(error);
-                    } else {
-                        resolve(data);
-                    }
-                });
-        });
+        try {
+            const response = await new Promise((resolve, reject) => {
+                orderApi.getOrderEdiDocuments(
+                    orderId
+                    , function (error, data, response) {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(data);
+                        }
+                    });
+            });
 
-        const documents = response.ediDocuments || [];
+            const documents = response.ediDocuments || [];
 
-        for (const doc of documents) {
-            console.log(JSON.stringify(doc, null, 2));
+            for (const doc of documents) {
+                console.log(JSON.stringify(doc, null, 2));
+            }
+        } catch (error) {
+            console.error('Error fetching EDI documents:', error);
         }
-    } catch (error) {
-        console.error('Error fetching EDI documents:', error);
     }
 }
+
+// Optional: If you want to call the method
+// GetOrderEdiDocuments.execute().then(() => {}).catch(error => console.error(error));

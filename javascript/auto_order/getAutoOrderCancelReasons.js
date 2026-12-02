@@ -1,4 +1,4 @@
-import { autoOrderApi } from "../api.js";
+import {autoOrderApi} from "../api.js";
 
 /**
  * Retrieves the list of cancel reasons that can be presented to customers when
@@ -6,29 +6,31 @@ import { autoOrderApi } from "../api.js";
  * text, an optional MyAccount alternate description, and whether the reason is
  * visible in MyAccount.
  */
-export async function getAutoOrderCancelReasons() {
-  console.log(`--- ${getAutoOrderCancelReasons.name} ---`);
+export class GetAutoOrderCancelReasons {
+    static async execute() {
+        console.log(`--- ${this.name} ---`);
 
-  try {
-    const apiResponse = await new Promise((resolve, reject) => {
-      autoOrderApi.getAutoOrderCancelReasons(function (error, data, response) {
-        if (error) {
-          reject(error);
-        } else {
-          resolve(data, response);
+        try {
+            const apiResponse = await new Promise((resolve, reject) => {
+                autoOrderApi.getAutoOrderCancelReasons(function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
+            });
+
+            const cancelReasons = apiResponse.cancelReasons || [];
+            cancelReasons.forEach((cancelReason) => {
+                console.log(cancelReason);
+            });
+        } catch (error) {
+            console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
+            console.error(error instanceof Error ? error.stack : error);
         }
-      });
-    });
-
-    const cancelReasons = apiResponse.cancel_reasons || [];
-    cancelReasons.forEach((cancelReason) => {
-      console.log(cancelReason);
-    });
-  } catch (error) {
-    console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
-    console.error(error instanceof Error ? error.stack : error);
-  }
+    }
 }
 
-// Optional: If you want to call the function
-// getAutoOrderCancelReasons().catch(console.error);
+// Optional: If you want to call the method
+// GetAutoOrderCancelReasons.execute().then(() => {}).catch(error => console.error(error));

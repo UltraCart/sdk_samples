@@ -10,7 +10,7 @@
 require 'ultracart_api'
 require_relative '../constants'
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 channel_partner_oid = 12345
 
 preference = UltracartClient::ChannelPartnerShipToPreference.new

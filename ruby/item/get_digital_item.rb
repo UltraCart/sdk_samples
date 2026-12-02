@@ -8,7 +8,7 @@ begin
   # See: https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/1376485/Digital+Items
 
   digital_item_oid = insert_sample_digital_item # create an item so I can get an item
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   opts = { '_expand' => nil }
   api_response = item_api.get_digital_item(digital_item_oid, opts)

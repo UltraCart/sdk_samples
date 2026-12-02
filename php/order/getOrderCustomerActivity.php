@@ -6,6 +6,7 @@ use ultracart\v2\api\OrderApi;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 /*
     getOrderCustomerActivity returns the customer activity associated with the email address on an order.
@@ -27,7 +28,7 @@ require_once '../constants.php';
  */
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY, false, false);
+$order_api = Samples::getOrderApi();
 
 
 $order_id = 'DEMO-0009104976';

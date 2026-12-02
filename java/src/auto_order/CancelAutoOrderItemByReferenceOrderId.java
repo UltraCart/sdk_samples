@@ -5,7 +5,7 @@ import com.ultracart.admin.v2.models.*;
 import com.ultracart.admin.v2.util.ApiException;
 
 // NOTE: requires rest-sdk version that ships cancelAutoOrderItemByReferenceOrderId.
-// At the time this sample was written Maven Central only had 4.1.13 — a newer publish is required.
+// At the time this sample was written Maven Central only had 4.1.13; a newer publish is required.
 public class CancelAutoOrderItemByReferenceOrderId {
     /*
      * Cancel a single item on an auto order, identified by the reference (original) order id
@@ -13,7 +13,7 @@ public class CancelAutoOrderItemByReferenceOrderId {
      * you know the original UltraCart order id rather than the auto_order_oid.
      */
     public static void execute() {
-        AutoOrderApi autoOrderApi = new AutoOrderApi(common.Constants.API_KEY);
+        AutoOrderApi autoOrderApi = new AutoOrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
         String referenceOrderId = "DEMO-12345678"; // the UltraCart order id that placed the auto order
         String originalItemId   = "ITEM001";       // the merchant item id on that original order

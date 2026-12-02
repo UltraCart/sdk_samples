@@ -21,30 +21,35 @@ import { DateTime } from 'luxon';
  * - settings.terms              - shipping                            - taxes
  * - summary                     - upsell_after
  */
-export async function execute(): Promise<void> {
-    // Expansion to include multiple cart details
-    const expansion = "items,billing,shipping,coupons,checkout,payment,summary,taxes";
+export class GetCartByReturnToken {
+    public static async execute(): Promise<void> {
+        // Expansion to include multiple cart details
+        const expansion = "items,billing,shipping,coupons,checkout,payment,summary,taxes";
 
-    // Usually retrieved from a query parameter
-    const cartToken = "1234567890";
+        // Usually retrieved from a query parameter
+        const cartToken = "1234567890";
 
-    try {
-        // Retrieve cart by return token
-        const apiResponse: CartResponse = await checkoutApi.getCartByReturnToken({returnToken:cartToken, expand: expansion});
-        const cart: Cart | undefined = apiResponse.cart;
+        try {
+            // Retrieve cart by return token
+            const apiResponse: CartResponse = await checkoutApi.getCartByReturnToken({returnToken:cartToken, expand: expansion});
+            const cart: Cart | undefined = apiResponse.cart;
 
-        if (cart) {
-            // TODO: set or re-set the cart cookie if this is part of a multi-page process.
-            // Two weeks is a generous cart id time.
+            if (cart) {
+                // TODO: set or re-set the cart cookie if this is part of a multi-page process.
+                // Two weeks is a generous cart id time.
 
-            // Note: In a browser environment, you would use document.cookie or browser-specific cookie management
-            document.cookie = `UltraCartShoppingCartID=${cart.cart_id}; expires=${DateTime.now().plus({ days: 14 }).toHTTP()}; path=/;`;
+                // Note: In a browser environment, you would use document.cookie or browser-specific cookie management
+                document.cookie = `UltraCartShoppingCartID=${cart.cart_id}; expires=${DateTime.now().plus({ days: 14 }).toHTTP()}; path=/;`;
 
-            // Log the cart details
-            console.log(JSON.stringify(cart, null, 2));
+                // Log the cart details
+                console.log(JSON.stringify(cart, null, 2));
+            }
+        } catch (error) {
+            // Error handling
+            console.error('Error retrieving cart by return token:', error);
         }
-    } catch (error) {
-        // Error handling
-        console.error('Error retrieving cart by return token:', error);
     }
 }
+
+// Optional: If you want to call the method
+// GetCartByReturnToken.execute().then(() => {}).catch(error => console.error(error));

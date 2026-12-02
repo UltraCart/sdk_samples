@@ -14,7 +14,7 @@ require_once '../constants.php';
 // Note: The returned items have a fixed expansion (only so many item properties are returned).  The item expansion is:
 // content, content.assignments, content.attributes, content.multimedia, content.multimedia.thumbnails, options, pricing, and pricing.tiers
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes"; //
 // Possible Expansion Variables: (see https://www.ultracart.com/api/#resource_checkout.html

@@ -4,7 +4,7 @@ require_relative '../constants'
 # Updates a webhook on the account.  See insertWebhook.php for a complete example with field usage.
 # For this example, we are just updating the basic password.
 
-webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY)
+webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # you should have stored this when you created the webhook.  If you don't know it, call getWebhooks and iterate through
 # them to find you target webhook (add useful comments to each webhook really helps in this endeavor) and get the

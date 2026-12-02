@@ -23,7 +23,7 @@ require_relative '../constants'
 =end
 
 # Initialize the Item API
-item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 merchant_item_oid = 12345
 
 # Create the content attribute

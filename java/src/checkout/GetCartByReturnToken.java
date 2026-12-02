@@ -17,7 +17,7 @@ public class GetCartByReturnToken {
      * provide a link to this script where you may use the token to retrieve the customer's cart.
      */
     public static void execute() {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         // Possible Expansion Variables: (see https://www.ultracart.com/api/#resource_checkout.html
         /*

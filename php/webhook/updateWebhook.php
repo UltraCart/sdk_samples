@@ -16,7 +16,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY);
+$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 // you should have stored this when you created the webhook.  If you don't know it, call getWebhooks and iterate through
 // them to find you target webhook (add useful comments to each webhook really helps in this endeavor) and get the

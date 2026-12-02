@@ -14,7 +14,7 @@ public class IsRefundableOrder {
         that this merchant account is configured to require a reason for a return or refund.
      */
     public static void execute() throws ApiException {
-        OrderApi orderApi = new OrderApi(Constants.API_KEY);
+        OrderApi orderApi = new OrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String orderId = "DEMO-0009104976";
         OrderRefundableResponse refundableResponse = orderApi.isRefundableOrder(orderId);

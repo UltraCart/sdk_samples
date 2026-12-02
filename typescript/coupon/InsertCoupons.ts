@@ -53,4 +53,4 @@ export class InsertCoupons {
 }
 
 // Example usage (optional, remove if not needed)
-InsertCoupons.execute().catch(console.error);
+// InsertCoupons.execute().catch(console.error);

@@ -31,7 +31,7 @@ require_relative '../constants'
 =end
 
 distribution_center_code = 'RAMI'
-fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY)
+fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 orders_ids = ['DEMO-12345', 'DEMO-12346', 'DEMO-12347', 'DEMO-12348', 'DEMO-12349']
 

@@ -1,4 +1,4 @@
-import { autoOrderApi } from "../api";
+import {autoOrderApi} from "../api";
 import { AutoOrder } from 'ultracart_rest_api_v2_typescript';
 
 /**
@@ -23,25 +23,27 @@ import { AutoOrder } from 'ultracart_rest_api_v2_typescript';
  * ... (full list of expansions)
  * - rebill_orders.taxes
  */
-export async function getAutoOrderByCode(): Promise<void> {
-  console.log(`--- ${getAutoOrderByCode.name} ---`);
+export class GetAutoOrderByCode {
+    public static async execute(): Promise<void> {
+        console.log(`--- ${this.name} ---`);
 
-  try {
-    // Contact UltraCart if you're unsure what expansions you need
-    const expand = 'items,items.future_schedules,original_order,rebill_orders';
+        try {
+            // Contact UltraCart if you're unsure what expansions you need
+            const expand = 'items,items.future_schedules,original_order,rebill_orders';
 
-    const code = 'RT2A9CBSX9';
-    const apiResponse = await autoOrderApi.getAutoOrderByCode({autoOrderCode: code, expand});
-    const autoOrder: AutoOrder|undefined = apiResponse.auto_order;
+            const code = 'RT2A9CBSX9';
+            const apiResponse = await autoOrderApi.getAutoOrderByCode({autoOrderCode: code, expand});
+            const autoOrder: AutoOrder|undefined = apiResponse.auto_order;
 
-    // This will be verbose...
-    console.log(autoOrder);
-  } catch (error) {
-    // Error handling
-    console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
-    console.error(error instanceof Error ? error.stack : error);
-  }
+            // This will be verbose...
+            console.log(autoOrder);
+        } catch (error) {
+            // Error handling
+            console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
+            console.error(error instanceof Error ? error.stack : error);
+        }
+    }
 }
 
-// Optional: If you want to call the function
-// getAutoOrderByCode().catch(console.error);
+// Optional: If you want to call the method
+// GetAutoOrderByCode.execute().then(() => {}).catch(error => console.error(error));

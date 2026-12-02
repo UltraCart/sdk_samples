@@ -16,7 +16,7 @@ public class GetAllowedCountries {
      * Reference Implementation: https://github.com/UltraCart/responsive_checkout
      */
     public static void execute() {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         try {
             CheckoutAllowedCountriesResponse apiResponse = checkoutApi.getAllowedCountries();

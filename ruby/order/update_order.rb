@@ -1,7 +1,7 @@
 require 'ultracart_api'
 require_relative '../constants'
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 expansion = "checkout" # see the get_order sample for expansion discussion
 

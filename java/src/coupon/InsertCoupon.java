@@ -13,7 +13,7 @@ public class InsertCoupon {
     public static void execute() {
         try {
             // Create coupon API instance using API key
-            CouponApi couponApi = new CouponApi(Constants.API_KEY);
+            CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             // Create a new coupon
             Coupon coupon = new Coupon();

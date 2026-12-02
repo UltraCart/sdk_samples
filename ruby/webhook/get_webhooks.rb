@@ -3,7 +3,7 @@ require_relative '../constants'
 
 # This example illustrates how to retrieve all webhooks.
 
-webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY)
+webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 def get_webhook_chunk(webhook_api, offset, limit)
   _sort = nil # default sorting is webhook_url, disabled, and those are also the two choices for sorting.

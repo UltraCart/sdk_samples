@@ -18,7 +18,7 @@ public class GetDistributionCenters {
     */
 
   public static void execute() {
-    FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY);
+    FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
     try {
       DistributionCentersResponse result = fulfillmentApi.getDistributionCenters();

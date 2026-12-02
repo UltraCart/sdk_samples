@@ -25,7 +25,7 @@ public class ItemFunctions {
     String itemId = "sample_" + rand;
 
     System.out.println("InsertSampleItem will attempt to create item " + itemId);
-    ItemApi itemApi = new ItemApi(Constants.API_KEY);
+    ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
     Item newItem = new Item();
     newItem.setMerchantItemId(itemId);
@@ -73,7 +73,7 @@ public class ItemFunctions {
     String itemId = "sample_" + rand;
 
     System.out.println("InsertSampleItem will attempt to create item " + itemId);
-    ItemApi itemApi = new ItemApi(Constants.API_KEY);
+    ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
     Item newItem = new Item();
     newItem.setMerchantItemId(itemId);
@@ -109,13 +109,13 @@ public class ItemFunctions {
   }
 
   public static void deleteSampleItemByOid(int merchantItemOid) throws ApiException {
-    ItemApi itemApi = new ItemApi(Constants.API_KEY);
+    ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
     System.out.println("Calling DeleteItem(" + merchantItemOid + ")");
     itemApi.deleteItem(merchantItemOid);
   }
 
   public static void deleteSampleItem(String merchantItemId) throws ApiException {
-    ItemApi itemApi = new ItemApi(Constants.API_KEY);
+    ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
     int merchantItemOid = itemApi.getItemByMerchantItemId(merchantItemId, null, false).getItem().getMerchantItemOid();
 
     System.out.println("Calling DeleteItem(" + merchantItemOid + ")");
@@ -137,7 +137,7 @@ public class ItemFunctions {
     System.out.println("InsertDigitalItem request object follows:");
     System.out.println(digitalItem);
 
-    ItemApi itemApi = new ItemApi(Constants.API_KEY);
+    ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
     ItemDigitalItemResponse apiResponse = itemApi.insertDigitalItem(digitalItem);
 
     System.out.println("InsertDigitalItem response object follows:");
@@ -147,7 +147,7 @@ public class ItemFunctions {
   }
 
   public static void deleteSampleDigitalItem(int digitalItemOid) throws ApiException {
-    ItemApi itemApi = new ItemApi(Constants.API_KEY);
+    ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
     System.out.println("Calling DeleteDigitalItem(" + digitalItemOid + ")");
     itemApi.deleteDigitalItem(digitalItemOid);

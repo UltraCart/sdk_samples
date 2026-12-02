@@ -19,7 +19,7 @@ public class DeleteFraudRule {
     public static void execute() {
         System.out.println("--- DeleteFraudRule ---");
         try {
-            FraudApi fraudApi = new FraudApi(Constants.API_KEY);
+            FraudApi fraudApi = new FraudApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             // Insert a rule so we have something to delete.
             FraudRuleInsertRequest rule = new FraudRuleInsertRequest();

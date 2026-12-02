@@ -44,7 +44,7 @@ public class BulkSetMyAccountFrequencyChange {
 
         String expand = "auto_order"; // NOT auto_order.steps
 
-        ItemApi itemApi = new ItemApi(Constants.API_KEY);
+        ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
         int updated = 0, unchanged = 0, skipped = 0, failed = 0;
 
         for (String merchantItemId : merchantItemIds) {

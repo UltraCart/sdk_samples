@@ -27,7 +27,7 @@ public class GeneratePackingSlip {
      * print_r($result);
      */
     public static void execute() {
-        FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY);
+        FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String distributionCenterCode = "RAMI";
         String orderId = "DEMO-12345";

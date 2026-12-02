@@ -18,7 +18,7 @@ namespace SdkSample.customer
             {
                 string email = CustomerFunctions.CreateRandomEmail();
                 int customerOid = CustomerFunctions.InsertSampleCustomer(email);
-                CustomerApi customerApi = Samples.GetCustomerApi();
+                CustomerApi customerApi = new CustomerApi(Constants.ApiKey);
 
                 // the _expand variable is set to return just the address fields.
                 // see CustomerFunctions for a list of expansions, or consult the source: https://www.ultracart.com/api/

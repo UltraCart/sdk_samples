@@ -10,9 +10,10 @@ use ultracart\v2\api\OrderApi;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 // The expansion variable instructs UltraCart how much information to return.  The order object is large and
 // while it's easily manageable for a single order, when querying thousands of orders, is useful to reduce

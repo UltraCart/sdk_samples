@@ -15,7 +15,7 @@ require_relative '../constants'
 # Order channel partner order id is a duplicate:  "order.channelPartnerOrderId [XYZ] already used."
 # Channel Partner is inactive: "partner is inactive."
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order = UltracartClient::ChannelPartnerOrder.new
 order.channel_partner_order_id = "widget-1245-abc-1"

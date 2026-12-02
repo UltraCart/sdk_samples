@@ -46,7 +46,7 @@ def describe(auto_order)
   "[#{item_schedules.join(', ')}] days [#{item_day_counts.join(', ')}]#{suffix}"
 end
 
-item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 updated = unchanged = skipped = failed = 0
 
 merchant_item_ids.each do |merchant_item_id|

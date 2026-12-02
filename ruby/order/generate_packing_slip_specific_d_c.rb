@@ -7,7 +7,7 @@ require_relative '../constants'
 #
 # You must know the DC, which should not be a problem for any custom shipping application.
 # See: https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/1377114/Distribution+Center
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104390'
 dc = 'DFLT'

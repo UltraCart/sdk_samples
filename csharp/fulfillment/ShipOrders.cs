@@ -30,7 +30,7 @@ namespace SdkSample.fulfillment
         public static void Execute()
         {
             string distributionCenterCode = "RAMI";
-            FulfillmentApi fulfillmentApi = Samples.GetFulfillmentApi();
+            FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.ApiKey);
 
             FulfillmentShipment shipment = new FulfillmentShipment();
             shipment.OrderId = "DEMO-12345";

@@ -18,7 +18,7 @@ public class DeleteCoupon {
     public static void execute() {
         System.out.println("--- " + DeleteCoupon.class.getSimpleName() + " ---");
         
-        CouponApi couponApi = new CouponApi(Constants.API_KEY);
+        CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
         String expand = null; // coupons do not have expansions.
         
         Coupon coupon = new Coupon();

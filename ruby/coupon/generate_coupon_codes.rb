@@ -1,7 +1,7 @@
 require_relative '../constants'
 require 'ultracart_api'
 
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 coupon_oid = 12345678  # if you don't know your coupon_oid, use generate_one_time_codes_by_merchant_code.  same results
 
 codes_request = UltracartClient::CouponCodesRequest.new

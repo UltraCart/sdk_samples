@@ -17,7 +17,7 @@ public class ValidateEmailVerificationToken {
             Notice that GetEmailVerificationToken requires both the email and password.
          */
         try {
-            CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+            CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             String email = "test@ultracart.com";
             String password = "squirrel";

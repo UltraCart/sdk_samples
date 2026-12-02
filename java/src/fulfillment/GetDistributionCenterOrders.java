@@ -32,7 +32,7 @@ public class GetDistributionCenterOrders {
     */
 
     public static void execute() {
-        FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY);
+        FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         try {
             List<String> acknowledgedOrders = new ArrayList<>();

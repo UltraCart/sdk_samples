@@ -25,7 +25,7 @@ use ultracart\v2\models\Webhook;
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
-$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY);
+$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $webhook_url = "https://www.mywebiste.com/page/to/call/when/this/webhook/fires.php";
 $webhook = new Webhook();

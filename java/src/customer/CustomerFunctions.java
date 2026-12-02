@@ -52,7 +52,7 @@ public class CustomerFunctions {
         }
 
         System.out.println("InsertSampleCustomer will attempt to create customer " + email);
-        CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+        CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         Customer newCustomer = new Customer();
         newCustomer.setEmail(email);
@@ -127,7 +127,7 @@ public class CustomerFunctions {
      * @param customerOid Customer oid of the customer to be deleted
      */
     public static void deleteSampleCustomer(int customerOid) throws ApiException {
-        CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+        CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         System.out.println("calling DeleteCustomer(" + customerOid + ")");
         customerApi.deleteCustomer(customerOid);

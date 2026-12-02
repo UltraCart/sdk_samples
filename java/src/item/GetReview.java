@@ -22,7 +22,7 @@ public class GetReview {
         * ItemApi.GetReviews() to get all reviews where you can then grab the oid from an item.
         */
 
-       ItemApi itemApi = new ItemApi(Constants.API_KEY);
+       ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
        int merchantItemOid = 123456;
        int reviewOid = 987654;
        ItemReviewResponse apiResponse = itemApi.getReview(reviewOid, merchantItemOid);

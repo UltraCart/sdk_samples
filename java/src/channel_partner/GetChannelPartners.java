@@ -16,7 +16,7 @@ public class GetChannelPartners {
 
     try {
       // Create channel partner API instance using API key
-      ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY);
+      ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
       ChannelPartnersResponse apiResponse = channelPartnerApi.getChannelPartners();
 
       if (apiResponse.getError() != null) {

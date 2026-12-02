@@ -17,9 +17,10 @@ use ultracart\v2\models\OrderQuery;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$order_api = ultracart\v2\api\OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = ultracart\v2\api\Samples::getOrderApi();
 
 
 function getOrderChunk(OrderApi $order_api, int $offset, int $limit): array

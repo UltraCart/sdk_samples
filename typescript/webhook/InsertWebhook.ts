@@ -182,6 +182,6 @@ export class InsertWebhook {
 }
 
 // Optional: If you want to run this directly
-if (require.main === module) {
-    InsertWebhook.execute().catch(console.error);
-}
+// if (require.main === module) {
+//     InsertWebhook.execute().catch(console.error);
+// }

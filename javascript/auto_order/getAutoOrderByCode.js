@@ -22,33 +22,35 @@ import {autoOrderApi} from "../api.js";
  * ... (full list of expansions)
  * - rebill_orders.taxes
  */
-export async function getAutoOrderByCode() {
-    console.log(`--- ${getAutoOrderByCode.name} ---`);
+export class GetAutoOrderByCode {
+    static async execute() {
+        console.log(`--- ${this.name} ---`);
 
-    try {
-        // Contact UltraCart if you're unsure what expansions you need
-        const expand = 'items,items.future_schedules,original_order,rebill_orders';
+        try {
+            // Contact UltraCart if you're unsure what expansions you need
+            const expand = 'items,items.future_schedules,original_order,rebill_orders';
 
-        const code = 'RT2A9CBSX9';
-        const apiResponse = await new Promise((resolve, reject) => {
-            autoOrderApi.getAutoOrderByCode(code, {_expand: expand}, function (error, data, response) {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(data, response);
-                }
+            const code = 'RT2A9CBSX9';
+            const apiResponse = await new Promise((resolve, reject) => {
+                autoOrderApi.getAutoOrderByCode(code, {_expand: expand}, function (error, data, response) {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(data);
+                    }
+                });
             });
-        });
-        const autoOrder = apiResponse.auto_order;
+            const autoOrder = apiResponse.auto_order;
 
-        // This will be verbose...
-        console.log(autoOrder);
-    } catch (error) {
-        // Error handling
-        console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
-        console.error(error instanceof Error ? error.stack : error);
+            // This will be verbose...
+            console.log(autoOrder);
+        } catch (error) {
+            // Error handling
+            console.error(`Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
+            console.error(error instanceof Error ? error.stack : error);
+        }
     }
 }
 
-// Optional: If you want to call the function
-// getAutoOrderByCode().catch(console.error);
+// Optional: If you want to call the method
+// GetAutoOrderByCode.execute().then(() => {}).catch(error => console.error(error));

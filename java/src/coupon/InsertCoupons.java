@@ -17,7 +17,7 @@ public class InsertCoupons {
         System.out.println("--- " + InsertCoupons.class.getSimpleName() + " ---");
         try {
             // Create coupon API instance using API key
-            CouponApi couponApi = new CouponApi(Constants.API_KEY);
+            CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
             
             Coupon coupon1 = new Coupon();
             coupon1.setMerchantCode("PennyOff");

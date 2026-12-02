@@ -2,6 +2,7 @@
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 /*
  * OrderApi.processPayment() was designed to charge a customer for an order.  It was created to work in tandem with
@@ -24,7 +25,7 @@ use ultracart\v2\models\Currency;
 use ultracart\v2\models\Weight;
 use ultracart\v2\models\OrderProcessPaymentRequest;
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 $expansion = "items";   // for this example, we're going to change the items after we duplicate the order, so
 // the only expansion properties we need are the items.

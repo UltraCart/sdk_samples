@@ -29,7 +29,7 @@ export class AcknowledgeOrders {
      * Possible Errors:
      * More than 100 order ids provided -> "order_ids can not contain more than 100 records at a time"
      */
-    static async Execute() {
+    static async execute() {
         const distributionCenterCode = "RAMI";
 
         const orderIds = [
@@ -59,3 +59,6 @@ export class AcknowledgeOrders {
         }
     }
 }
+
+// Optional: If you want to call the method
+// AcknowledgeOrders.execute().then(() => {}).catch(error => console.error(error));

@@ -20,7 +20,7 @@ import java.util.List;
 */
 public class Replacement {
    public static void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        // Step 1. Replace the order
        String orderIdToReplace = "DEMO-0009104436";

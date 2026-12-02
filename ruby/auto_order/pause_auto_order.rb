@@ -14,7 +14,7 @@
 require_relative '../constants'
 require 'ultracart_api'
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 expand = "items" # see https://www.ultracart.com/api/#resource_auto_order.html for list
 auto_order_oid = 123456789 # get an auto order and update it. There are many ways to retrieve an auto order.

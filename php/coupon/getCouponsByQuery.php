@@ -65,7 +65,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 
 function getCouponChunk(CouponApi $coupon_api, int $offset, int $limit): array

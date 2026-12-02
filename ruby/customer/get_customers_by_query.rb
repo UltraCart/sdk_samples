@@ -71,7 +71,7 @@ def get_customer_chunk(customer_api, offset, limit)
 end
 
 # Initialize the customer API
-customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Prepare for pagination
 customers = []

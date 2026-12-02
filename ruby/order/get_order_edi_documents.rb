@@ -5,7 +5,7 @@ require_relative '../constants'
 #
 # Possible Errors:
 # Order.channelPartnerOid is null -> "Order is not associated with an EDI channel partner."
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104976'
 

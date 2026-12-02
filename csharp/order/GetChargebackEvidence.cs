@@ -101,9 +101,9 @@ namespace SdkSample.order
             List<AutoOrderEmail> autoOrderEmails = new List<AutoOrderEmail>();
             List<Order> rebillOrders = new List<Order>();
             OrderAutoOrder autoOrderPointer = order.AutoOrder;
-            if (autoOrderPointer != null && autoOrderPointer.AutoOrderOid.HasValue)
+            if (autoOrderPointer != null && autoOrderPointer.AutoOrderOid > 0)
             {
-                int autoOrderOid = autoOrderPointer.AutoOrderOid.Value;
+                int autoOrderOid = autoOrderPointer.AutoOrderOid;
 
                 AutoOrderResponse aoResponse = autoOrderApi.GetAutoOrder(autoOrderOid, AutoOrderExpansion);
                 if (aoResponse.Error != null) FailOp("GetAutoOrder", aoResponse.Error);
@@ -174,7 +174,7 @@ namespace SdkSample.order
                 Kv("Phone", billing.DayPhone ?? billing.EveningPhone ?? billing.CellPhone);
             }
             Customer cp = order.CustomerProfile;
-            Kv("Customer Profile", cp != null ? $"yes (oid {cp.CustomerProfileOid?.ToString() ?? "?"})" : "no (guest checkout)");
+            Kv("Customer Profile", cp != null ? $"yes (oid {cp.CustomerProfileOid})" : "no (guest checkout)");
             OrderMarketing marketing = order.Marketing;
             if (marketing != null && !string.IsNullOrEmpty(marketing.AdvertisingSource))
                 Kv("Advertising Source", marketing.AdvertisingSource);
@@ -196,7 +196,7 @@ namespace SdkSample.order
             foreach (OrderItem item in order.Items ?? new List<OrderItem>())
             {
                 if (item.KitComponent == true) continue; // skip kit components
-                int qty = item.Quantity.HasValue ? (int)item.Quantity.Value : 0;
+                int qty = (int)item.Quantity;
                 double cost = ToDouble(MoneyValue(item.Cost)); // OrderItem.Cost is a Currency
                 Console.WriteLine(
                     $"  {Pad(Shorten(item.MerchantItemId ?? "", 12), 12)} {Pad(Shorten(item.Description ?? "", 32), 32)} qty {qty} @ {Money(cost, order.CurrencyCode)} = {Money(qty * cost, order.CurrencyCode)}"
@@ -218,7 +218,7 @@ namespace SdkSample.order
             {
                 Kv("Method", payment.PaymentMethod);
                 OrderPaymentCreditCard cc = payment.CreditCard;
-                if (cc != null) Kv("Card", $"{cc.CardType ?? ""} ending {cc.CardNumberTruncated ?? "????"}".Trim());
+                if (cc != null) Kv("Card", $"{cc.CardType?.ToString() ?? ""} ending {cc.CardNumber ?? "????"}".Trim());
                 List<OrderPaymentTransaction> transactions = payment.Transactions ?? new List<OrderPaymentTransaction>();
                 if (transactions.Count > 0)
                 {
@@ -355,7 +355,7 @@ namespace SdkSample.order
                 foreach (AutoOrderItem aoi in aoItems)
                 {
                     Console.WriteLine(
-                        $"  {Pad(Shorten(aoi.OriginalItemId ?? "", 12), 12)} {Pad(Shorten(aoi.OriginalItemId ?? "", 32), 32)} frequency: {aoi.Frequency ?? ""}"
+                        $"  {Pad(Shorten(aoi.OriginalItemId ?? "", 12), 12)} {Pad(Shorten(aoi.OriginalItemId ?? "", 32), 32)} frequency: {aoi.Frequency?.ToString() ?? ""}"
                     );
                 }
             }
@@ -370,9 +370,9 @@ namespace SdkSample.order
                 {
                     string roId    = ro.OrderId ?? "";
                     string marker  = roId.Equals(currentOrderId, StringComparison.OrdinalIgnoreCase) ? "  *** THIS ORDER" : "";
-                    string roTotal = ro.Summary != null ? Money(ToDouble(ro.Summary.Total), ro.CurrencyCode ?? "USD") : "";
+                    string roTotal = ro.Summary != null ? Money(ToDouble(MoneyValue(ro.Summary.Total)), ro.CurrencyCode ?? "USD") : "";
                     Console.WriteLine(
-                        $"  {Pad(ro.CreationDts ?? "", 22)} {Pad(roId, 22)} {Pad(roTotal, 10)} {ro.CurrentStage ?? ""}{marker}"
+                        $"  {Pad(ro.CreationDts ?? "", 22)} {Pad(roId, 22)} {Pad(roTotal, 10)} {ro.CurrentStage?.ToString() ?? ""}{marker}"
                     );
                 }
             }
@@ -480,7 +480,7 @@ namespace SdkSample.order
             Subsection("Timeline");
             foreach (OrderPageView pv in pageViews)
             {
-                string tops = pv.TimeOnPage.HasValue ? $"{pv.TimeOnPage.Value,4}s" : "   -";
+                string tops = $"{pv.TimeOnPage,4}s";
                 Console.WriteLine($"  {Pad(pv.ViewDts ?? "", 22)} {tops}   {pv.Url ?? ""}");
             }
 
@@ -578,8 +578,8 @@ namespace SdkSample.order
         // value off; null-safe for missing/optional fields.
         private static double? MoneyValue(Currency c)
         {
-            if (c == null || !c.Localized.HasValue) return null;
-            return (double)c.Localized.Value;
+            if (c == null) return null;
+            return (double)c.Localized;
         }
 
         private static double ToDouble(double? d) => d.HasValue ? d.Value : 0.0;

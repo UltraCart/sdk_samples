@@ -11,8 +11,9 @@ use ultracart\v2\api\CheckoutApi;
 use ultracart\v2\models\CartValidationRequest;
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
-$checkout_api = CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $cart_id = '123456789123456789123456789123456789'; // usually this would be retrieved from a session variable or cookie.
 
 $expansion = "items,billing,shipping,coupons,checkout,payment,summary,taxes"; //

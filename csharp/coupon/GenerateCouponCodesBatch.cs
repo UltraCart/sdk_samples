@@ -58,7 +58,7 @@ namespace SdkSample.coupon
                 // Look up coupon by merchant code
                 Console.WriteLine("Looking up coupon by merchant code...");
                 CouponResponse couponResponse = couponApi.GetCouponByMerchantCode(merchantCode);
-                int? couponOid = couponResponse.Coupon.CouponOid;
+                int couponOid = couponResponse.Coupon.CouponOid;
                 Console.WriteLine($"Found coupon OID: {couponOid}");
                 Console.WriteLine();
 

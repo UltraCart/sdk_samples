@@ -11,7 +11,7 @@ public class UpdateCustomer {
         try {
             int customerOid = CustomerFunctions.insertSampleCustomer();
 
-            CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+            CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
             // just want address fields.  see https://www.ultracart.com/api/#resource_customer.html for all expansion values
             String expand = "billing,shipping";
             Customer customer = customerApi.getCustomer(customerOid, expand).getCustomer();

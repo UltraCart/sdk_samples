@@ -12,9 +12,9 @@ import java.util.List;
 public class GetItem {
    public static void execute() {
        try {
-           ItemApi itemApi = new ItemApi(Constants.API_KEY);
+           ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
            int itemOid = ItemFunctions.insertSampleItemAndGetOid();
-           CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+           CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
            String itemId = itemApi.getItem(itemOid, null, false).getItem().getMerchantItemId();
            

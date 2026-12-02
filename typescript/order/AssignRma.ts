@@ -16,24 +16,26 @@ import {
  *
  * Requires the order_write scope.
  */
-export async function execute(): Promise<void> {
-    const orderId = "DEMO-0009104976";
-    const expand = "summary";
+export class AssignRma {
+    public static async execute(): Promise<void> {
+        const orderId = "DEMO-0009104976";
+        const expand = "summary";
 
-    const assignRmaRequest: OrderAssignRmaRequest = {
-        rma: "RMA-12345"
-    };
+        const assignRmaRequest: OrderAssignRmaRequest = {
+            rma: "RMA-12345"
+        };
 
-    try {
-        const response: OrderResponse = await orderApi.assignRma({
-            orderId: orderId,
-            assignRmaRequest: assignRmaRequest,
-            expand: expand
-        });
+        try {
+            const response: OrderResponse = await orderApi.assignRma({
+                orderId: orderId,
+                assignRmaRequest: assignRmaRequest,
+                expand: expand
+            });
 
-        const order: Order | undefined = response.order;
-        console.log(JSON.stringify(order, null, 2));
-    } catch (error) {
-        console.error('Error assigning rma:', error);
+            const order: Order | undefined = response.order;
+            console.log(JSON.stringify(order, null, 2));
+        } catch (error) {
+            console.error('Error assigning rma:', error);
+        }
     }
 }

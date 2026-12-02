@@ -6,20 +6,20 @@ create-or-update semantics see bulkUpsertCustomers.curl.
 Flow:
 1. Build an NDJSON payload (one order per line, each with a stable `_merchant_record_id`).
 2. Ask the Bulk API for a presigned S3 upload URL.
-3. PUT the NDJSON bytes straight to that URL (this step is NOT an UltraCart REST call — no auth header).
+3. PUT the NDJSON bytes straight to that URL (this step is NOT an UltraCart REST call; no auth header).
 4. Submit the job. Orders are insert-only; operation defaults to `insert`.
 5. Poll the job until it reaches a terminal status (bounded so it can't hang).
 6. Print the counts and list any failed records.
 
 ---
 
-**Step 1 — Build the NDJSON payload**
+**Step 1: Build the NDJSON payload**
 
 NDJSON = one minified JSON object per line, LF-separated, UTF-8, no BOM. Do NOT
-wrap the records in a JSON array and do NOT pretty-print — the worker parses the
+wrap the records in a JSON array and do NOT pretty-print; the worker parses the
 file line by line, so an array or a multi-line record fails the whole job with
 `payload_unparseable`. Each line is exactly what `POST /rest/v2/order` accepts,
-PLUS a top-level `_merchant_record_id` — the bulk-surface dedupe key. Use a
+PLUS a top-level `_merchant_record_id`: the bulk-surface dedupe key. Use a
 STABLE value derived from your source system (e.g. the legacy order id), NOT a
 fresh UUID, so re-running a fixed file collapses to the original landing instead
 of re-inserting.
@@ -36,7 +36,7 @@ Minimum viable order line: `_merchant_record_id`, `merchant_order_id`,
 
 ---
 
-**Step 2 — Request a presigned upload URL**
+**Step 2: Request a presigned upload URL**
 
 **Request \[[Create API Key](https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/38688545/API+Simple+Key)\]**
 ```bash
@@ -69,9 +69,9 @@ Date: Fri, 03 Jul 2026 15:22:00 GMT
 
 ---
 
-**Step 3 — Upload the NDJSON straight to the presigned URL**
+**Step 3: Upload the NDJSON straight to the presigned URL**
 
-A plain HTTP PUT to S3 — this does NOT carry your API key and does NOT go through
+A plain HTTP PUT to S3; this does NOT carry your API key and does NOT go through
 the UltraCart REST API. Send the raw bytes with `--data-binary` so curl does not
 strip the newlines. Use the `upload_url` value returned in Step 2 verbatim (its
 signature is bound to the exact path/query).
@@ -96,7 +96,7 @@ S3 returns an empty body on success; any non-2xx means re-request a URL and retr
 
 ---
 
-**Step 4 — Submit the job**
+**Step 4: Submit the job**
 
 The submit body carries the `s3_key` from Step 2 and the `operation`. Orders are
 insert-only, so `operation` defaults to `insert`; it is shown here for clarity.
@@ -144,13 +144,13 @@ Date: Fri, 03 Jul 2026 15:22:02 GMT
 
 ---
 
-**Step 5 — Poll until terminal**
+**Step 5: Poll until terminal**
 
-Fetch the job by id until `status` is one of the terminal values —
+Fetch the job by id until `status` is one of the terminal values:
 `succeeded`, `partial_success`, `failed`, or `cancelled`. Bound the loop
 (~20 tries with a short sleep) so it can never hang. Bulk endpoints sit behind
-their own rate-limit bucket, so polling does not consume your normal REST budget
-— but still poll politely.
+their own rate-limit bucket, so polling does not consume your normal REST budget,
+but still poll politely.
 
 **Request \[[Create API Key](https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/38688545/API+Simple+Key)\]**
 ```bash
@@ -198,12 +198,12 @@ echo "$RESPONSE"
 
 ---
 
-**Step 6 — List the failed records**
+**Step 6: List the failed records**
 
 When `fail_count > 0`, page the job's records filtered to `status=failed`.
 Each failed record reports the `line_number`, echoes the `merchant_record_id`,
 and carries an `error_code` / `error_message` (see the per-record error
-vocabulary in payloads.md — e.g. `invalid_currency`, `invalid_item`,
+vocabulary in payloads.md, e.g. `invalid_currency`, `invalid_item`,
 `missing_required_field`). Follow `next_cursor` with `&cursor=` until it is null.
 
 **Request \[[Create API Key](https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/38688545/API+Simple+Key)\]**

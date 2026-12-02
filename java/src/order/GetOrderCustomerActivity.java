@@ -28,7 +28,7 @@ public class GetOrderCustomerActivity {
        order_id does not start with the merchant id -> "Path parameter 'order_id' does not start with the merchant id.  Check your parameter value and call log."
     */
    public void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104976";
        OrderCustomerActivityResponse response = orderApi.getOrderCustomerActivity(orderId);

@@ -76,8 +76,8 @@ public class GetChargebackEvidence {
     }
 
     public void execute(String orderId) throws ApiException {
-        OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
-        AutoOrderApi autoOrderApi = new AutoOrderApi(common.Constants.API_KEY);
+        OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+        AutoOrderApi autoOrderApi = new AutoOrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
         // Order detail
         OrderResponse orderResponse = orderApi.getOrder(orderId, ORDER_EXPANSION);

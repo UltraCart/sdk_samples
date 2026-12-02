@@ -18,7 +18,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY);
+$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $webhook_oid = 123456789; // call getWebhooks if you don't know this.
 $request_id = '987654321';  // call getWebhookLogSummaries if you don't know this.

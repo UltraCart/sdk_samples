@@ -35,7 +35,7 @@ public class InsertWebhook {
          * Possible Errors:
          */
 
-        WebhookApi webhookApi = new WebhookApi(Constants.API_KEY);
+        WebhookApi webhookApi = new WebhookApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         Webhook webhook = new Webhook();
         webhook.setWebhookUrl("https://www.mywebiste.com/page/to/call/when/this/webhook/fires.php");  // Must be HTTPS if customer related information is being delivered.

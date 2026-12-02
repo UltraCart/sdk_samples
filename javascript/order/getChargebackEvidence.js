@@ -31,86 +31,88 @@ import { orderApi, autoOrderApi } from '../api.js';
  *      array will be empty and the section falls back to the plain
  *      tracking_numbers list (if any).
  *
- * Run:
+ * Run (after uncommenting the GetChargebackEvidence.execute() call at the bottom of this file):
  *   NODE_TLS_REJECT_UNAUTHORIZED=0 node order/getChargebackEvidence.js DEMO-0009104976
  *
  * Requires the May 2026 SDK build with getOrderEmails,
  * getOrderPageViewHistory, and getAutoOrderEmails.
  */
-export async function execute() {
-    const orderId = process.argv[2] || 'DEMO-0009104976';
+export class GetChargebackEvidence {
+    static async execute() {
+        const orderId = process.argv[2] || 'DEMO-0009104976';
 
-    const orderExpansion = [
-        'billing', 'shipping',
-        // shipping.tracking_number_details - carrier scans, delivery status, ETA
-        // (requires the optional package-tracking feature)
-        'shipping.tracking_number_details',
-        'payment', 'payment.transaction', 'summary',
-        'items', 'coupon', 'customer_profile', 'auto_order', 'utms',
-        'marketing', 'gift', 'point_of_sale', 'channel_partner',
-    ].join(',');
+        const orderExpansion = [
+            'billing', 'shipping',
+            // shipping.tracking_number_details - carrier scans, delivery status, ETA
+            // (requires the optional package-tracking feature)
+            'shipping.tracking_number_details',
+            'payment', 'payment.transaction', 'summary',
+            'items', 'coupon', 'customer_profile', 'auto_order', 'utms',
+            'marketing', 'gift', 'point_of_sale', 'channel_partner',
+        ].join(',');
 
-    const autoOrderExpansion = ['items', 'rebill_orders', 'logs', 'management'].join(',');
+        const autoOrderExpansion = ['items', 'rebill_orders', 'logs', 'management'].join(',');
 
-    const promisify = (fn) => new Promise((resolve, reject) => {
-        fn((error, data /*, response */) => error ? reject(error) : resolve(data));
-    });
+        const promisify = (fn) => new Promise((resolve, reject) => {
+            fn((error, data /*, response */) => error ? reject(error) : resolve(data));
+        });
 
-    try {
-        const orderResponse = await promisify(cb => orderApi.getOrder(orderId, { _expand: orderExpansion }, cb));
-        if (orderResponse.error) failOp('getOrder', orderResponse.error);
-        const order = orderResponse.order;
+        try {
+            const orderResponse = await promisify(cb => orderApi.getOrder(orderId, { _expand: orderExpansion }, cb));
+            if (orderResponse.error) failOp('getOrder', orderResponse.error);
+            const order = orderResponse.order;
 
-        // Use the dedicated /emails endpoint rather than _expand=emails. The
-        // dedicated endpoint is the canonical full-fidelity source for SES
-        // delivery events.
-        const emailsResponse = await promisify(cb => orderApi.getOrderEmails(orderId, cb));
-        if (emailsResponse.error) failOp('getOrderEmails', emailsResponse.error);
-        const emails = emailsResponse.emails || [];
+            // Use the dedicated /emails endpoint rather than _expand=emails. The
+            // dedicated endpoint is the canonical full-fidelity source for SES
+            // delivery events.
+            const emailsResponse = await promisify(cb => orderApi.getOrderEmails(orderId, cb));
+            if (emailsResponse.error) failOp('getOrderEmails', emailsResponse.error);
+            const emails = emailsResponse.emails || [];
 
-        // Auto-order chain BEFORE page views: a rebill's own page view history
-        // is empty - the meaningful history lives on the original order.
-        let autoOrder = null;
-        let autoOrderEmails = [];
-        let rebillOrders = [];
-        const autoOrderPointer = order.auto_order;
-        if (autoOrderPointer && autoOrderPointer.auto_order_oid) {
-            const autoOrderOid = autoOrderPointer.auto_order_oid;
+            // Auto-order chain BEFORE page views: a rebill's own page view history
+            // is empty - the meaningful history lives on the original order.
+            let autoOrder = null;
+            let autoOrderEmails = [];
+            let rebillOrders = [];
+            const autoOrderPointer = order.auto_order;
+            if (autoOrderPointer && autoOrderPointer.auto_order_oid) {
+                const autoOrderOid = autoOrderPointer.auto_order_oid;
 
-            const aoResponse = await promisify(cb => autoOrderApi.getAutoOrder(autoOrderOid, { _expand: autoOrderExpansion }, cb));
-            if (aoResponse.error) failOp('getAutoOrder', aoResponse.error);
-            autoOrder = aoResponse.auto_order;
-            rebillOrders = autoOrder.rebill_orders || [];
+                const aoResponse = await promisify(cb => autoOrderApi.getAutoOrder(autoOrderOid, { _expand: autoOrderExpansion }, cb));
+                if (aoResponse.error) failOp('getAutoOrder', aoResponse.error);
+                autoOrder = aoResponse.auto_order;
+                rebillOrders = autoOrder.rebill_orders || [];
 
-            const aoEmailsResponse = await promisify(cb => autoOrderApi.getAutoOrderEmails(autoOrderOid, cb));
-            if (aoEmailsResponse.error) failOp('getAutoOrderEmails', aoEmailsResponse.error);
-            autoOrderEmails = aoEmailsResponse.emails || [];
+                const aoEmailsResponse = await promisify(cb => autoOrderApi.getAutoOrderEmails(autoOrderOid, cb));
+                if (aoEmailsResponse.error) failOp('getAutoOrderEmails', aoEmailsResponse.error);
+                autoOrderEmails = aoEmailsResponse.emails || [];
+            }
+
+            let pageViewOrderId = orderId;
+            let pageViewIsRedirected = false;
+            if (autoOrder &&
+                autoOrder.original_order_id &&
+                autoOrder.original_order_id.toLowerCase() !== orderId.toLowerCase()) {
+                pageViewOrderId = autoOrder.original_order_id;
+                pageViewIsRedirected = true;
+            }
+
+            const pageViewResponse = await promisify(cb => orderApi.getOrderPageViewHistory(pageViewOrderId, cb));
+            if (pageViewResponse.error) failOp('getOrderPageViewHistory', pageViewResponse.error);
+            const pageViews = pageViewResponse.page_views || [];
+            const sessionReferrer = pageViewResponse.referrer;
+
+            renderHeader(orderId);
+            renderOrderOverview(order);
+            renderShipmentTracking(order.shipping);
+            renderSubscription(autoOrder, rebillOrders, orderId, autoOrderEmails);
+            renderEmails(emails);
+            renderPageViewHistory(pageViews, sessionReferrer, pageViewOrderId, pageViewIsRedirected);
+            renderFooter();
+        } catch (error) {
+            console.error('Error gathering chargeback evidence:', error);
+            process.exit(1);
         }
-
-        let pageViewOrderId = orderId;
-        let pageViewIsRedirected = false;
-        if (autoOrder &&
-            autoOrder.original_order_id &&
-            autoOrder.original_order_id.toLowerCase() !== orderId.toLowerCase()) {
-            pageViewOrderId = autoOrder.original_order_id;
-            pageViewIsRedirected = true;
-        }
-
-        const pageViewResponse = await promisify(cb => orderApi.getOrderPageViewHistory(pageViewOrderId, cb));
-        if (pageViewResponse.error) failOp('getOrderPageViewHistory', pageViewResponse.error);
-        const pageViews = pageViewResponse.page_views || [];
-        const sessionReferrer = pageViewResponse.referrer;
-
-        renderHeader(orderId);
-        renderOrderOverview(order);
-        renderShipmentTracking(order.shipping);
-        renderSubscription(autoOrder, rebillOrders, orderId, autoOrderEmails);
-        renderEmails(emails);
-        renderPageViewHistory(pageViews, sessionReferrer, pageViewOrderId, pageViewIsRedirected);
-        renderFooter();
-    } catch (error) {
-        console.error('Error gathering chargeback evidence:', error);
-        process.exit(1);
     }
 }
 
@@ -450,3 +452,6 @@ function failOp(operation, error) {
     console.error(`  User message:      ${error.user_message      || ''}`);
     process.exit(1);
 }
+
+// Optional: If you want to call the method
+// GetChargebackEvidence.execute().then(() => {}).catch(error => console.error(error));

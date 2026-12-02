@@ -24,7 +24,7 @@ public class UpdateAutoOrdersBatch {
         
         try {
             // Create auto order API instance using API key
-            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY);
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
             
             // The _async parameter is what it seems.  True if async.
             // The max records allowed depends on the async flag.  Synch max is 20, Asynch max is 100.

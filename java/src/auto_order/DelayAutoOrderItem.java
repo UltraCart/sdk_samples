@@ -58,7 +58,7 @@ public class DelayAutoOrderItem {
     public static void execute() {
         System.out.println("--- " + DelayAutoOrderItem.class.getSimpleName() + " ---");
 
-        AutoOrderApi autoOrderApi = new AutoOrderApi(common.Constants.API_KEY);
+        AutoOrderApi autoOrderApi = new AutoOrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
         String expand = "items"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
 
         try {

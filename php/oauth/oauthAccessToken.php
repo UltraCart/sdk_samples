@@ -4,6 +4,9 @@ use ultracart\v2\api\OauthApi;
 
 ini_set('display_errors', 1);
 
+require_once '../vendor/autoload.php';
+require_once '../constants.php';
+
 /*
 
 
@@ -52,7 +55,7 @@ $state = "denmark";  // this is whatever you used when you created your authoriz
 $code = filter_input(INPUT_GET, 'code', FILTER_SANITIZE_STRING);
 $refresh_token = null;
 
-$oauth_api = OauthApi::usingApiKey(Constants::API_KEY);
+$oauth_api = OauthApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $api_response = $oauth_api->oauthAccessToken($clientId, $grant_type, $code, $redirect_url, $refresh_token);
 
 // $api_response is an OauthTokenResponse object.

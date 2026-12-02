@@ -22,7 +22,7 @@ require_relative '../item/item_functions'
 
 begin
   # Initialize the customer API
-  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Create a few items first
   first_item_oid = insert_sample_item_and_get_oid

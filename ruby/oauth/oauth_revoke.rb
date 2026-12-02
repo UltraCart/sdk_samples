@@ -17,7 +17,7 @@ https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/3488907265/Developer+App
 client_id = "5e31ce86e17f02015a35257c47151544"  # this is given to you when you create your application (see the doc link above)
 access_token = "123456789012345678901234567890" # this is stored by your application somewhere somehow.
 
-oauth_api = UltracartClient::OauthApi.new_using_api_key(Constants::API_KEY)
+oauth_api = UltracartClient::OauthApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 api_response = oauth_api.oauth_revoke(client_id, access_token)
 
 # api_response is an OauthRevokeSuccessResponse object.

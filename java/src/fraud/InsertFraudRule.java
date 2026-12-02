@@ -23,7 +23,7 @@ public class InsertFraudRule {
     public static void execute() {
         System.out.println("--- InsertFraudRule ---");
         try {
-            FraudApi fraudApi = new FraudApi(Constants.API_KEY);
+            FraudApi fraudApi = new FraudApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             List<FraudRuleInsertRequest> rules = new ArrayList<>();
 

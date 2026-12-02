@@ -5,7 +5,7 @@ require_relative '../constants'
 # billing information on an auto order. This is the same url sent in the auto order update billing email.
 # Requires the auto_order_write permission, because the url carries a customer access token.
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 auto_order_oid = 123456789 # If you don't know the oid, use getAutoOrdersByQuery for retrieving auto orders
 

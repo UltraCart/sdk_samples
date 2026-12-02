@@ -22,7 +22,7 @@ public class UpdateCart {
         // For existing carts, getCartByCartId(cart_id) is used.
 
         try {
-            CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+            CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             String expansion = "items"; // for this example, we're just getting a cart to insert some items into it.
 

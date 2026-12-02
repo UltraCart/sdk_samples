@@ -13,8 +13,8 @@ begin
   item_id = insert_sample_item
 
   # Initialize APIs
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
-  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Retrieve item by merchant item ID (base object only)
   base_response = item_api.get_item_by_merchant_item_id(item_id, opts = { '_expand' => nil, '_placeholders' => false })

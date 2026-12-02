@@ -1,7 +1,7 @@
 require_relative '../constants'
 require 'ultracart_api'
 
-fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY)
+fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # This method returns back a list of all distribution centers configured for a merchant.
 #

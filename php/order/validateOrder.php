@@ -7,6 +7,7 @@ use ultracart\v2\models\OrderValidationRequest;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 /*
     validateOrder may be used to check for any and all validation errors that may result from an insertOrder
@@ -40,7 +41,7 @@ require_once '../constants.php';
  */
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY, false, false);
+$order_api = Samples::getOrderApi();
 
 $expansion = "checkout"; // see the getOrder sample for expansion discussion
 

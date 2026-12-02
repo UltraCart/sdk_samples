@@ -22,7 +22,7 @@ public class AdjustInternalCertificate {
      * Missing adjustment amount -> "adjust_internal_certificate_request.adjustment_amount is required and was missing"
      */
     public static void execute() {
-        CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+        CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         try {
             String email = "test@ultracart.com";

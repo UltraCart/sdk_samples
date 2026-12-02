@@ -7,7 +7,7 @@ begin
   customer_oid = insert_sample_customer()
 
   # Initialize customer API
-  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Just want address fields. See https://www.ultracart.com/api/#resource_customer.html for all expansion values
   opts = {

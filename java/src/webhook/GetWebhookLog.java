@@ -14,7 +14,7 @@ public class GetWebhookLog {
         * if needed.
         */
 
-       WebhookApi webhookApi = new WebhookApi(Constants.API_KEY);
+       WebhookApi webhookApi = new WebhookApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
        int webhookOid = 123456789; // call getWebhooks if you don't know this.
        String requestId = "987654321";  // call getWebhookLogSummaries if you don't know this.
