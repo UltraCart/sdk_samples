@@ -61,6 +61,7 @@
     <Compile Include="auto_order\Introduction_4.cs" />
     <Compile Include="auto_order\PauseAutoOrder.cs" />
     <Compile Include="auto_order\UpdateAutoOrder.cs" />
+    <Compile Include="auto_order\UpdateAutoOrderItemFrequency.cs" />
     <Compile Include="auto_order\UpdateAutoOrdersBatch.cs" />
     <Compile Include="channel_partner\CancelOrderByChannelPartnerOrderId.cs" />
     <Compile Include="channel_partner\CancelOrderByUltraCartOrderId.cs" />
@@ -380,6 +381,8 @@
     <Compile Include="order\UnblockRefundOnOrder.cs" />
     <Compile Include="order\UpdateAccountsReceivableRetryConfig.cs" />
     <Compile Include="order\UpdateOrder.cs" />
+    <Compile Include="order\GetOrderWorkflowTags.cs" />
+    <Compile Include="order\UpdateOrderWorkflowTags.cs" />
     <Compile Include="order\ValidateOrder.cs" />
     <Compile Include="Samples.cs" />
     <Compile Include="sso\GetSsoSessionUser.cs" />
@@ -638,8 +641,8 @@
     <Compile Include="workflow\UpdateWorkflowTask.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Reference Include="com.ultracart.admin.v2, Version=4.1.183.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>packages\com.ultracart.admin.v2.4.1.183\lib\net48\com.ultracart.admin.v2.dll</HintPath>
+    <Reference Include="com.ultracart.admin.v2, Version=4.1.263.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>packages\com.ultracart.admin.v2.4.1.263\lib\net48\com.ultracart.admin.v2.dll</HintPath>
     </Reference>
     <Reference Include="JsonSubTypes, Version=1.7.0.0, Culture=neutral, PublicKeyToken=ee75fc290dbc1176">
       <HintPath>packages\JsonSubTypes.1.7.0\lib\net40\JsonSubTypes.dll</HintPath>
@@ -660,8 +663,8 @@
       <HintPath>packages\ObjectDumper.1.0.0.12\lib\net35-Client\ObjectDumper.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="RestSharp, Version=112.1.1.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
-      <HintPath>packages\RestSharp.112.1.1-alpha.0.4\lib\net48\RestSharp.dll</HintPath>
+    <Reference Include="RestSharp, Version=105.2.3.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>packages\RestSharp.105.2.3\lib\net46\RestSharp.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">

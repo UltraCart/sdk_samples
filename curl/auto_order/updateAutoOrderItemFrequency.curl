@@ -1,0 +1,56 @@
+**Request \[[Create API Key](https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/38688545/API+Simple+Key)\]**
+```bash
+curl -X PUT "https://secure.ultracart.com/rest/v2/auto_order/auto_orders/8864708/items/136401110/frequency?_expand=items" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json; charset=utf-8" \
+  -H "X-UltraCart-Api-Version: 2017-03-01" \
+  -H "x-ultracart-simple-key: 9e188d66d77f64019a05ae05ac80010039ccbebb1df9b9019a05ae05ac800100" \
+  -d $'{
+    "frequency": "Every...",
+    "arbitrary_schedule_days": 60,
+    "fire_flow_trigger": true
+}'
+```
+
+**Response Headers**
+```html
+Status: 200 OK
+X-UltraCart-Request-Id: 919C2B0FB1CAF001A23390D45470011
+Content-Type: application/json; charset=UTF-8
+Transfer-Encoding: chunked
+Date: Tue, 01 Dec 2026 21:44:19 GMT
+```
+
+**Response Body**
+```json
+{
+    "auto_order": {
+        "auto_order_oid": 8864708,
+        "merchant_id": "DEMO",
+        "original_order_id": "DEMO-0009106435",
+        "auto_order_code": "RQYG6L8M2S",
+        "credit_card_attempt": 0,
+        "items": [
+            {
+                "auto_order_item_oid": 136401110,
+                "next_shipment_dts": "2026-11-19T00:00:00-05:00",
+                "frequency": "Every...",
+                "life_time_value": 5.0,
+                "number_of_rebills": 0,
+                "rebill_value": 0.0,
+                "last_order_dts": "2026-10-19T11:31:06-04:00",
+                "original_item_id": "BOOK1",
+                "original_quantity": 1,
+                "arbitrary_schedule_days": 60,
+                "first_order_dts": "2026-10-19T11:31:06-04:00",
+                "next_item_id": "BOOK1"
+            }
+        ],
+        "status": "disabled"
+    },
+    "success": true,
+    "metadata": {
+        "payload_name": "auto_order"
+    }
+}
+```

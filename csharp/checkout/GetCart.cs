@@ -2,7 +2,6 @@ using System;
 using System.Web;
 using com.ultracart.admin.v2.Api;
 using com.ultracart.admin.v2.Model;
-using RestSharp;
 
 namespace SdkSample.checkout
 {

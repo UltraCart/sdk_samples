@@ -16,7 +16,7 @@ import {
     ChannelPartnerApi
 } from 'ultracart_rest_api_v2_typescript';
 
-let apiKey = '55f7c4940f843d01a10c5d77f17001009dcc02345e79bd01a10c5d77f1700100';
+let apiKey = '8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100';
 
 // export const couponApi = new CouponApi(new Configuration({apiVersion: '2017-03-01', apiKey: apiKey, fetchApi: fetch }));
 // export const giftCertificateApi = new GiftCertificateApi(new Configuration({apiVersion: '2017-03-01', apiKey: apiKey, fetchApi: fetch }));
