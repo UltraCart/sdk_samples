@@ -417,7 +417,6 @@
     <Compile Include="order\ProcessPayment.cs" />
     <Compile Include="order\RefundAndRejectUnshippedOrder.cs" />
     <Compile Include="order\RefundOrder.cs" />
-    <Compile Include="order\RefundOrderCompletely.cs" />
     <Compile Include="order\Replacement.cs" />
     <Compile Include="order\ReplaceOrderItemMerchantItemId.cs" />
     <Compile Include="order\ResendReceipt.cs" />
