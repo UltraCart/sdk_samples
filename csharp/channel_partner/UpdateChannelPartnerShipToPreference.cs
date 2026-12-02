@@ -15,13 +15,13 @@ namespace SdkSample.channel_partner
         /// 
         /// Possible Errors:
         /// Attempting to interact with a channel partner other than the one tied to your API Key:
-        ///    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+        ///    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
         /// Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
         /// </summary>
         public static void Execute()
         {
             ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(Constants.ChannelPartnerApiKey);
-            int channelPartnerOid = 12345;
+            int channelPartnerOid = 18413;
             int channelPartnerShipToPreferenceOid = 67890;
 
             ChannelPartnerShipToPreferenceResponse apiResponse = channelPartnerApi.GetChannelPartnerShipToPreference(

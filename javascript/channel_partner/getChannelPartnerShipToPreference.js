@@ -7,7 +7,7 @@ import { channelPartnerApi } from '../api.js';
  *
  * Possible Errors:
  * Attempting to interact with a channel partner other than the one tied to your API Key:
- *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+ *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
  * Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
  * Supplying a bad channel partner shipto preference oid: "Invalid channel_partner_ship_to_preference_oid specified."
  */
@@ -17,7 +17,7 @@ export class GetChannelPartnerShipToPreference {
 
         try {
             // Channel partner OID and shipto preference OID
-            const channelPartnerOid = 12345;
+            const channelPartnerOid = 18413;
             const channelPartnerShipToPreferenceOid = 67890;
 
             // Retrieve channel partner shipto preference

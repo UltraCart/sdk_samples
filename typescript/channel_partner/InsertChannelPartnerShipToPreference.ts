@@ -10,7 +10,7 @@ import {channelPartnerApi} from '../api';
  *
  * Possible Errors:
  * Attempting to interact with a channel partner other than the one tied to your API Key:
- *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+ *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
  * Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
  */
 export class InsertChannelPartnerShipToPreference {
@@ -19,7 +19,7 @@ export class InsertChannelPartnerShipToPreference {
 
         try {
             // Channel partner OID
-            const channelPartnerOid: number = 12345;
+            const channelPartnerOid: number = 18413;
 
             // Create ship to preference
             const preference: ChannelPartnerShipToPreference = {

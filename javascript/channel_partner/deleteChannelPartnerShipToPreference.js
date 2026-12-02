@@ -8,7 +8,7 @@ import {channelPartnerApi} from '../api.js';
  *
  * Possible Errors:
  * Attempting to interact with a channel partner other than the one tied to your API Key:
- *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+ *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
  * Supply a bad preference oid: "Invalid channel_partner_ship_to_preference_oid specified."
  */
 export class DeleteChannelPartnerShipToPreference {
@@ -21,7 +21,7 @@ export class DeleteChannelPartnerShipToPreference {
         try {
             // Channel partner ship to preference OID to delete (usually obtained from getChannelPartnerShipToPreferences())
             const channelPartnerShiptoPreferenceOid = 67890;
-            const channelPartnerOid = 12345;
+            const channelPartnerOid = 18413;
 
             // Delete the channel partner ship to preference using a Promise wrapper
             await new Promise((resolve, reject) => {
