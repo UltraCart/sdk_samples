@@ -1,0 +1,41 @@
+**Request \[[Create API Key](https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/38688545/API+Simple+Key)\]**
+```bash
+curl -X GET "https://secure.ultracart.com/rest/v2/order/orders/DEMO-0009106000\\ \
+?_expand=workflow_tags" \
+  -H "Accept: application/json" \
+  -H "X-UltraCart-Api-Version: 2017-03-01" \
+  -H "x-ultracart-simple-key: 8d2231b461d95201a23362a723700100a38cec0c364bd901a23362a723700100"
+```
+
+**Response Headers**
+```html
+Status: 200 OK
+X-UltraCart-Request-Id: E69930471D5FF701A236F499AF70011
+Content-Type: application/json; charset=UTF-8
+Transfer-Encoding: chunked
+Date: Wed, 02 Dec 2026 13:32:09 GMT
+```
+
+**Response Body**
+```json
+{
+    "order": {
+        "merchant_id": "DEMO",
+        "order_id": "DEMO-0009106000",
+        "current_stage": "Accounts Receivable",
+        "creation_dts": "2025-05-29T13:08:58-04:00",
+        "language_iso_code": "ENG",
+        "workflow_tags": {
+            "accounts_receivable_tags": [
+                {
+                    "tag_value": "Test Order"
+                }
+            ]
+        }
+    },
+    "success": true,
+    "metadata": {
+        "payload_name": "order"
+    }
+}
+```

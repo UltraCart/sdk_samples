@@ -375,6 +375,8 @@
     <Compile Include="order\UnblockRefundOnOrder.cs" />
     <Compile Include="order\UpdateAccountsReceivableRetryConfig.cs" />
     <Compile Include="order\UpdateOrder.cs" />
+    <Compile Include="order\GetOrderWorkflowTags.cs" />
+    <Compile Include="order\UpdateOrderWorkflowTags.cs" />
     <Compile Include="order\ValidateOrder.cs" />
     <Compile Include="Samples.cs" />
     <Compile Include="sso\GetSsoSessionUser.cs" />

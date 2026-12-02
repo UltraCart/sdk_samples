@@ -185,6 +185,7 @@ namespace SdkSample
             // GetOrders.Execute();
             // GetOrdersBatch.Execute();
             // GetOrdersByQuery.Execute();
+            // GetOrderWorkflowTags.Execute();
             // IsRefundableOrder.Execute();
             // ProcessPayment.Execute();
             // RefundOrder.Execute();
@@ -192,6 +193,7 @@ namespace SdkSample
             // ResendReceipt.Execute();
             // ResendShipmentConfirmation.Execute();
             // UpdateOrder.Execute();
+            // UpdateOrderWorkflowTags.Execute();
             // ValidateOrder.Execute();            
             //
             // Console.WriteLine("============================================");
